@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-11-28T11:00:24.901Z",
+  "refreshed": "2026-11-29T11:10:09.084Z",
   "window": {
     "days": 30,
     "k": 5,
@@ -8,7 +8,7 @@
   },
   "totals": {
     "active": {
-      "day": 9,
+      "day": 6,
       "week": 21,
       "month": 21,
       "quarter": 21
