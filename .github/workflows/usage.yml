@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write # start docs.yml: a push with GITHUB_TOKEN never triggers other workflows (octoloom#391)
 concurrency:
   group: usage
   cancel-in-progress: false
@@ -29,9 +30,18 @@ jobs:
           POSTHOG_HOST: https://eu.posthog.com
         run: node scripts/usage/aggregate.mjs
       - name: Commit
+        id: commit
         run: |
           git add docs/assets/usage.json docs/assets/usage/
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          if git diff --cached --quiet; then echo "no change"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git -c user.name="octoloom-usage[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "docs(usage): refresh $(date -u +%F)"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # A push made with GITHUB_TOKEN does not start docs.yml, so the site would keep the old numbers (octoloom#391).
+      # workflow_dispatch through the API is allowed with GITHUB_TOKEN.
+      - name: Publish the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yml --ref main --repo "$GITHUB_REPOSITORY"
