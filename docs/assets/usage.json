@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-11-29T11:10:09.084Z",
+  "refreshed": "2026-11-30T11:47:03.975Z",
   "window": {
     "days": 30,
     "k": 5,
@@ -8,73 +8,78 @@
   },
   "totals": {
     "active": {
-      "day": 6,
-      "week": 21,
-      "month": 21,
-      "quarter": 21
+      "day": 15,
+      "week": 24,
+      "month": 24,
+      "quarter": 24
     },
     "events": {
       "build": 9,
       "validate": 3,
       "publish": 8,
-      "deploy": 23,
+      "deploy": 24,
       "governance": 4,
-      "create": 14
+      "create": 16
     }
   },
   "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "machines": 7
+    },
     {
       "code": "IT",
       "name": "Italy",
       "machines": 6
     },
     {
-      "code": "US",
-      "name": "United States",
-      "machines": 5
-    },
-    {
       "code": "Other",
-      "machines": 16
+      "machines": 19
     }
   ],
   "versions": [
     {
       "version": "0.9.29",
-      "machines": 22
+      "machines": 25
     }
   ],
   "platforms": {
     "os": [
       {
         "os": "mac",
-        "machines": 18
+        "machines": 21
       }
     ]
   },
   "features": [
+    {
+      "id": "agentNetwork.connectAnypoint",
+      "machines": 6,
+      "uses": 7
+    },
+    {
+      "id": "agentNetwork.openChat",
+      "machines": 6,
+      "uses": 10
+    },
     {
       "id": "agentNetwork.status",
       "machines": 6,
       "uses": 6
     },
     {
-      "id": "agentNetwork.openChat",
-      "machines": 5,
-      "uses": 7
-    },
-    {
       "id": "Other",
-      "machines": 45,
-      "uses": 62
+      "machines": 47,
+      "uses": 66
     }
   ],
   "templates": [
     {
       "style": "other",
       "template": "Other",
-      "machines": 8,
-      "uses": 14
+      "machines": 9,
+      "uses": 16
     }
   ],
   "styles": {
@@ -94,7 +99,7 @@
     "governance": null
   },
   "connections": {
-    "machines": 21,
+    "machines": 24,
     "anypoint": 10,
     "a2d": 11,
     "p4a": 7,
@@ -103,10 +108,17 @@
   "trends": [
     {
       "week": "2026-11-23",
-      "active": 21,
+      "active": 22,
       "build": 9,
       "deploy": 23,
       "create": 14
+    },
+    {
+      "week": "2026-11-30",
+      "active": 15,
+      "build": 0,
+      "deploy": 1,
+      "create": 2
     }
   ],
   "empty": false
