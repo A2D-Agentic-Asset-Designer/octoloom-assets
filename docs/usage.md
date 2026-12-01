@@ -7,7 +7,7 @@ hide:
 
 # Usage
 
-How Octoloom is used, in totals. The numbers come from the anonymous usage counts described in [Data we collect](data-we-collect.md): only aggregates, and only groups of at least **5 machines** (smaller groups are shown as *Other*). Installs come from the VS Code Marketplace.
+How Octoloom is used, in totals. The numbers come from the anonymous usage counts described in [Data we collect](data-we-collect.md): only aggregates, and only groups of at least **3 machines** (smaller groups are shown as *Other*). Installs come from the VS Code Marketplace.
 
 <div class="ol-usage" id="ol-usage" markdown="0">
 <p class="ol-u-empty" hidden><b>No data yet.</b> The numbers appear here once the first release that sends anonymous usage counts is in use. Until then, see the Marketplace installs below.</p>
@@ -199,6 +199,9 @@ How Octoloom is used, in totals. The numbers come from the anonymous usage count
 </svg>
 </div>
 <div class="ol-u-legend" aria-hidden="true"><span>fewer</span><i></i><span>more machines</span></div>
+<h3>By region</h3>
+<div class="ol-u-bars" data-u-bars="regions"></div>
+<h3>By country</h3>
 <table class="ol-u-table" data-u-table="countries"><thead><tr><th>Country</th><th>Machines (30 days)</th></tr></thead><tbody></tbody></table>
 
 <h2 id="networks">Networks built</h2>
@@ -211,9 +214,15 @@ How Octoloom is used, in totals. The numbers come from the anonymous usage count
 </div>
 
 <h2 id="features">Most-used features</h2>
+<h3>By area</h3>
+<div class="ol-u-bars" data-u-bars="featureAreas"></div>
+<h3>By feature</h3>
 <div class="ol-u-bars" data-u-bars="features"></div>
 
 <h2 id="templates">Popular templates</h2>
+<h3>By kind</h3>
+<div class="ol-u-bars" data-u-bars="templateKinds"></div>
+<h3>By template</h3>
 <div class="ol-u-bars" data-u-bars="templates"></div>
 
 <h2 id="connections">Connections</h2>
@@ -223,6 +232,6 @@ How Octoloom is used, in totals. The numbers come from the anonymous usage count
 <div class="ol-u-trend" data-u-trend></div>
 <table class="ol-u-table" data-u-table="trends"><thead><tr><th>Week</th><th>Active machines</th><th>Builds</th><th>Deploys</th><th>Projects created</th></tr></thead><tbody></tbody></table>
 
-<p class="ol-u-meta">Last refresh: <span data-u="refreshed">–</span> · groups below 5 machines are shown as Other · <a href="../data-we-collect/">What we collect</a></p>
+<p class="ol-u-meta">Last refresh: <span data-u="refreshed">–</span> · groups below 3 machines are shown as Other · <a href="../data-we-collect/">What we collect</a></p>
 <div class="ol-u-tip" role="tooltip" hidden></div>
 </div>

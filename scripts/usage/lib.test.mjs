@@ -6,41 +6,46 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { kAnon, buildUsage, validSchema, assertSafe, changed, QUERIES, K } from './lib.mjs';
+import { kAnon, buildUsage, validSchema, assertSafe, changed, QUERIES, K, REGIONS, FEATURE_AREAS } from './lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-test('k-anonymity: 4 machines go to Other, 5 stay', () => {
-  const out = kAnon([{ key: 'CH', machines: 5 }, { key: 'DE', machines: 4 }, { key: 'FR', machines: 3 }], K, 'code');
-  assert.deepEqual(out, [{ code: 'CH', machines: 5 }, { code: 'Other', machines: 7 }]);
+test('k is 3 (octoloom#397)', () => assert.equal(K, 3));
+
+test('k-anonymity: 2 machines go to Other, 3 stay', () => {
+  const out = kAnon([{ key: 'CH', machines: 3 }, { key: 'DE', machines: 2 }, { key: 'FR', machines: 1 }], K, 'code');
+  assert.deepEqual(out, [{ code: 'CH', machines: 3 }, { code: 'Other', machines: 3 }]);
 });
 
-test('k-anonymity: an Other with fewer than 5 machines is dropped too', () => {
-  assert.deepEqual(kAnon([{ key: 'CH', machines: 9 }, { key: 'DE', machines: 4 }], K, 'code'), [{ code: 'CH', machines: 9 }]);
+test('k-anonymity: an Other with fewer than 3 machines is dropped too', () => {
+  assert.deepEqual(kAnon([{ key: 'CH', machines: 9 }, { key: 'DE', machines: 2 }], K, 'code'), [{ code: 'CH', machines: 9 }]);
   assert.deepEqual(kAnon([{ key: null, machines: 2 }], K, 'code'), []);
 });
 
 const RAW = {
   active: [[6, 12, 30, 40]],
   events: [['build', 50], ['deploy', 20], ['create', 9]],
-  countries: [['CH', 'Switzerland', 20], ['DE', 'Germany', 6], ['IS', 'Iceland', 1], ['LU', 'Luxembourg', 4]],
+  countries: [['CH', 'Switzerland', 20], ['DE', 'Germany', 6], ['IS', 'Iceland', 1], ['LU', 'Luxembourg', 2]],
+  regions: [['Europe', 29], ['North America', 2], ['Other', 1]],
+  featureAreas: [['Validate & build', 40, 12], ['Publish & deploy', 2, 1], ['Other', 3, 2]],
+  templateKinds: [['usecase', 8, 6], ['blank', 3, 2]],
   versions: [['0.9.30', 25], ['0.9.29', 3]],
   os: [['mac', 18], ['win', 9], ['linux', 3]],
   features: [['agentNetwork.build', 40, 12], ['agentNetwork.undeploy', 2, 1]],
   templates: [['v2', 'v2-retail-returns', 8, 6], ['v1', 'blank', 3, 2]],
-  styles: [['build', 'v2', 30, 10, 12, 4], ['build', 'v1', 20, 3, 1, 0], ['create', 'v2', 8, 6, 0, 0]],
+  styles: [['build', 'v2', 30, 10, 12, 4], ['build', 'v1', 20, 2, 1, 0], ['create', 'v2', 8, 6, 0, 0]],
   outcomes: [['build', 'ok', 45, 10], ['build', 'fail', 5, 3], ['deploy', 'ok', 20, 2]],
   actionMachines: [['build', 10], ['deploy', 2]],
   connections: [[20, 6, 2, 1, 25]],
   trends: [['2026-11-16', 10, 30, 10, 5], ['2026-11-23', 12, 20, 10, 4]],
 };
 
-test('buildUsage: aggregates only, k >= 5 in every breakdown', () => {
+test('buildUsage: aggregates only, k >= 3 in every breakdown', () => {
   const u = buildUsage(RAW, '2026-11-24T03:00:00.000Z');
   assert.deepEqual(validSchema(u), []);
   assert.equal(u.empty, false);
-  // IS (1) and LU (4) are below k each; together 5 machines, so they show only as Other.
-  assert.deepEqual(u.countries, [{ code: 'CH', name: 'Switzerland', machines: 20 }, { code: 'DE', name: 'Germany', machines: 6 }, { code: 'Other', machines: 5 }]);
+  // IS (1) and LU (2) are below k each; together 3 machines, so they show only as Other.
+  assert.deepEqual(u.countries, [{ code: 'CH', name: 'Switzerland', machines: 20 }, { code: 'DE', name: 'Germany', machines: 6 }, { code: 'Other', machines: 3 }]);
   assert.deepEqual(u.features, [{ id: 'agentNetwork.build', machines: 12, uses: 40 }]);
   assert.equal(u.styles.build.v1, null);
   assert.equal(u.styles.build.v2.withPolicies, 12);
@@ -49,6 +54,25 @@ test('buildUsage: aggregates only, k >= 5 in every breakdown', () => {
   assert.equal(u.connections.anypoint, 20);
   assert.equal(u.connections.p4a, null);
   assert.deepEqual(u.templates, [{ style: 'v2', template: 'v2-retail-returns', machines: 6, uses: 8 }]);
+});
+
+test('rolled-up groups (octoloom#397): regions, feature areas, template kinds follow the k rule', () => {
+  const u = buildUsage(RAW, '2026-11-24T03:00:00.000Z');
+  // North America (2) and the query's own Other (1) fold together: 3 machines -> Other.
+  assert.deepEqual(u.regions, [{ region: 'Europe', machines: 29 }, { region: 'Other', machines: 3 }]);
+  // Publish & deploy (1) + Other (2) = 3 -> Other.
+  assert.deepEqual(u.featureAreas, [{ area: 'Validate & build', machines: 12, uses: 40 }, { area: 'Other', machines: 3, uses: 5 }]);
+  // blank (2) alone is below k and is dropped.
+  assert.deepEqual(u.templateKinds, [{ kind: 'usecase', machines: 6, uses: 8 }]);
+});
+
+test('every catalog feature id has an area, common countries a region', () => {
+  const ids = ['build', 'checkDeployments', 'checkGateway', 'connectA2D', 'connectAnypoint', 'connectIDMC', 'connectP4A', 'coverageMap', 'deploy',
+    'disconnectA2D', 'disconnectAnypoint', 'disconnectIDMC', 'disconnectP4A', 'explainProjects', 'governance', 'governanceReport', 'install',
+    'newProject', 'openChat', 'openFromExchange', 'openText', 'openVisual', 'publish', 'quickStart', 'refreshAssets', 'removeProject', 'runLocal',
+    'selectBusinessGroup', 'selectEnvironment', 'setupGateways', 'showRemovedProjects', 'status', 'stopLocal', 'undeploy', 'unpublish', 'validate', 'welcome'];
+  for (const i of ids) assert.ok(FEATURE_AREAS[`agentNetwork.${i}`], i);
+  for (const c of ['US', 'CA', 'DE', 'IT', 'CH', 'GB', 'FR', 'IN', 'JP', 'AU', 'BR', 'MX', 'AE', 'ZA']) assert.ok(REGIONS[c], c);
 });
 
 test('no field named like distinct_id, ip or city anywhere in the output', () => {

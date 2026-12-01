@@ -1,4 +1,4 @@
-# Daily usage aggregation (octoloom#333): PostHog EU -> docs/assets/usage.json (aggregates only, k >= 5).
+# Daily usage aggregation (octoloom#333): PostHog EU -> docs/assets/usage.json (aggregates only, k >= 3).
 # The read-only, project-scoped query key is the secret POSTHOG_QUERY_KEY. It is only exposed to this
 # scheduled / manual job (no pull_request trigger) and never echoed. A failed query fails the run and
 # keeps the previous file.

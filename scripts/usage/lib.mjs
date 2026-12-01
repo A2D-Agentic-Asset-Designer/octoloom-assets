@@ -1,8 +1,10 @@
 // Pure helpers of the usage aggregation (octoloom#333). No network, no fs: tested with node --test.
 // Privacy rules: only aggregates leave this module, never a machine id, IP, city or per-machine row,
 // and every breakdown cell needs at least K distinct machines (smaller cells fold into "Other").
+// Rolled-up groups (regions, feature areas, template kinds, octoloom#397) count distinct machines per group in the
+// query itself, so a machine is counted once per group, and they follow the same k rule.
 
-export const K = 5;
+export const K = 3;
 export const WINDOW_DAYS = 30;
 export const TREND_WEEKS = 12;
 
@@ -14,6 +16,31 @@ export const CONNECTIONS = ['anypoint', 'a2d', 'p4a', 'idmc'];
 /** Field names that must never appear in the output (checked by the tests and before every write). */
 export const FORBIDDEN_KEYS = /^(distinct_?id|machine_?id|\$?ip|.*city.*|.*postal.*|.*latitude.*|.*longitude.*|person.*|\$?session_?id)$/i;
 
+/** Country code -> region (ISO 3166-1 alpha-2). Codes not listed fall into "Other". */
+const REGION_CODES = {
+  'Europe': 'AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK',
+  'North America': 'CA US BM GL PM',
+  'Latin America': 'AR BO BR BS BZ CL CO CR CU DO EC GT HN HT JM MX NI PA PE PR PY SV TT UY VE',
+  'Asia-Pacific': 'AU BD BN BT CN FJ HK ID IN JP KH KR LA LK MM MN MO MV MY NP NZ PG PH PK SG TH TL TW VN',
+  'Middle East & Africa': 'AE AO BH BW CI CM DZ EG ET GH IL IQ IR JO KE KW LB LY MA MU MZ NA NG OM QA RW SA SN SY TN TR TZ UG YE ZA ZM ZW',
+};
+export const REGIONS = Object.fromEntries(Object.entries(REGION_CODES).flatMap(([r, cs]) => cs.split(' ').map((c) => [c, r])));
+
+/** Feature id (FEATURE_IDS in src/model/telemetry.ts) -> area of the extension. Unknown ids fall into "Other". */
+const AREA_IDS = {
+  'Start & projects': 'welcome quickStart newProject openFromExchange removeProject showRemovedProjects explainProjects install',
+  'Design': 'openVisual openText refreshAssets coverageMap',
+  'Validate & build': 'validate build',
+  'Publish & deploy': 'publish unpublish deploy undeploy status checkDeployments checkGateway setupGateways selectBusinessGroup selectEnvironment',
+  'Run & chat': 'openChat runLocal stopLocal',
+  'Governance': 'governance governanceReport',
+  'Connections': 'connectA2D connectAnypoint connectIDMC connectP4A disconnectA2D disconnectAnypoint disconnectIDMC disconnectP4A',
+};
+export const FEATURE_AREAS = Object.fromEntries(Object.entries(AREA_IDS).flatMap(([a, ids]) => ids.split(' ').map((i) => [`agentNetwork.${i}`, a])));
+
+/** Fully mocked templates of the catalog (templates/index.json, "mocked": true). */
+export const MOCKED_TEMPLATES = ['v1-hotel-concierge', 'v1-library-services', 'v1-fleet-maintenance', 'v2-event-ticketing', 'v2-warranty-repair', 'v2-utility-outage'];
+
 const n = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 /**
@@ -24,7 +51,7 @@ export function kAnon(rows, k = K, label = 'key') {
   const keep = [], rest = { machines: 0, uses: 0, cells: 0 };
   for (const r of rows) {
     const m = n(r.machines);
-    if (!r.key || r.key === 'null' || m < k) { rest.machines += m; rest.uses += n(r.uses); rest.cells++; continue; }
+    if (!r.key || r.key === 'null' || r.key === 'Other' || m < k) { rest.machines += m; rest.uses += n(r.uses); rest.cells++; continue; }
     keep.push({ [label]: String(r.key), ...(r.name ? { name: String(r.name) } : {}), machines: m, ...(r.uses !== undefined ? { uses: n(r.uses) } : {}) });
   }
   keep.sort((a, b) => b.machines - a.machines || String(a[label]).localeCompare(String(b[label])));
@@ -32,7 +59,7 @@ export function kAnon(rows, k = K, label = 'key') {
   return keep;
 }
 
-/** A count that is only published when it covers at least k machines; otherwise null ("fewer than 5"). */
+/** A count that is only published when it covers at least k machines; otherwise null ("fewer than k"). */
 export const atLeastK = (count, machines, k = K) => (n(machines) >= k ? n(count) : null);
 
 /** Turns the raw query results (arrays of rows) into the public usage.json object. */
@@ -50,6 +77,9 @@ export function buildUsage(raw, refreshed = new Date().toISOString()) {
   const features = kAnon(rows(raw.features, ([id, uses, m]) => ({ key: id, uses, machines: m })), K, 'id');
   const templates = kAnon(rows(raw.templates, ([style, t, uses, m]) => ({ key: `${style}|${t}`, uses, machines: m })), K, 'key')
     .map(({ key, ...r }) => (key === 'Other' ? { style: 'other', template: 'Other', ...r } : { style: key.split('|')[0], template: key.split('|')[1], ...r }));
+  const regions = kAnon(rows(raw.regions, ([r, m]) => ({ key: r, machines: m })), K, 'region');
+  const featureAreas = kAnon(rows(raw.featureAreas, ([a, uses, m]) => ({ key: a, uses, machines: m })), K, 'area');
+  const templateKinds = kAnon(rows(raw.templateKinds, ([kd, uses, m]) => ({ key: kd, uses, machines: m })), K, 'kind');
   const styles = { build: {}, create: {} };
   for (const [kind, style, uses, m, withPolicies, governed] of raw.styles ?? []) {
     if (!['build', 'create'].includes(kind) || !['v1', 'v2'].includes(style)) continue;
@@ -66,7 +96,7 @@ export function buildUsage(raw, refreshed = new Date().toISOString()) {
   const cm = c[CONNECTIONS.length] ?? 0;
   const connections = { machines: cm, ...Object.fromEntries(CONNECTIONS.map((x, i) => [x, atLeastK(c[i] ?? 0, cm) === null ? null : (c[i] ?? 0) >= K ? c[i] : null])) };
   const trends = rows(raw.trends, ([week, active, build, deploy, create]) => ({ week: String(week).slice(0, 10), active: n(active), build: n(build), deploy: n(deploy), create: n(create) }));
-  const out = { schema: 1, refreshed, window: { days: WINDOW_DAYS, k: K, trendWeeks: TREND_WEEKS }, totals, countries, versions, platforms: { os }, features, templates, styles, outcomes, connections, trends };
+  const out = { schema: 1, refreshed, window: { days: WINDOW_DAYS, k: K, trendWeeks: TREND_WEEKS }, totals, countries, regions, versions, platforms: { os }, features, featureAreas, templates, templateKinds, styles, outcomes, connections, trends };
   out.empty = totals.active.quarter === 0 && Object.values(totals.events).every((x) => x === 0);
   assertSafe(out);
   return out;
@@ -108,10 +138,16 @@ const W = `timestamp > now() - interval ${WINDOW_DAYS} day`;
 const S = (p) => `toString(properties.${p})`;
 const TRUE = (p) => `${S(p)} in ('true', '1')`;
 
+const tr = (expr, map) => { const ks = Object.keys(map); return `transform(${expr}, [${ks.map((k) => `'${k}'`).join(', ')}], [${ks.map((k) => `'${map[k].replace(/'/g, "\\'")}'`).join(', ')}], 'Other')`; };
+const KIND = `multiIf(${S('template')} = 'blank', 'blank', ${S('template')} = 'other' or ${S('template')} = '', 'other', ${S('template')} like '%-governed' or ${S('template')} like '%-secured', 'governed', ${S('template')} in (${MOCKED_TEMPLATES.map((t) => `'${t}'`).join(', ')}), 'mocked', 'usecase')`;
+
 export const QUERIES = {
   active: `select uniqExactIf(distinct_id, timestamp > now() - interval 1 day), uniqExactIf(distinct_id, timestamp > now() - interval 7 day), uniqExactIf(distinct_id, ${W}), uniqExact(distinct_id) from events where ${E} = 'heartbeat' and timestamp > now() - interval 90 day`,
   events: `select ${E} as e, count() from events where ${IN} and ${W} group by e`,
   countries: `select properties.$geoip_country_code as c, any(properties.$geoip_country_name), uniqExact(distinct_id) from events where ${IN} and ${W} group by c`,
+  regions: `select ${tr("toString(properties.$geoip_country_code)", REGIONS)} as r, uniqExact(distinct_id) from events where ${IN} and ${W} group by r`,
+  featureAreas: `select ${tr(S('id'), FEATURE_AREAS)} as a, count(), uniqExact(distinct_id) from events where ${E} = 'feature' and ${W} group by a`,
+  templateKinds: `select ${KIND} as k, count(), uniqExact(distinct_id) from events where ${E} = 'create' and ${W} group by k`,
   versions: `select ${S('extVersion')} as v, uniqExact(distinct_id) from events where ${IN} and ${W} group by v`,
   os: `select ${S('os')} as v, uniqExact(distinct_id) from events where ${IN} and ${W} group by v`,
   features: `select ${S('id')} as id, count(), uniqExact(distinct_id) from events where ${E} = 'feature' and ${W} group by id`,

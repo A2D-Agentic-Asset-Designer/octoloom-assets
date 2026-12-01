@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Daily usage aggregation (octoloom#333): queries PostHog EU server-side, keeps only aggregates (k >= 5)
+// Daily usage aggregation (octoloom#333): queries PostHog EU server-side, keeps only aggregates (k >= 3)
 // and writes docs/assets/usage.json plus the monthly copy docs/assets/usage/YYYY-MM.json.
 // Env: POSTHOG_QUERY_KEY (secret, read-only, project-scoped), POSTHOG_PROJECT_ID, POSTHOG_HOST (default EU).
 // A failed query leaves the previous files untouched and exits with code 1. Nothing secret is ever logged.

@@ -1,4 +1,4 @@
-// Usage page of the docs site (octoloom#334). Reads assets/usage.json (aggregates only, k >= 5, written by the
+// Usage page of the docs site (octoloom#334). Reads assets/usage.json (aggregates only, k >= 3, written by the
 // usage Action, octoloom#333) and paints stat cards, the world map, bars and the weekly trend.
 // No third-party code, no tracking, no cookies. All labels go in with textContent.
 (function () {
@@ -10,6 +10,7 @@
     'agentNetwork.openVisual': 'Open canvas', 'agentNetwork.openText': 'Open as text', 'agentNetwork.undeploy': 'Undeploy',
     'agentNetwork.unpublish': 'Unpublish', 'agentNetwork.status': 'Deployment status', 'agentNetwork.checkGateway': 'Check gateway',
   };
+  var KINDS = { usecase: 'Use case', governed: 'Governed / secured', mocked: 'Fully mocked', blank: 'Blank', other: 'Newer catalog templates', Other: 'Other' };
   var CONN = { anypoint: 'Agent Fabric', a2d: 'A²D', p4a: 'P4A', idmc: 'Headless IDMC' };
   function fmt(n) { return n === null || n === undefined ? '–' : Math.round(n).toLocaleString('en-US'); }
   function get(o, p) { return p.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
@@ -31,7 +32,7 @@
 
   function bars(host, rows) {
     host.textContent = '';
-    if (!rows.length) { host.appendChild(el('p', 'ol-u-none', 'No group of at least 5 machines yet.')); return; }
+    if (!rows.length) { host.appendChild(el('p', 'ol-u-none', 'No group of at least 3 machines yet.')); return; }
     var max = Math.max.apply(null, rows.map(function (r) { return r.value; })) || 1;
     rows.forEach(function (r) {
       var row = el('div', 'ol-u-bar');
@@ -106,6 +107,9 @@
     root.querySelectorAll('[data-u]').forEach(function (e) { var x = get(v, e.getAttribute('data-u')); e.textContent = typeof x === 'string' ? x : fmt(x); });
     map(root, u.countries || []);
     table(root, 'countries', (u.countries || []).map(function (c) { return [c.name || c.code, fmt(c.machines)]; }));
+    bars(root.querySelector('[data-u-bars="regions"]'), (u.regions || []).map(function (r) { return { label: r.region, value: r.machines, unit: 'machines' }; }));
+    bars(root.querySelector('[data-u-bars="featureAreas"]'), (u.featureAreas || []).map(function (a) { return { label: a.area, value: a.machines, unit: 'machines' }; }));
+    bars(root.querySelector('[data-u-bars="templateKinds"]'), (u.templateKinds || []).map(function (t) { return { label: KINDS[t.kind] || t.kind, value: t.uses, unit: 'projects' }; }));
     bars(root.querySelector('[data-u-bars="features"]'), (u.features || []).slice(0, 12).map(function (f) { return { label: f.id === 'Other' ? 'Other' : label(f.id), value: f.machines, unit: 'machines' }; }));
     bars(root.querySelector('[data-u-bars="templates"]'), (u.templates || []).slice(0, 12).map(function (t) { return { label: t.template + (t.style === 'other' ? '' : ' (' + t.style + ')'), value: t.uses, unit: 'projects' }; }));
     var cm = (u.connections || {}).machines || 0;
