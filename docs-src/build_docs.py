@@ -145,12 +145,24 @@ FEATURE_VIDEOS = {
 }
 
 
-def has_video(name): return os.path.exists(os.path.join(VIDS, name + '.mp4'))
+# Tutorial videos are hosted in their own repo (A2D-Agentic-Asset-Designer/octoloom-videos, its own GitHub Pages site),
+# so the docs site stays far below the 1 GB Pages limit. remote_videos.json lists them: {name: {"dur": seconds, "mb": size}}.
+REMOTE_BASE = 'https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/'
+try: REMOTE = json.load(open(os.path.join(HERE, 'remote_videos.json'))).get('videos', {})
+except FileNotFoundError: REMOTE = {}
+
+
+def has_video(name): return name in REMOTE or os.path.exists(os.path.join(VIDS, name + '.mp4'))
+
+
+def vsrc(name, up, ext):
+    """URL of a video file (ext 'mp4' / 'png'): the videos repo for remote ones, else the docs site's assets."""
+    return f'{REMOTE_BASE}{name}.{ext}' if name in REMOTE else f'{up}assets/videos/{name}.{ext}'
 
 
 def video(name, up, label):
     # raw HTML is not rewritten by mkdocs: up is relative to the served page (<page>/index.html)
-    return (f'<video controls playsinline preload="none" poster="{up}assets/videos/{name}.png" src="{up}assets/videos/{name}.mp4" '
+    return (f'<video controls playsinline preload="none" poster="{vsrc(name, up, 'png')}" src="{vsrc(name, up, 'mp4')}" '
             f'aria-label="{label}" style="width:100%;border-radius:8px"></video>')
 
 
@@ -165,6 +177,9 @@ TPL_KINDS = [('use-cases', 'Use cases', lambda t: t['category'] == 'usecase' and
 
 
 def vdur(name):
+    if name in REMOTE:
+        d = REMOTE[name].get('dur') or 0
+        return f'{int(d // 60)}:{int(d % 60):02d}' if d else ''
     try:
         d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                   os.path.join(VIDS, name + '.mp4')], capture_output=True, text=True).stdout)
@@ -210,8 +225,8 @@ def gallery_html(items, rel, search=False):
         links = ''.join(f'<a href="{up}{html.escape(re.sub(r"(index)?\.md$", "", h))}">{html.escape(l)}</a>' for l, h in it['links'])
         tags = ''.join(f'<span class="ol-vg-tag">{html.escape(x)}</span>' for x in it['tags'])
         out.append(f'<figure class="ol-vg-item" data-tags="{html.escape("|".join(it["tags"]))}" data-q="{html.escape((it["title"] + " " + it["text"] + " " + " ".join(it["tags"])).lower())}">'
-                   f'<a class="ol-vg-card" href="{up}assets/videos/{n}.mp4" data-poster="{up}assets/videos/{n}.png" data-title="{html.escape(it["title"])}">'
-                   f'<img src="{up}assets/videos/{n}.png" alt="" loading="lazy"><span class="ol-vg-play" aria-hidden="true"></span>'
+                   f'<a class="ol-vg-card" href="{vsrc(n, up, 'mp4')}" data-poster="{vsrc(n, up, 'png')}" data-title="{html.escape(it["title"])}">'
+                   f'<img src="{vsrc(n, up, 'png')}" alt="" loading="lazy"><span class="ol-vg-play" aria-hidden="true"></span>'
                    + (f'<span class="ol-vg-dur">{d}</span>' if d else '') +
                    f'</a><figcaption><b>{html.escape(it["title"])}</b><span class="ol-vg-text">{html.escape(it["text"])}</span>'
                    f'<span class="ol-vg-tags">{tags}</span>' + (f'<span class="ol-vg-links">{links}</span>' if links else '') + '</figcaption></figure>')

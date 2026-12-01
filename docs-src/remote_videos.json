@@ -1,0 +1,24 @@
+{
+ "videos": {
+  "tut-v2-campaign-studio": {
+   "dur": 840.0,
+   "mb": 17.2
+  },
+  "tut-v2-incident-response": {
+   "dur": 1079.9,
+   "mb": 22.3
+  },
+  "tut-v2-kyc-onboarding": {
+   "dur": 924.2,
+   "mb": 19.6
+  },
+  "tut-v2-loan-origination": {
+   "dur": 1124.0,
+   "mb": 23.5
+  },
+  "tut-v2-retail-returns": {
+   "dur": 703.5,
+   "mb": 14.9
+  }
+ }
+}

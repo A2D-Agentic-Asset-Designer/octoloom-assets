@@ -143,6 +143,8 @@ The **Share** icon in the chat header opens the Share dialog. **A²D sessions** 
 
 ## Path 3: Build it from scratch
 
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-incident-response.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-incident-response.mp4" aria-label="IT Incident Response: build it from scratch" style="width:100%;border-radius:8px"></video>
+
 Here you build the same network yourself, starting from a blank project. Every step uses a form, a menu or a button. You never import the template, and you never type YAML or AgentScript. The names below are the template's names without the `octo_ir2_` prefix. You can use your own names, but keep them consistent.
 
 > The text fields take plain values. Where a value looks like `${group.name}`, type it as shown: it is a **variable** that `exchange.json` declares and that deploy fills in.

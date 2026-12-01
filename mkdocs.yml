@@ -50,7 +50,7 @@ extra_javascript:
 extra:
   generator: false
   version: "0.9.29"
-  installs: "159"
+  installs: "160"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
   social:
     - icon: material/microsoft-visual-studio-code
@@ -105,6 +105,12 @@ nav:
           - "Deploy and run": video-gallery/module-deploy.md
           - "Chat and observe": video-gallery/module-chat.md
           - "Help": video-gallery/module-help.md
+      - "Tutorials":
+          - "All tutorial videos": video-gallery/tutorials.md
+          - "Deterministic": video-gallery/tutorials-v2.md
+      - "Templates":
+          - "All template videos": video-gallery/templates.md
+          - "Use cases": video-gallery/templates-use-cases.md
   - "Using Octoloom":
       - "All features": features/index.md
       - "Start":
@@ -149,6 +155,7 @@ nav:
       - "Settings": reference/settings.md
   - "Templates":
       - "All templates": catalog/index.md
+      - "Template videos": catalog/videos.md
       - "Probabilistic":
           - "Employee Onboarding": catalog/v1-employee-onboarding.md
           - "Employee Onboarding: governed": catalog/v1-employee-onboarding-governed.md
@@ -196,6 +203,7 @@ nav:
           - "IDMC Data Trust (needs Informatica IDMC)": catalog/v2-idmc-data-trust.md
   - "Tutorials":
       - "All tutorials": tutorials/index.md
+      - "Tutorial videos": tutorials/videos.md
       - "Probabilistic":
           - "Employee Onboarding": tutorials/v1-employee-onboarding.md
           - "Employee Onboarding: governed": tutorials/v1-employee-onboarding-governed.md
