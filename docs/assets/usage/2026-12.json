@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "refreshed": "2026-12-01T16:00:29.415Z",
+  "window": {
+    "days": 30,
+    "k": 3,
+    "trendWeeks": 12
+  },
+  "totals": {
+    "active": {
+      "day": 21,
+      "week": 30,
+      "month": 30,
+      "quarter": 30
+    },
+    "events": {
+      "build": 10,
+      "validate": 3,
+      "publish": 8,
+      "deploy": 35,
+      "governance": 5,
+      "create": 21
+    }
+  },
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "machines": 11
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "machines": 6
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "machines": 3
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "machines": 3
+    },
+    {
+      "code": "NL",
+      "name": "The Netherlands",
+      "machines": 3
+    },
+    {
+      "code": "Other",
+      "machines": 12
+    }
+  ],
+  "regions": [
+    {
+      "region": "Europe",
+      "machines": 16
+    },
+    {
+      "region": "North America",
+      "machines": 11
+    },
+    {
+      "region": "Asia-Pacific",
+      "machines": 4
+    },
+    {
+      "region": "Latin America",
+      "machines": 3
+    }
+  ],
+  "versions": [
+    {
+      "version": "0.9.29",
+      "machines": 31
+    }
+  ],
+  "platforms": {
+    "os": [
+      {
+        "os": "mac",
+        "machines": 27
+      },
+      {
+        "os": "win",
+        "machines": 4
+      }
+    ]
+  },
+  "features": [
+    {
+      "id": "agentNetwork.connectAnypoint",
+      "machines": 7,
+      "uses": 8
+    },
+    {
+      "id": "agentNetwork.newProject",
+      "machines": 7,
+      "uses": 10
+    },
+    {
+      "id": "agentNetwork.openChat",
+      "machines": 7,
+      "uses": 13
+    },
+    {
+      "id": "agentNetwork.quickStart",
+      "machines": 6,
+      "uses": 7
+    },
+    {
+      "id": "agentNetwork.status",
+      "machines": 6,
+      "uses": 6
+    },
+    {
+      "id": "agentNetwork.openFromExchange",
+      "machines": 5,
+      "uses": 7
+    },
+    {
+      "id": "agentNetwork.openVisual",
+      "machines": 5,
+      "uses": 9
+    },
+    {
+      "id": "agentNetwork.build",
+      "machines": 4,
+      "uses": 5
+    },
+    {
+      "id": "agentNetwork.deploy",
+      "machines": 3,
+      "uses": 8
+    },
+    {
+      "id": "agentNetwork.undeploy",
+      "machines": 3,
+      "uses": 3
+    },
+    {
+      "id": "Other",
+      "machines": 30,
+      "uses": 42
+    }
+  ],
+  "featureAreas": [
+    {
+      "area": "Start & projects",
+      "machines": 12,
+      "uses": 32
+    },
+    {
+      "area": "Connections",
+      "machines": 8,
+      "uses": 16
+    },
+    {
+      "area": "Publish & deploy",
+      "machines": 7,
+      "uses": 25
+    },
+    {
+      "area": "Run & chat",
+      "machines": 7,
+      "uses": 21
+    },
+    {
+      "area": "Design",
+      "machines": 6,
+      "uses": 12
+    },
+    {
+      "area": "Validate & build",
+      "machines": 4,
+      "uses": 7
+    }
+  ],
+  "templates": [
+    {
+      "style": "other",
+      "template": "Other",
+      "machines": 12,
+      "uses": 21
+    }
+  ],
+  "templateKinds": [
+    {
+      "kind": "mocked",
+      "machines": 3,
+      "uses": 13
+    },
+    {
+      "kind": "Other",
+      "machines": 4,
+      "uses": 8
+    }
+  ],
+  "styles": {
+    "build": {
+      "v2": {
+        "uses": 10,
+        "machines": 4,
+        "withPolicies": 0,
+        "governed": 0
+      }
+    },
+    "create": {
+      "v1": null,
+      "v2": {
+        "uses": 20,
+        "machines": 5
+      }
+    }
+  },
+  "outcomes": {
+    "build": {
+      "fail": 6,
+      "ok": 4
+    },
+    "validate": null,
+    "publish": null,
+    "deploy": {
+      "ok": 25,
+      "fail": 10
+    },
+    "governance": null
+  },
+  "connections": {
+    "machines": 30,
+    "anypoint": 12,
+    "a2d": 12,
+    "p4a": 8,
+    "idmc": 4
+  },
+  "trends": [
+    {
+      "week": "2026-11-23",
+      "active": 22,
+      "build": 9,
+      "deploy": 23,
+      "create": 14
+    },
+    {
+      "week": "2026-11-30",
+      "active": 25,
+      "build": 1,
+      "deploy": 12,
+      "create": 7
+    }
+  ],
+  "empty": false
+}
