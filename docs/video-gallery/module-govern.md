@@ -1,0 +1,10 @@
+<span class="ol-pill">Video Gallery · Modules</span>
+
+# Govern
+
+<p class="lede">The videos of the <strong>Govern</strong> module.</p>
+
+<div class="ol-vg" markdown="0">
+<figure class="ol-vg-item" data-tags="Govern" data-q="governance rulesets, findings, fix and fix all, the report and the canvas marks. govern"><a class="ol-vg-card" href="../../assets/videos/governance.mp4" data-poster="../../assets/videos/governance.png" data-title="Governance"><img src="../../assets/videos/governance.png" alt="" loading="lazy"><span class="ol-vg-play" aria-hidden="true"></span><span class="ol-vg-dur">3:31</span></a><figcaption><b>Governance</b><span class="ol-vg-text">Rulesets, findings, Fix and Fix all, the report and the canvas marks.</span><span class="ol-vg-tags"><span class="ol-vg-tag">Govern</span></span><span class="ol-vg-links"><a href="../../features/governance-rulesets-for-brokers-agents-and-mcp-servers">Governance</a></span></figcaption></figure>
+<figure class="ol-vg-item" data-tags="Govern" data-q="coverage map policy, authentication and governance coverage of every network on this machine. govern"><a class="ol-vg-card" href="../../assets/videos/coverage-map.mp4" data-poster="../../assets/videos/coverage-map.png" data-title="Coverage map"><img src="../../assets/videos/coverage-map.png" alt="" loading="lazy"><span class="ol-vg-play" aria-hidden="true"></span><span class="ol-vg-dur">3:11</span></a><figcaption><b>Coverage map</b><span class="ol-vg-text">Policy, authentication and governance coverage of every network on this machine.</span><span class="ol-vg-tags"><span class="ol-vg-tag">Govern</span></span><span class="ol-vg-links"><a href="../../features/coverage-map">Coverage map</a></span></figcaption></figure>
+</div>

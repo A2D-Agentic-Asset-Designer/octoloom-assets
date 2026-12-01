@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     The floating **i** button, bottom right of every Octoloom view
 
+!!! example "Watch: The Explain button"
+    Ask Octoloom what any button, card or field does, without leaving the view.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/explain.png" src="../../assets/videos/explain.mp4" aria-label="The Explain button" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Explain on the network canvas](../assets/ui/explain-anything-light.webp#only-light){ loading=lazy }
 ![Explain on the network canvas](../assets/ui/explain-anything-dark.webp#only-dark){ loading=lazy }

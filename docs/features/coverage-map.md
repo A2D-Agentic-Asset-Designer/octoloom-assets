@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     **Home → Your statistics → Coverage map** · *Octoloom: Coverage Map*
 
+!!! example "Watch: Coverage map"
+    Policy, authentication and governance coverage of every network on this machine.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/coverage-map.png" src="../../assets/videos/coverage-map.mp4" aria-label="Coverage map" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Coverage map: summary cards, asset origins, the Overview table and the details of a network](../assets/ui/coverage-map-annot-light.webp#only-light){ loading=lazy }
 ![Coverage map: summary cards, asset origins, the Overview table and the details of a network](../assets/ui/coverage-map-annot-dark.webp#only-dark){ loading=lazy }

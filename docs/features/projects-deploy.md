@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Side bar → **Projects & Deploy**
 
+!!! example "Watch: The side bar"
+    Setup & Connect, Projects & Deploy and the Asset Palette.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/sidebar.png" src="../../assets/videos/sidebar.mp4" aria-label="The side bar" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Projects & Deploy with a 1.0 and a 2.0 project](../assets/ui/projects-deploy-annot-light.webp#only-light){ loading=lazy }
 ![Projects & Deploy with a 1.0 and a 2.0 project](../assets/ui/projects-deploy-annot-dark.webp#only-dark){ loading=lazy }

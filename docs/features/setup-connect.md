@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Side bar → **Setup & Connect**
 
+!!! example "Watch: The side bar"
+    Setup & Connect, Projects & Deploy and the Asset Palette.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/sidebar.png" src="../../assets/videos/sidebar.mp4" aria-label="The side bar" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Setup & Connect: connections, tooling and appearance](../assets/ui/setup-connect-annot-light.webp#only-light){ loading=lazy }
 ![Setup & Connect: connections, tooling and appearance](../assets/ui/setup-connect-annot-dark.webp#only-dark){ loading=lazy }

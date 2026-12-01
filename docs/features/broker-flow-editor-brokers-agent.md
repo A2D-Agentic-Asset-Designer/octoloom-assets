@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Open `brokers/*.agent` · **Flow** on a 2.0 broker card
 
+!!! example "Watch: Probabilistic vs Deterministic networks"
+    What each style does and when to use which.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/prob-vs-det.png" src="../../assets/videos/prob-vs-det.mp4" aria-label="Probabilistic vs Deterministic networks" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![A 2.0 broker flow: explorer, nodes and transitions](../assets/ui/agent-flow-annot-light.webp#only-light){ loading=lazy }
 ![A 2.0 broker flow: explorer, nodes and transitions](../assets/ui/agent-flow-annot-dark.webp#only-dark){ loading=lazy }

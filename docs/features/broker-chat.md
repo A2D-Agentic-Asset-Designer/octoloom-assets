@@ -7,6 +7,16 @@
 !!! info "Where to find it"
     Projects & Deploy → **Chat** on a deployment · *Octoloom: Chat*
 
+!!! example "Watch: Chat, traces and the Agent Network Tracer"
+    Talk to a broker, read every span, follow a task through the network.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/chat-traces-tracer.png" src="../../assets/videos/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
+
+!!! example "Watch: Exploratory sessions"
+    Share a broker with testers through A²D, collect ratings and comments, continue in the chat.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/exploratory.png" src="../../assets/videos/exploratory.mp4" aria-label="Exploratory sessions" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Chat with live progress updates](../assets/ui/chat-progress-annot-light.webp#only-light){ loading=lazy }
 ![Chat with live progress updates](../assets/ui/chat-progress-annot-dark.webp#only-dark){ loading=lazy }

@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     **Projects & Deploy → Exchange icon** · *Octoloom: Agent Network from Exchange*
 
+!!! example "Watch: Load from Exchange"
+    Open an agent network from Exchange; when it is deployed, the chat is ready.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/exchange.png" src="../../assets/videos/exchange.mp4" aria-label="Load from Exchange" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Agent network from Exchange: networks of the org, version picker and Save to](../assets/ui/exchange-import-annot-light.webp#only-light){ loading=lazy }
 ![Agent network from Exchange: networks of the org, version picker and Save to](../assets/ui/exchange-import-annot-dark.webp#only-dark){ loading=lazy }

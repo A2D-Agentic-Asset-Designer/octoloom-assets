@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Projects & Deploy → **Governance** icon · *Octoloom: Governance*
 
+!!! example "Watch: Governance"
+    Rulesets, findings, Fix and Fix all, the report and the canvas marks.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/governance.png" src="../../assets/videos/governance.mp4" aria-label="Governance" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Governance: rulesets, the project canvas and findings](../assets/ui/governance-annot-light.webp#only-light){ loading=lazy }
 ![Governance: rulesets, the project canvas and findings](../assets/ui/governance-annot-dark.webp#only-dark){ loading=lazy }

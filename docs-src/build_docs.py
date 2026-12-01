@@ -114,6 +114,154 @@ CTL_DESC = {
 }
 
 
+# Videos (octoloom#396): the files live in docs-src/videos (the generator rebuilds docs/), one <name>.mp4 + <name>.png poster each.
+VIDS = os.path.join(HERE, 'videos')
+VIDEO_TITLES = {
+    'pitch': ('Octoloom in 3 minutes', 'Design-first agent orchestration: the whole tool in one tour.'),
+    'governance': ('Governance', 'Rulesets, findings, Fix and Fix all, the report and the canvas marks.'),
+    'chat-traces-tracer': ('Chat, traces and the Agent Network Tracer', 'Talk to a broker, read every span, follow a task through the network.'),
+    'exploratory': ('Exploratory sessions', 'Share a broker with testers through A²D, collect ratings and comments, continue in the chat.'),
+    'coverage-map': ('Coverage map', 'Policy, authentication and governance coverage of every network on this machine.'),
+    'explain': ('The Explain button', 'Ask Octoloom what any button, card or field does, without leaving the view.'),
+    'sidebar': ('The side bar', 'Setup & Connect, Projects & Deploy and the Asset Palette.'),
+    'prob-vs-det': ('Probabilistic vs Deterministic networks', 'What each style does and when to use which.'),
+    'exchange': ('Load from Exchange', 'Open an agent network from Exchange; when it is deployed, the chat is ready.'),
+    'templates': ('Templates', 'Use cases, technical use cases and fully mocked templates: create, run locally, deploy and chat.'),
+}
+# feature page slug -> the videos shown on it
+FEATURE_VIDEOS = {
+    'governance-rulesets-for-brokers-agents-and-mcp-servers': ['governance'],
+    'broker-chat': ['chat-traces-tracer', 'exploratory'],
+    'agent-network-tracer': ['chat-traces-tracer'],
+    'coverage-map': ['coverage-map'],
+    'explain-anything': ['explain'],
+    'setup-connect': ['sidebar'],
+    'projects-deploy': ['sidebar'],
+    'asset-palette-agent-fabric-and-a2d': ['sidebar'],
+    'network-canvas-agent-network-yaml': ['prob-vs-det'],
+    'broker-flow-editor-brokers-agent': ['prob-vs-det'],
+    'agent-network-from-exchange': ['exchange'],
+    'new-project-from-templates': ['templates'],
+}
+
+
+def has_video(name): return os.path.exists(os.path.join(VIDS, name + '.mp4'))
+
+
+def video(name, up, label):
+    # raw HTML is not rewritten by mkdocs: up is relative to the served page (<page>/index.html)
+    return (f'<video controls playsinline preload="none" poster="{up}assets/videos/{name}.png" src="{up}assets/videos/{name}.mp4" '
+            f'aria-label="{label}" style="width:100%;border-radius:8px"></video>')
+
+
+# Video Gallery (octoloom#396): one card per video (thumbnail, duration, tags), a player overlay (gallery.js),
+# the whole gallery on the root page and filtered subsets on the module / tutorial / template pages.
+VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det']),
+                 ('govern', 'Govern', ['governance', 'coverage-map']), ('deploy', 'Deploy and run', ['sidebar']),
+                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'exploratory']), ('help', 'Help', ['explain'])]
+TPL_KINDS = [('use-cases', 'Use cases', lambda t: t['category'] == 'usecase' and not t.get('mocked')),
+             ('technical', 'Technical use cases', lambda t: t['category'] == 'technical'),
+             ('fully-mocked', 'Fully mocked', lambda t: bool(t.get('mocked')))]
+
+
+def vdur(name):
+    try:
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                  os.path.join(VIDS, name + '.mp4')], capture_output=True, text=True).stdout)
+        return f'{int(d // 60)}:{int(d % 60):02d}'
+    except Exception:
+        return ''
+
+
+def gallery_items():
+    """Every video with its groups: product, module:<id>, tutorial:<v1|v2>, template:<kind>."""
+    items = []
+    if has_video('pitch'):
+        items.append(dict(name='pitch', title=VIDEO_TITLES['pitch'][0], text=VIDEO_TITLES['pitch'][1], tags=['Product tour'], groups=['product'], links=[]))
+    for mid, mt, names in VIDEO_MODULES:
+        for n in names:
+            if not has_video(n): continue
+            pages = [s_ for s_, v in FEATURE_VIDEOS.items() if n in v]
+            items.append(dict(name=n, title=VIDEO_TITLES[n][0], text=VIDEO_TITLES[n][1], tags=[mt], groups=['module:' + mid],
+                              links=[((F.get(s_) or {}).get('nav') or s_, f'features/{s_}.md') for s_ in pages[:2]]))
+    for t in INDEX:
+        n = 'tut-' + t['id']
+        if not has_video(n) or not os.path.exists(os.path.join(TUTS, t['id'], 'README.md')): continue
+        kind = next(k for k, _, f in TPL_KINDS if f(t))
+        style = 'Probabilistic' if t['version'] == 'v1' else 'Deterministic'
+        items.append(dict(name=n, title=t['title'], text='Build it from scratch, step by step, then deploy and chat.',
+                          tags=[style, dict((k, l) for k, l, _ in TPL_KINDS)[kind]], groups=['tutorial:' + t['version'], 'template:' + kind],
+                          links=[('Tutorial', f'tutorials/{t["id"]}.md'), ('Template', f'catalog/{t["id"]}.md')]))
+    return items
+
+
+def gallery_html(items, rel, search=False):
+    """The card grid for the page at docs/<rel> (raw HTML, so paths are relative to the served page)."""
+    depth = rel.count('/') + (0 if rel.endswith('index.md') else 1)
+    up = '../' * depth
+    md_up = '../' * rel.count('/')
+    out = []
+    if search:
+        out += ['<div class="ol-vg-bar" markdown="0"><input type="search" class="ol-vg-search" placeholder="Search videos" aria-label="Search videos">'
+                '<span class="ol-vg-chips" role="group" aria-label="Filter"></span><span class="ol-vg-count" aria-live="polite"></span></div>', '']
+    out.append('<div class="ol-vg" markdown="0">')
+    for it in items:
+        n = it['name']; d = vdur(n)
+        links = ''.join(f'<a href="{up}{html.escape(re.sub(r"(index)?\.md$", "", h))}">{html.escape(l)}</a>' for l, h in it['links'])
+        tags = ''.join(f'<span class="ol-vg-tag">{html.escape(x)}</span>' for x in it['tags'])
+        out.append(f'<figure class="ol-vg-item" data-tags="{html.escape("|".join(it["tags"]))}" data-q="{html.escape((it["title"] + " " + it["text"] + " " + " ".join(it["tags"])).lower())}">'
+                   f'<a class="ol-vg-card" href="{up}assets/videos/{n}.mp4" data-poster="{up}assets/videos/{n}.png" data-title="{html.escape(it["title"])}">'
+                   f'<img src="{up}assets/videos/{n}.png" alt="" loading="lazy"><span class="ol-vg-play" aria-hidden="true"></span>'
+                   + (f'<span class="ol-vg-dur">{d}</span>' if d else '') +
+                   f'</a><figcaption><b>{html.escape(it["title"])}</b><span class="ol-vg-text">{html.escape(it["text"])}</span>'
+                   f'<span class="ol-vg-tags">{tags}</span>' + (f'<span class="ol-vg-links">{links}</span>' if links else '') + '</figcaption></figure>')
+    out.append('</div>')
+    return '\n'.join(out)
+
+
+def gpage(rel, pill, title, lede, items, search=False, groups=None):
+    md = [f'<span class="ol-pill">{pill}</span>', '', f'# {title}', '', f'<p class="lede">{lede}</p>', '']
+    if groups:
+        for gt, gi in groups:
+            if gi: md += [f'## {gt}', '', gallery_html(gi, rel, search=False), '']
+    else:
+        md += [gallery_html(items, rel, search), '']
+    write(rel, '\n'.join(md))
+    return rel
+
+
+def video_gallery():
+    """The Video Gallery nav section, plus the video pages of the Tutorials and Templates sections."""
+    items = gallery_items()
+    if not items: return None, None, None
+    sel = lambda g: [i for i in items if any(x == g or x.startswith(g + ':') for x in i['groups'])]
+    nav = [('All videos', gpage('video-gallery/index.md', 'Video Gallery', 'Video Gallery',
+            '<strong>Every Octoloom video in one place.</strong> Short feature videos, three to five minutes each, and one walkthrough per tutorial. '
+            'Click a card to play it; search or pick a filter to narrow the list.', items, search=True))]
+    if sel('product'):
+        nav.append(('Product tour', gpage('video-gallery/product-tour.md', 'Video Gallery', 'Product tour', 'Octoloom in one tour.', sel('product'))))
+    mods = []
+    for mid, mt, _ in VIDEO_MODULES:
+        if sel('module:' + mid):
+            mods.append((mt, gpage(f'video-gallery/module-{mid}.md', 'Video Gallery · Modules', mt, f'The videos of the <strong>{mt}</strong> module.', sel('module:' + mid))))
+    if mods:
+        nav.append(('Modules', [('All modules', gpage('video-gallery/modules.md', 'Video Gallery', 'Modules', 'Every feature video, by module.', sel('module'),
+                                                      groups=[(mt, sel('module:' + mid)) for mid, mt, _ in VIDEO_MODULES]))] + mods))
+    tg = [('Probabilistic', 'v1'), ('Deterministic', 'v2')]
+    if sel('tutorial'):
+        nav.append(('Tutorials', [('All tutorial videos', gpage('video-gallery/tutorials.md', 'Video Gallery', 'Tutorial videos',
+                                   'One walkthrough per tutorial: build the network from scratch, then deploy and chat.', sel('tutorial'), groups=[(l, sel('tutorial:' + v)) for l, v in tg]))]
+                    + [(l, gpage(f'video-gallery/tutorials-{v}.md', 'Video Gallery · Tutorials', f'{l} tutorial videos', f'The walkthroughs of the {l.lower()} tutorials.', sel('tutorial:' + v))) for l, v in tg if sel('tutorial:' + v)]))
+        nav.append(('Templates', [('All template videos', gpage('video-gallery/templates.md', 'Video Gallery', 'Template videos',
+                                   'Every template, built from scratch on video, by kind.', sel('template'), groups=[(l, sel('template:' + k)) for k, l, _ in TPL_KINDS]))]
+                    + [(l, gpage(f'video-gallery/templates-{k}.md', 'Video Gallery · Templates', l, f'The videos of the <strong>{l.lower()}</strong> templates.', sel('template:' + k))) for k, l, _ in TPL_KINDS if sel('template:' + k)]))
+    tut = gpage('tutorials/videos.md', 'Tutorials', 'Tutorial videos', 'Every tutorial on video: build it from scratch, then deploy and chat.', sel('tutorial'),
+                groups=[(l, sel('tutorial:' + v)) for l, v in tg]) if sel('tutorial') else None
+    tpl = gpage('catalog/videos.md', 'Templates', 'Template videos', 'Every template on video, by kind.', sel('template'),
+                groups=[(l, sel('template:' + k)) for k, l, _ in TPL_KINDS]) if sel('template') else None
+    return nav, tut, tpl
+
+
 def controls_table(shot, E_titles=None):
     ctl = SHOTS.get(shot, {}).get('controls') or []
     if not ctl: return ''
@@ -412,6 +560,8 @@ def features(E):
             md = [f'<span class="ol-pill">{sec}</span>', '', f'# {m.get("nav") or title}', '']
             if m.get('what'): md += [f'<p class="lede"><strong>{m["what"]}</strong> {m.get("why", "")}</p>', '']
             if m.get('where'): md += [f'!!! info "Where to find it"', f'    {m["where"]}', '']
+            for v_ in FEATURE_VIDEOS.get(s_, []):
+                if has_video(v_): md += [f'!!! example "Watch: {VIDEO_TITLES[v_][0]}"', f'    {VIDEO_TITLES[v_][1]}', '', indent(video(v_, "../../", VIDEO_TITLES[v_][0])), '']
             if first: md += [annotated(first, '../', shots[0][1]) if SHOTS.get(first, {}).get('controls') else img(first, '../', shots[0][1]), '']
             # Every other screenshot sits next to the step it shows, never in a section of its own (#347).
             how = m.get('how') or []
@@ -573,6 +723,9 @@ def templates():
                   f'| Asset prefix | `{t.get("prefix", "")}` |',
                   f'| Tutorial | [{t["title"]}: tutorial](../tutorials/{t["id"]}.md) |']
             if files: md.append(f'| Files | [templates/{t["id"]}]({files}) |')
+            if has_video('tut-' + t['id']):
+                md += ['', '## Watch it built', '', video('tut-' + t['id'], '../../', t['title'] + ': build it from scratch'), '',
+                       f'The walkthrough of the [tutorial](../tutorials/{t["id"]}.md), Path 3: Build it from scratch.']
             md += ['', '\n'.join(shots), body]
             write(f'catalog/{t["id"]}.md', '\n'.join(md))
             sub.append((t['title'], f'catalog/{t["id"]}.md'))
@@ -728,6 +881,8 @@ def tutorials():
         if os.path.isdir(os.path.join(REPO, 'media', 'onboarding', 'steps')):
             if '](../start/' not in body.split('## Path 1')[0]:
                 body = re.sub(r'(## Before you start\n\n(?:- .*\n)+)', lambda m: m.group(1) + prereq_line() + '\n', body, count=1)
+        if has_video('tut-' + t['id']):
+            body = re.sub(r'(## Path 3: Build it from scratch\n)', lambda m: m.group(1) + '\n' + video('tut-' + t['id'], '../../', t['title'] + ': build it from scratch') + '\n', body, count=1)
         write(f'tutorials/{t["id"]}.md', body)
         nav[t['version']].append((t['title'], f'tutorials/{t["id"]}.md'))
     ti = fix(open(os.path.join(TUTS, 'README.md')).read())
@@ -832,21 +987,25 @@ def main():
     shutil.copy(os.path.join(HERE, 'marketplace.js'), os.path.join(DOCS, 'assets', 'marketplace.js'))
     shutil.copy(os.path.join(HERE, 'usage.js'), os.path.join(DOCS, 'assets', 'usage.js'))
     shutil.copy(os.path.join(HERE, 'catalog.js'), os.path.join(DOCS, 'assets', 'catalog.js'))
+    shutil.copy(os.path.join(HERE, 'gallery.js'), os.path.join(DOCS, 'assets', 'gallery.js'))
     if os.path.isdir(UI): shutil.copytree(UI, os.path.join(DOCS, 'assets', 'ui'), ignore=shutil.ignore_patterns('index.json'))
+    if os.path.isdir(VIDS): shutil.copytree(VIDS, os.path.join(DOCS, 'assets', 'videos'))
     global MK
     MK = market_stats()
     version = PKG['version']
     write('index.md', home(version))
     tut = tutorials()
+    vg, vg_tut, vg_tpl = video_gallery()
     pre = prereqs()
     qs = quick_starts(E)
     nav = [('Get started', [('Introduction', 'index.md'), ('Getting started', 'getting-started.md')]
                            + ([('Before you start', pre)] if pre else []) + ([('Quick Starts', qs)] if qs else [])
                            + [('Install from the Marketplace', MARKET)]),
+           *([('Video Gallery', vg)] if vg else []),
            ('Using Octoloom', [('All features', 'features/index.md')] + features(E)),
            ('UI reference', [('Overview', 'reference/index.md')] + reference(E, G)),
-           ('Templates', [('All templates', 'catalog/index.md')] + templates()),
-           ('Tutorials', [('All tutorials', 'tutorials/index.md')] + tut)]
+           ('Templates', [('All templates', 'catalog/index.md')] + ([('Template videos', vg_tpl)] if vg_tpl else []) + templates()),
+           ('Tutorials', [('All tutorials', 'tutorials/index.md')] + ([('Tutorial videos', vg_tut)] if vg_tut else []) + tut)]
     sk = skills()
     if sk: nav.append(('Skills for AI assistants', [('Overview', 'skills/index.md')] + sk))
     ref_pages(); team()
@@ -908,6 +1067,7 @@ extra_javascript:
   - assets/marketplace.js
   - assets/usage.js
   - assets/catalog.js
+  - assets/gallery.js
 extra:
   generator: false
   version: "{version}"

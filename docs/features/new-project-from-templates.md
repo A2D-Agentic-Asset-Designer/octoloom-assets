@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     **Home → New … Network** · **Projects & Deploy → +** · *Octoloom: New Project*
 
+!!! example "Watch: Templates"
+    Use cases, technical use cases and fully mocked templates: create, run locally, deploy and chat.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/templates.png" src="../../assets/videos/templates.mp4" aria-label="Templates" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![New project: style, start from, the template list and the README preview](../assets/ui/new-project-annot-light.webp#only-light){ loading=lazy }
 ![New project: style, start from, the template list and the README preview](../assets/ui/new-project-annot-dark.webp#only-dark){ loading=lazy }

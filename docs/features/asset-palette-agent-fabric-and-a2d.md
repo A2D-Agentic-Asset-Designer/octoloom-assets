@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Side bar → **Asset Palette** · **Palette** button on the canvas
 
+!!! example "Watch: The side bar"
+    Setup & Connect, Projects & Deploy and the Asset Palette.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/sidebar.png" src="../../assets/videos/sidebar.mp4" aria-label="The side bar" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![Agent Fabric tab, LLMs filter](../assets/ui/assets-llm-annot-light.webp#only-light){ loading=lazy }
 ![Agent Fabric tab, LLMs filter](../assets/ui/assets-llm-annot-dark.webp#only-dark){ loading=lazy }

@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Open `agent-network.yaml` · **Network** in any Octoloom toolbar
 
+!!! example "Watch: Probabilistic vs Deterministic networks"
+    What each style does and when to use which.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/prob-vs-det.png" src="../../assets/videos/prob-vs-det.mp4" aria-label="Probabilistic vs Deterministic networks" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![A deterministic (2.0) network: broker, agents, MCP server and LLM](../assets/ui/network-v2-annot-light.webp#only-light){ loading=lazy }
 ![A deterministic (2.0) network: broker, agents, MCP server and LLM](../assets/ui/network-v2-annot-dark.webp#only-dark){ loading=lazy }
@@ -85,6 +90,7 @@
 - **Add menu with templates** (the *+* button): each component offers *Empty* or a ready-made entry: LLM providers (OpenAI, Azure OpenAI, Gemini, LLM through a gateway, Bedrock on v2), connections with a chosen authentication, reusable v2 policies, A2A 1.0 / 0.3.0 agents and HTTP / SSE MCP servers. Variables go into `exchange.json`; secrets have no default and are asked for at deploy time.
 - **Tool stack** on the left of the canvas: **+** Add, **Asset Palette**, **Auto layout** and **Minimize all**. Hover a button to see its name.
 - **Inspector** panel: identity, connections, interfaces (A2A card, skills), MCP tools, framework, tags, description, **policies** and a **connectivity test**. Drag its left edge to resize it.
+- **Connections and authentication:** the inspector of an agent, MCP server or LLM lists its connections with the full name and how each one authenticates (for example *OAuth 2.0 client credentials*, or *No authentication*). Authentication is set on the connection: click a row, or focus it and press <kbd>Enter</kbd>, to open it.
 - **Inline editing**: click a value with a dashed underline, or the pencil on a row, to edit it on the card. Examples: allowed MCP tools (multi-select read from Exchange or the live server), connection URL, LLM platform, broker loops and timeout.
 - **Allowed tools** (v1): choose any number of tools of an MCP server with checkboxes. No selection means all tools are allowed.
 - **Deterministic brokers** (v2) show the agents and MCP servers they use, grouped by section. *Link* adds the matching actions to the broker's `.agent` flow (`a2a://…` / `mcp://…`), and the trash icon removes them. An agent or MCP server that no broker uses shows a *Link to …* shortcut.

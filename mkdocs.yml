@@ -46,10 +46,11 @@ extra_javascript:
   - assets/marketplace.js
   - assets/usage.js
   - assets/catalog.js
+  - assets/gallery.js
 extra:
   generator: false
   version: "0.9.29"
-  installs: "146"
+  installs: "157"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
   social:
     - icon: material/microsoft-visual-studio-code
@@ -93,6 +94,17 @@ nav:
           - "Advanced": quick-starts/advanced.md
           - "Expert": quick-starts/expert.md
       - "Install from the Marketplace": https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
+  - "Video Gallery":
+      - "All videos": video-gallery/index.md
+      - "Product tour": video-gallery/product-tour.md
+      - "Modules":
+          - "All modules": video-gallery/modules.md
+          - "Start": video-gallery/module-start.md
+          - "Design": video-gallery/module-design.md
+          - "Govern": video-gallery/module-govern.md
+          - "Deploy and run": video-gallery/module-deploy.md
+          - "Chat and observe": video-gallery/module-chat.md
+          - "Help": video-gallery/module-help.md
   - "Using Octoloom":
       - "All features": features/index.md
       - "Start":

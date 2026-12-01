@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     Chat → **Show the tracer** · the Tracer icon under a reply
 
+!!! example "Watch: Chat, traces and the Agent Network Tracer"
+    Talk to a broker, read every span, follow a task through the network.
+
+    <video controls playsinline preload="none" poster="../../assets/videos/chat-traces-tracer.png" src="../../assets/videos/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-annot-light.webp#only-light){ loading=lazy }
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-annot-dark.webp#only-dark){ loading=lazy }
