@@ -12,9 +12,17 @@
    "dur": 921.5,
    "mb": 18.7
   },
+  "tut-v2-field-service-governed": {
+   "dur": 1136.6,
+   "mb": 24.6
+  },
   "tut-v2-incident-response": {
    "dur": 1079.9,
    "mb": 22.3
+  },
+  "tut-v2-incident-response-governed": {
+   "dur": 1256.5,
+   "mb": 27.4
   },
   "tut-v2-incident-response-secured": {
    "dur": 1365.4,
@@ -44,6 +52,10 @@
    "dur": 1124.0,
    "mb": 23.5
   },
+  "tut-v2-loan-origination-governed": {
+   "dur": 1336.7,
+   "mb": 29.9
+  },
   "tut-v2-retail-returns": {
    "dur": 703.5,
    "mb": 14.9
@@ -55,6 +67,10 @@
   "tut-v2-supply-chain": {
    "dur": 1033.9,
    "mb": 21.6
+  },
+  "tut-v2-supply-chain-governed": {
+   "dur": 1245.9,
+   "mb": 27.1
   },
   "tut-v2-supply-chain-secured": {
    "dur": 1346.2,
