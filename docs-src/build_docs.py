@@ -156,8 +156,11 @@ def has_video(name): return name in REMOTE or os.path.exists(os.path.join(VIDS, 
 
 
 def vsrc(name, up, ext):
-    """URL of a video file (ext 'mp4' / 'png'): the videos repo for remote ones, else the docs site's assets."""
-    return f'{REMOTE_BASE}{name}.{ext}' if name in REMOTE else f'{up}assets/videos/{name}.{ext}'
+    """URL of a video file (ext 'mp4' / 'png'): its videos repo for remote ones (each entry may name its own
+    'base', so the videos can spread over octoloom-videos, octoloom-videos-2, ... when one Pages site is full),
+    else the docs site's assets."""
+    if name in REMOTE: return f"{REMOTE[name].get('base', REMOTE_BASE)}{name}.{ext}"
+    return f'{up}assets/videos/{name}.{ext}'
 
 
 def video(name, up, label):
