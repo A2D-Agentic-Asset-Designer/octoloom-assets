@@ -62,8 +62,8 @@
   },
   "tut-v1-it-helpdesk": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 575.3,
-   "mb": 11.5
+   "dur": 652.3,
+   "mb": 13.1
   },
   "tut-v2-campaign-studio": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -77,8 +77,8 @@
   },
   "tut-v2-event-ticketing": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 973.5,
-   "mb": 18.2
+   "dur": 911.9,
+   "mb": 18.7
   },
   "tut-v2-field-service": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -147,13 +147,13 @@
   },
   "tut-v2-retail-returns": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 703.5,
-   "mb": 14.9
+   "dur": 804.2,
+   "mb": 16.9
   },
   "tut-v2-retail-returns-governed": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 800.0,
-   "mb": 17.7
+   "dur": 889.0,
+   "mb": 19.6
   },
   "tut-v2-supply-chain": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -172,8 +172,8 @@
   },
   "tut-v2-utility-outage": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 987.8,
-   "mb": 19.8
+   "dur": 1042.6,
+   "mb": 21.6
   },
   "tut-v2-warranty-repair": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
