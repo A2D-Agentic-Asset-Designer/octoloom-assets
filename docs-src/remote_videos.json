@@ -4,13 +4,25 @@
    "dur": 840.0,
    "mb": 17.2
   },
+  "tut-v2-field-service": {
+   "dur": 921.5,
+   "mb": 18.7
+  },
   "tut-v2-incident-response": {
    "dur": 1079.9,
    "mb": 22.3
   },
+  "tut-v2-insurance-claims": {
+   "dur": 907.9,
+   "mb": 18.3
+  },
   "tut-v2-kyc-onboarding": {
    "dur": 924.2,
    "mb": 19.6
+  },
+  "tut-v2-kyc-onboarding-secured": {
+   "dur": 1159.3,
+   "mb": 25.7
   },
   "tut-v2-loan-origination": {
    "dur": 1124.0,
@@ -19,6 +31,14 @@
   "tut-v2-retail-returns": {
    "dur": 703.5,
    "mb": 14.9
+  },
+  "tut-v2-supply-chain": {
+   "dur": 1033.9,
+   "mb": 21.6
+  },
+  "tut-v2-supply-chain-secured": {
+   "dur": 1346.2,
+   "mb": 29.8
   }
  }
 }

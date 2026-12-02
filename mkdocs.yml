@@ -111,6 +111,7 @@ nav:
       - "Templates":
           - "All template videos": video-gallery/templates.md
           - "Use cases": video-gallery/templates-use-cases.md
+          - "Technical use cases": video-gallery/templates-technical.md
   - "Using Octoloom":
       - "All features": features/index.md
       - "Start":

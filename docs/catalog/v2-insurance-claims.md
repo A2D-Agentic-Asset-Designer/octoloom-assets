@@ -13,6 +13,12 @@
 | Tutorial | [Insurance Claims (FNOL to Payout): tutorial](../tutorials/v2-insurance-claims.md) |
 | Files | [templates/v2-insurance-claims](https://github.com/A2D-Agentic-Asset-Designer/octoloom-assets/tree/main/templates/v2-insurance-claims) |
 
+## Watch it built
+
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-insurance-claims.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-insurance-claims.mp4" aria-label="Insurance Claims (FNOL to Payout): build it from scratch" style="width:100%;border-radius:8px"></video>
+
+The walkthrough of the [tutorial](../tutorials/v2-insurance-claims.md), Path 3: Build it from scratch.
+
 ![The network canvas](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-insurance-claims/img/canvas.png)
 <small>The network canvas</small>
 
