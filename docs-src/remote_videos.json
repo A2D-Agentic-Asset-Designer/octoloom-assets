@@ -60,10 +60,35 @@
    "dur": 203.8,
    "mb": 7.8
   },
+  "tut-v1-customer-service": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 599.5,
+   "mb": 11.9
+  },
+  "tut-v1-hr-leave": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 513.2,
+   "mb": 10.6
+  },
   "tut-v1-it-helpdesk": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 652.3,
    "mb": 13.1
+  },
+  "tut-v1-patient-intake": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 528.3,
+   "mb": 10.9
+  },
+  "tut-v1-procurement": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 676.0,
+   "mb": 13.6
+  },
+  "tut-v1-travel-expense": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 831.2,
+   "mb": 17.4
   },
   "tut-v2-campaign-studio": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
