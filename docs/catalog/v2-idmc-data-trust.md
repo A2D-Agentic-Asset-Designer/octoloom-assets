@@ -12,6 +12,12 @@
 | Asset prefix | `octo_iv2` |
 | Tutorial | [IDMC Data Trust (needs Informatica IDMC): tutorial](../tutorials/v2-idmc-data-trust.md) |
 
+## Watch it built
+
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-idmc-data-trust.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-idmc-data-trust.mp4" aria-label="IDMC Data Trust (needs Informatica IDMC): build it from scratch" style="width:100%;border-radius:8px"></video>
+
+The walkthrough of the [tutorial](../tutorials/v2-idmc-data-trust.md), Path 3: Build it from scratch.
+
 ![The network canvas](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-idmc-data-trust/img/canvas.png)
 <small>The network canvas</small>
 

@@ -13,6 +13,12 @@
 | Tutorial | [Warranty Repair (fully mocked): tutorial](../tutorials/v2-warranty-repair.md) |
 | Files | [templates/v2-warranty-repair](https://github.com/A2D-Agentic-Asset-Designer/octoloom-assets/tree/main/templates/v2-warranty-repair) |
 
+## Watch it built
+
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-warranty-repair.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-warranty-repair.mp4" aria-label="Warranty Repair (fully mocked): build it from scratch" style="width:100%;border-radius:8px"></video>
+
+The walkthrough of the [tutorial](../tutorials/v2-warranty-repair.md), Path 3: Build it from scratch.
+
 ![The network canvas](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-warranty-repair/img/canvas.png)
 <small>The network canvas</small>
 

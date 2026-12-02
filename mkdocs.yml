@@ -107,11 +107,13 @@ nav:
           - "Help": video-gallery/module-help.md
       - "Tutorials":
           - "All tutorial videos": video-gallery/tutorials.md
+          - "Probabilistic": video-gallery/tutorials-v1.md
           - "Deterministic": video-gallery/tutorials-v2.md
       - "Templates":
           - "All template videos": video-gallery/templates.md
           - "Use cases": video-gallery/templates-use-cases.md
           - "Technical use cases": video-gallery/templates-technical.md
+          - "Fully mocked": video-gallery/templates-fully-mocked.md
   - "Using Octoloom":
       - "All features": features/index.md
       - "Start":

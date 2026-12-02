@@ -1,5 +1,9 @@
 {
  "videos": {
+  "tut-v1-it-helpdesk": {
+   "dur": 575.3,
+   "mb": 11.5
+  },
   "tut-v2-campaign-studio": {
    "dur": 840.0,
    "mb": 17.2
@@ -8,6 +12,10 @@
    "dur": 1045.3,
    "mb": 22.7
   },
+  "tut-v2-event-ticketing": {
+   "dur": 973.5,
+   "mb": 18.2
+  },
   "tut-v2-field-service": {
    "dur": 921.5,
    "mb": 18.7
@@ -15,6 +23,10 @@
   "tut-v2-field-service-governed": {
    "dur": 1136.6,
    "mb": 24.6
+  },
+  "tut-v2-idmc-data-trust": {
+   "dur": 980.9,
+   "mb": 20.3
   },
   "tut-v2-incident-response": {
    "dur": 1079.9,
@@ -75,6 +87,14 @@
   "tut-v2-supply-chain-secured": {
    "dur": 1346.2,
    "mb": 29.8
+  },
+  "tut-v2-utility-outage": {
+   "dur": 987.8,
+   "mb": 19.8
+  },
+  "tut-v2-warranty-repair": {
+   "dur": 892.0,
+   "mb": 18.0
   }
  }
 }
