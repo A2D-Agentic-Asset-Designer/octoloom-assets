@@ -10,7 +10,7 @@
 !!! example "Watch: Governance"
     Rulesets, findings, Fix and Fix all, the report and the canvas marks.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/governance.png" src="../../assets/videos/governance.mp4" aria-label="Governance" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/governance.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/governance.mp4" aria-label="Governance" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![Governance: rulesets, the project canvas and findings](../assets/ui/governance-annot-light.webp#only-light){ loading=lazy }

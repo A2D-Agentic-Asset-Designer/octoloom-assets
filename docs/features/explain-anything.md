@@ -10,7 +10,7 @@
 !!! example "Watch: The Explain button"
     Ask Octoloom what any button, card or field does, without leaving the view.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/explain.png" src="../../assets/videos/explain.mp4" aria-label="The Explain button" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/explain.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/explain.mp4" aria-label="The Explain button" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![Explain on the network canvas](../assets/ui/explain-anything-light.webp#only-light){ loading=lazy }

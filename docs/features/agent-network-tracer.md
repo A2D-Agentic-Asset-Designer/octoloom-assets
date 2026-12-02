@@ -10,7 +10,7 @@
 !!! example "Watch: Chat, traces and the Agent Network Tracer"
     Talk to a broker, read every span, follow a task through the network.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/chat-traces-tracer.png" src="../../assets/videos/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-annot-light.webp#only-light){ loading=lazy }

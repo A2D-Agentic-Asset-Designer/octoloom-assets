@@ -114,7 +114,8 @@ CTL_DESC = {
 }
 
 
-# Videos (octoloom#396): the files live in docs-src/videos (the generator rebuilds docs/), one <name>.mp4 + <name>.png poster each.
+# Videos (octoloom#396): every video lives in octoloom-videos (tut/ tutorials, feat/ feature videos), listed in remote_videos.json;
+# docs-src/videos is only a fallback for a video not published there yet (<name>.mp4 + <name>.png poster).
 VIDS = os.path.join(HERE, 'videos')
 VIDEO_TITLES = {
     'pitch': ('Octoloom in 3 minutes', 'Design-first agent orchestration: the whole tool in one tour.'),
@@ -159,7 +160,10 @@ def vsrc(name, up, ext):
     """URL of a video file (ext 'mp4' / 'png'): its videos repo for remote ones (each entry may name its own
     'base', so the videos can spread over octoloom-videos, octoloom-videos-2, ... when one Pages site is full),
     else the docs site's assets."""
-    if name in REMOTE: return f"{REMOTE[name].get('base', REMOTE_BASE)}{name}.{ext}"
+    if name in REMOTE:
+        r = REMOTE[name]; base = r.get('base', REMOTE_BASE)
+        if r.get('dir') and r['dir'] != 'tut': base = base.rstrip('/').rsplit('/', 1)[0] + '/' + r['dir'] + '/'   # feature videos: feat/
+        return f"{base}{name}.{ext}"
     return f'{up}assets/videos/{name}.{ext}'
 
 
@@ -1007,7 +1011,8 @@ def main():
     shutil.copy(os.path.join(HERE, 'catalog.js'), os.path.join(DOCS, 'assets', 'catalog.js'))
     shutil.copy(os.path.join(HERE, 'gallery.js'), os.path.join(DOCS, 'assets', 'gallery.js'))
     if os.path.isdir(UI): shutil.copytree(UI, os.path.join(DOCS, 'assets', 'ui'), ignore=shutil.ignore_patterns('index.json'))
-    if os.path.isdir(VIDS): shutil.copytree(VIDS, os.path.join(DOCS, 'assets', 'videos'))
+    if os.path.isdir(VIDS) and any(f[:-4] not in REMOTE for f in os.listdir(VIDS) if f.endswith('.mp4')):   # local-only videos (all live in octoloom-videos since #396)
+        shutil.copytree(VIDS, os.path.join(DOCS, 'assets', 'videos'))
     global MK
     MK = market_stats()
     version = PKG['version']

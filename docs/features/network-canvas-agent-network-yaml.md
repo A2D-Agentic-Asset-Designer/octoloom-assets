@@ -10,7 +10,7 @@
 !!! example "Watch: Probabilistic vs Deterministic networks"
     What each style does and when to use which.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/prob-vs-det.png" src="../../assets/videos/prob-vs-det.mp4" aria-label="Probabilistic vs Deterministic networks" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/prob-vs-det.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/prob-vs-det.mp4" aria-label="Probabilistic vs Deterministic networks" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![A deterministic (2.0) network: broker, agents, MCP server and LLM](../assets/ui/network-v2-annot-light.webp#only-light){ loading=lazy }

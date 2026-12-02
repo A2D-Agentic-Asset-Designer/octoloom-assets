@@ -10,7 +10,7 @@
 !!! example "Watch: The side bar"
     Setup & Connect, Projects & Deploy and the Asset Palette.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/sidebar.png" src="../../assets/videos/sidebar.mp4" aria-label="The side bar" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/sidebar.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/sidebar.mp4" aria-label="The side bar" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![Projects & Deploy with a 1.0 and a 2.0 project](../assets/ui/projects-deploy-annot-light.webp#only-light){ loading=lazy }

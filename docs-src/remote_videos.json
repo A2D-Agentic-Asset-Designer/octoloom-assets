@@ -1,98 +1,182 @@
 {
  "videos": {
+  "chat-traces-tracer": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 192.6,
+   "mb": 6.5
+  },
+  "coverage-map": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 191.0,
+   "mb": 7.3
+  },
+  "exchange": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 192.4,
+   "mb": 6.4
+  },
+  "explain": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 190.5,
+   "mb": 7.6
+  },
+  "exploratory": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 187.6,
+   "mb": 5.3
+  },
+  "governance": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 211.8,
+   "mb": 8.0
+  },
+  "pitch": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 200.8,
+   "mb": 13.2
+  },
+  "prob-vs-det": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 193.0,
+   "mb": 7.0
+  },
+  "sidebar": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 201.4,
+   "mb": 5.3
+  },
+  "templates": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 203.8,
+   "mb": 7.8
+  },
   "tut-v1-it-helpdesk": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 575.3,
    "mb": 11.5
   },
   "tut-v2-campaign-studio": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 840.0,
    "mb": 17.2
   },
   "tut-v2-campaign-studio-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1045.3,
    "mb": 22.7
   },
   "tut-v2-event-ticketing": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 973.5,
    "mb": 18.2
   },
   "tut-v2-field-service": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 921.5,
    "mb": 18.7
   },
   "tut-v2-field-service-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1136.6,
    "mb": 24.6
   },
   "tut-v2-idmc-data-trust": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 980.9,
    "mb": 20.3
   },
   "tut-v2-incident-response": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1079.9,
    "mb": 22.3
   },
   "tut-v2-incident-response-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1256.5,
    "mb": 27.4
   },
   "tut-v2-incident-response-secured": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1365.4,
    "mb": 30.0
   },
   "tut-v2-insurance-claims": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 907.9,
    "mb": 18.3
   },
   "tut-v2-insurance-claims-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1068.3,
    "mb": 23.2
   },
   "tut-v2-kyc-onboarding": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 924.2,
    "mb": 19.6
   },
   "tut-v2-kyc-onboarding-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1078.7,
    "mb": 24.0
   },
   "tut-v2-kyc-onboarding-secured": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1159.3,
    "mb": 25.7
   },
   "tut-v2-loan-origination": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1124.0,
    "mb": 23.5
   },
   "tut-v2-loan-origination-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1336.7,
    "mb": 29.9
   },
   "tut-v2-retail-returns": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 703.5,
    "mb": 14.9
   },
   "tut-v2-retail-returns-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 800.0,
    "mb": 17.7
   },
   "tut-v2-supply-chain": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1033.9,
    "mb": 21.6
   },
   "tut-v2-supply-chain-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1245.9,
    "mb": 27.1
   },
   "tut-v2-supply-chain-secured": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1346.2,
    "mb": 29.8
   },
   "tut-v2-utility-outage": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 987.8,
    "mb": 19.8
   },
   "tut-v2-warranty-repair": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 892.0,
    "mb": 18.0
   }

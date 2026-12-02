@@ -10,12 +10,12 @@
 !!! example "Watch: Chat, traces and the Agent Network Tracer"
     Talk to a broker, read every span, follow a task through the network.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/chat-traces-tracer.png" src="../../assets/videos/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
 
 !!! example "Watch: Exploratory sessions"
     Share a broker with testers through A²D, collect ratings and comments, continue in the chat.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/exploratory.png" src="../../assets/videos/exploratory.mp4" aria-label="Exploratory sessions" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/exploratory.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/exploratory.mp4" aria-label="Exploratory sessions" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![Chat with live progress updates](../assets/ui/chat-progress-annot-light.webp#only-light){ loading=lazy }

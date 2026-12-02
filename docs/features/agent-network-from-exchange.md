@@ -10,7 +10,7 @@
 !!! example "Watch: Load from Exchange"
     Open an agent network from Exchange; when it is deployed, the chat is ready.
 
-    <video controls playsinline preload="none" poster="../../assets/videos/exchange.png" src="../../assets/videos/exchange.mp4" aria-label="Load from Exchange" style="width:100%;border-radius:8px"></video>
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/exchange.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/exchange.mp4" aria-label="Load from Exchange" style="width:100%;border-radius:8px"></video>
 
 <figure markdown>
 ![Agent network from Exchange: networks of the org, version picker and Save to](../assets/ui/exchange-import-annot-light.webp#only-light){ loading=lazy }
