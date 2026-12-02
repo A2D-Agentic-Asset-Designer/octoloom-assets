@@ -92,13 +92,13 @@
   },
   "tut-v2-campaign-studio": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 840.0,
-   "mb": 17.2
+   "dur": 943.7,
+   "mb": 19.0
   },
   "tut-v2-campaign-studio-governed": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 1045.3,
-   "mb": 22.7
+   "dur": 1139.1,
+   "mb": 24.3
   },
   "tut-v2-event-ticketing": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -107,13 +107,13 @@
   },
   "tut-v2-field-service": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 921.5,
-   "mb": 18.7
+   "dur": 1018.8,
+   "mb": 20.5
   },
   "tut-v2-field-service-governed": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 1136.6,
-   "mb": 24.6
+   "dur": 1234.9,
+   "mb": 26.5
   },
   "tut-v2-idmc-data-trust": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -162,8 +162,8 @@
   },
   "tut-v2-loan-origination": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 1124.0,
-   "mb": 23.5
+   "dur": 1252.4,
+   "mb": 26.2
   },
   "tut-v2-loan-origination-governed": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
