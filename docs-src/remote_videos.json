@@ -4,6 +4,10 @@
    "dur": 840.0,
    "mb": 17.2
   },
+  "tut-v2-campaign-studio-governed": {
+   "dur": 1045.3,
+   "mb": 22.7
+  },
   "tut-v2-field-service": {
    "dur": 921.5,
    "mb": 18.7
@@ -12,13 +16,25 @@
    "dur": 1079.9,
    "mb": 22.3
   },
+  "tut-v2-incident-response-secured": {
+   "dur": 1365.4,
+   "mb": 30.0
+  },
   "tut-v2-insurance-claims": {
    "dur": 907.9,
    "mb": 18.3
   },
+  "tut-v2-insurance-claims-governed": {
+   "dur": 1068.3,
+   "mb": 23.2
+  },
   "tut-v2-kyc-onboarding": {
    "dur": 924.2,
    "mb": 19.6
+  },
+  "tut-v2-kyc-onboarding-governed": {
+   "dur": 1078.7,
+   "mb": 24.0
   },
   "tut-v2-kyc-onboarding-secured": {
    "dur": 1159.3,
@@ -31,6 +47,10 @@
   "tut-v2-retail-returns": {
    "dur": 703.5,
    "mb": 14.9
+  },
+  "tut-v2-retail-returns-governed": {
+   "dur": 800.0,
+   "mb": 17.7
   },
   "tut-v2-supply-chain": {
    "dur": 1033.9,

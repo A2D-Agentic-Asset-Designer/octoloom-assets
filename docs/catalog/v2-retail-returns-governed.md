@@ -13,6 +13,12 @@
 | Tutorial | [Retail Returns: governed: tutorial](../tutorials/v2-retail-returns-governed.md) |
 | Files | [templates/v2-retail-returns-governed](https://github.com/A2D-Agentic-Asset-Designer/octoloom-assets/tree/main/templates/v2-retail-returns-governed) |
 
+## Watch it built
+
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-retail-returns-governed.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-retail-returns-governed.mp4" aria-label="Retail Returns: governed: build it from scratch" style="width:100%;border-radius:8px"></video>
+
+The walkthrough of the [tutorial](../tutorials/v2-retail-returns-governed.md), Path 3: Build it from scratch.
+
 ![The network canvas](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-retail-returns-governed/img/canvas.png)
 <small>The network canvas</small>
 
