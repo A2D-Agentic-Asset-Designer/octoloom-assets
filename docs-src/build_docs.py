@@ -119,6 +119,7 @@ CTL_DESC = {
 VIDS = os.path.join(HERE, 'videos')
 VIDEO_TITLES = {
     'starter': ('Why does your organization need Agent Fabric + Octoloom?', 'Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.'),
+    'docsite': ('A tour of this site', 'Templates, tutorials, the Video Gallery, Quick Starts and Before you start: what is here and how to run a workshop or hackathon with it.'),
     'pitch': ('Octoloom in 3 minutes', 'Design-first agent orchestration: the whole tool in one tour.'),
     'governance': ('Governance', 'Rulesets, findings, Fix and Fix all, the report and the canvas marks.'),
     'chat-traces-tracer': ('Chat, traces and the Agent Network Tracer', 'Talk to a broker, read every span, follow a task through the network.'),
@@ -201,6 +202,8 @@ def gallery_items():
     items = []
     if has_video('starter'):
         items.append(dict(name='starter', title=VIDEO_TITLES['starter'][0], text=VIDEO_TITLES['starter'][1], tags=['Product tour'], groups=['product'], links=[]))
+    if has_video('docsite'):
+        items.append(dict(name='docsite', title=VIDEO_TITLES['docsite'][0], text=VIDEO_TITLES['docsite'][1], tags=['Product tour'], groups=['product'], links=[]))
     if has_video('pitch'):
         items.append(dict(name='pitch', title=VIDEO_TITLES['pitch'][0], text=VIDEO_TITLES['pitch'][1], tags=['Product tour'], groups=['product'], links=[]))
     for mid, mt, names in VIDEO_MODULES:
