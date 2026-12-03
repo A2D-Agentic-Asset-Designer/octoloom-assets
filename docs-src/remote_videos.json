@@ -107,6 +107,11 @@
    "dur": 513.2,
    "mb": 10.6
   },
+  "tut-v1-hr-leave-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 638.3,
+   "mb": 14.4
+  },
   "tut-v1-hr-leave-secured": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 638.0,
@@ -140,6 +145,11 @@
   "tut-v1-patient-intake-governed": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 638.6,
+   "mb": 14.1
+  },
+  "tut-v1-patient-intake-secured": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 654.8,
    "mb": 14.1
   },
   "tut-v1-procurement": {
