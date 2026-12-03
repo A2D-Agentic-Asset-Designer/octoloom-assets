@@ -54,6 +54,12 @@
    "dur": 201.4,
    "mb": 5.3
   },
+  "starter": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 161.1,
+   "mb": 5.2
+  },
   "templates": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dir": "feat",

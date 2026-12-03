@@ -118,6 +118,7 @@ CTL_DESC = {
 # docs-src/videos is only a fallback for a video not published there yet (<name>.mp4 + <name>.png poster).
 VIDS = os.path.join(HERE, 'videos')
 VIDEO_TITLES = {
+    'starter': ('Octoloom Starter: reuse every agent', 'Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network. Photos: Magnific (Freepik).'),
     'pitch': ('Octoloom in 3 minutes', 'Design-first agent orchestration: the whole tool in one tour.'),
     'governance': ('Governance', 'Rulesets, findings, Fix and Fix all, the report and the canvas marks.'),
     'chat-traces-tracer': ('Chat, traces and the Agent Network Tracer', 'Talk to a broker, read every span, follow a task through the network.'),
@@ -198,6 +199,8 @@ def vdur(name):
 def gallery_items():
     """Every video with its groups: product, module:<id>, tutorial:<v1|v2>, template:<kind>."""
     items = []
+    if has_video('starter'):
+        items.append(dict(name='starter', title=VIDEO_TITLES['starter'][0], text=VIDEO_TITLES['starter'][1], tags=['Product tour'], groups=['product'], links=[]))
     if has_video('pitch'):
         items.append(dict(name='pitch', title=VIDEO_TITLES['pitch'][0], text=VIDEO_TITLES['pitch'][1], tags=['Product tour'], groups=['product'], links=[]))
     for mid, mt, names in VIDEO_MODULES:
@@ -470,6 +473,8 @@ def home(version):
         ('coverage-map', 'Coverage map', 'coverage-map', 'Policy, auth and governance coverage of every network.'),
         ('setup-connect', 'Setup & Connect', 'setup-connect', 'Connections, CLI tools and theme in one place.'),
     ]
+    starter_block = (f'## Watch: {VIDEO_TITLES["starter"][0]}\n\n{VIDEO_TITLES["starter"][1]} '
+                     f'More in the [Video Gallery](video-gallery/index.md).\n\n{video("starter", "", VIDEO_TITLES["starter"][0])}\n\n') if has_video('starter') else ''
     return f'''---
 hide:
   - navigation
@@ -506,7 +511,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 ![The deterministic network canvas with the inspector](assets/ui/network-v2-light.webp#only-light)
 ![The deterministic network canvas with the inspector](assets/ui/network-v2-dark.webp#only-dark)
 
-## Tour of Octoloom
+{starter_block}## Tour of Octoloom
 
 <div class="grid cards" markdown>
 

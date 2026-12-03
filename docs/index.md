@@ -34,6 +34,12 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 ![The deterministic network canvas with the inspector](assets/ui/network-v2-light.webp#only-light)
 ![The deterministic network canvas with the inspector](assets/ui/network-v2-dark.webp#only-dark)
 
+## Watch: Octoloom Starter: reuse every agent
+
+Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network. Photos: Magnific (Freepik). More in the [Video Gallery](video-gallery/index.md).
+
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" aria-label="Octoloom Starter: reuse every agent" style="width:100%;border-radius:8px"></video>
+
 ## Tour of Octoloom
 
 <div class="grid cards" markdown>
