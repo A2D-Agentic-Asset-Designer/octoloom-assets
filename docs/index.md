@@ -16,12 +16,6 @@ hide:
 Octoloom turns <code>agent-network.yaml</code> and AgentScript <code>.agent</code> flows into canvases, checks them with governance rulesets on your machine,
 deploys them with the Anypoint CLI and lets you chat with the deployed broker and trace every call. Meet Loomi, the octopus who weaves your agents together.</p>
 
-<h2 class="ol-starter">Why does your organization need Agent Fabric + Octoloom?</h2>
-
-<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" aria-label="Why does your organization need Agent Fabric + Octoloom?" style="width:100%;border-radius:8px"></video>
-
-Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network. More in the [Video Gallery](video-gallery/index.md).
-
 <div class="ol-stats">
 <a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom"><b class="ol-installs" data-fallback="164">164</b><span>Marketplace installs</span></a>
 <a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom&ssr=false#review-details"><b><span class="ol-rating">5.0</span> ★</b><span><span class="ol-ratings">3</span> ratings</span></a>
@@ -34,6 +28,8 @@ Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by t
 [Getting started](getting-started.md){ .md-button }
 [Features](features/index.md){ .md-button }
 [Templates](catalog/index.md){ .md-button }
+
+<div class="ol-hero-video" markdown="0"><a class="ol-vg-card" href="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" data-poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" data-title="Why does your organization need Agent Fabric + Octoloom?" aria-label="Play: Why does your organization need Agent Fabric + Octoloom?"><img src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" alt=""><span class="ol-vg-play" aria-hidden="true"></span><span class="ol-vg-dur">2:41</span></a><div class="ol-hero-video-text"><h2 class="ol-starter">Why does your organization need Agent Fabric + Octoloom?</h2><p>Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.</p><p><a href="video-gallery/">More in the Video Gallery</a></p></div></div>
 
 </div>
 

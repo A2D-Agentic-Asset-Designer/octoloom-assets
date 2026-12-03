@@ -476,8 +476,14 @@ def home(version):
         ('coverage-map', 'Coverage map', 'coverage-map', 'Policy, auth and governance coverage of every network.'),
         ('setup-connect', 'Setup & Connect', 'setup-connect', 'Connections, CLI tools and theme in one place.'),
     ]
-    starter_block = (f'<h2 class="ol-starter">{VIDEO_TITLES["starter"][0]}</h2>\n\n{video("starter", "", VIDEO_TITLES["starter"][0])}\n\n'
-                     f'{VIDEO_TITLES["starter"][1]} More in the [Video Gallery](video-gallery/index.md).\n\n') if has_video('starter') else ''
+    def starter_card():
+        t, d = VIDEO_TITLES['starter']; du = vdur('starter')
+        return (f'<div class="ol-hero-video" markdown="0"><a class="ol-vg-card" href="{vsrc("starter", "", "mp4")}" data-poster="{vsrc("starter", "", "png")}" '
+                f'data-title="{html.escape(t)}" aria-label="Play: {html.escape(t)}"><img src="{vsrc("starter", "", "png")}" alt="">'
+                f'<span class="ol-vg-play" aria-hidden="true"></span>' + (f'<span class="ol-vg-dur">{du}</span>' if du else '') +
+                f'</a><div class="ol-hero-video-text"><h2 class="ol-starter">{html.escape(t)}</h2><p>{html.escape(d)}</p>'
+                f'<p><a href="video-gallery/">More in the Video Gallery</a></p></div></div>\n\n')
+    starter_block = starter_card() if has_video('starter') else ''
     return f'''---
 hide:
   - navigation
@@ -496,7 +502,7 @@ hide:
 Octoloom turns <code>agent-network.yaml</code> and AgentScript <code>.agent</code> flows into canvases, checks them with governance rulesets on your machine,
 deploys them with the Anypoint CLI and lets you chat with the deployed broker and trace every call. Meet Loomi, the octopus who weaves your agents together.</p>
 
-{starter_block}<div class="ol-stats">
+<div class="ol-stats">
 <a class="ol-stat" href="{MARKET}"><b class="ol-installs" data-fallback="{mk['installs']:,}">{mk['installs']:,}</b><span>Marketplace installs</span></a>
 <a class="ol-stat" href="{MARKET}&ssr=false#review-details"><b><span class="ol-rating">{mk['rating']:.1f}</span> ★</b><span><span class="ol-ratings">{mk['ratings']}</span> ratings</span></a>
 <div class="ol-stat"><b class="ol-version">{mk['version']}</b><span>Latest version</span></div>
@@ -509,7 +515,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 [Features](features/index.md){{ .md-button }}
 [Templates](catalog/index.md){{ .md-button }}
 
-</div>
+{starter_block}</div>
 
 ![The deterministic network canvas with the inspector](assets/ui/network-v2-light.webp#only-light)
 ![The deterministic network canvas with the inspector](assets/ui/network-v2-dark.webp#only-dark)
