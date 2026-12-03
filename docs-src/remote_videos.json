@@ -147,6 +147,11 @@
    "dur": 676.0,
    "mb": 13.6
   },
+  "tut-v1-procurement-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 868.8,
+   "mb": 18.8
+  },
   "tut-v1-travel-expense": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 831.2,
