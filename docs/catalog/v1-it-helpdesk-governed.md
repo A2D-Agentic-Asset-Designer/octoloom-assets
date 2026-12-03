@@ -13,6 +13,12 @@
 | Tutorial | [IT Helpdesk: governed: tutorial](../tutorials/v1-it-helpdesk-governed.md) |
 | Files | [templates/v1-it-helpdesk-governed](https://github.com/A2D-Agentic-Asset-Designer/octoloom-assets/tree/main/templates/v1-it-helpdesk-governed) |
 
+## Watch it built
+
+<video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-it-helpdesk-governed.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-it-helpdesk-governed.mp4" aria-label="IT Helpdesk: governed: build it from scratch" style="width:100%;border-radius:8px"></video>
+
+The walkthrough of the [tutorial](../tutorials/v1-it-helpdesk-governed.md), Path 3: Build it from scratch.
+
 ![The network canvas](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-it-helpdesk-governed/img/canvas.png)
 <small>The network canvas</small>
 

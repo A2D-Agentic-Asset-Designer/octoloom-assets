@@ -70,6 +70,11 @@
    "dur": 588.2,
    "mb": 12.2
   },
+  "tut-v1-hotel-concierge": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 541.8,
+   "mb": 10.6
+  },
   "tut-v1-hr-leave": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 513.2,
@@ -79,6 +84,11 @@
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 652.3,
    "mb": 13.1
+  },
+  "tut-v1-it-helpdesk-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 983.6,
+   "mb": 18.3
   },
   "tut-v1-patient-intake": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -192,8 +202,8 @@
   },
   "tut-v2-supply-chain-governed": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 1245.9,
-   "mb": 27.1
+   "dur": 1598.6,
+   "mb": 30.8
   },
   "tut-v2-supply-chain-secured": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
