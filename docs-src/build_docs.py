@@ -118,7 +118,7 @@ CTL_DESC = {
 # docs-src/videos is only a fallback for a video not published there yet (<name>.mp4 + <name>.png poster).
 VIDS = os.path.join(HERE, 'videos')
 VIDEO_TITLES = {
-    'starter': ('Why does your organization need Agent Fabric + Octoloom?', 'Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network. Photos: Magnific (Freepik).'),
+    'starter': ('Why does your organization need Agent Fabric + Octoloom?', 'Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.'),
     'pitch': ('Octoloom in 3 minutes', 'Design-first agent orchestration: the whole tool in one tour.'),
     'governance': ('Governance', 'Rulesets, findings, Fix and Fix all, the report and the canvas marks.'),
     'chat-traces-tracer': ('Chat, traces and the Agent Network Tracer', 'Talk to a broker, read every span, follow a task through the network.'),

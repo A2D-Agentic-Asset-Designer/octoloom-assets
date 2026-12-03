@@ -20,7 +20,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 
 <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" aria-label="Why does your organization need Agent Fabric + Octoloom?" style="width:100%;border-radius:8px"></video>
 
-Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network. Photos: Magnific (Freepik). More in the [Video Gallery](video-gallery/index.md).
+Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network. More in the [Video Gallery](video-gallery/index.md).
 
 <div class="ol-stats">
 <a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom"><b class="ol-installs" data-fallback="164">164</b><span>Marketplace installs</span></a>
