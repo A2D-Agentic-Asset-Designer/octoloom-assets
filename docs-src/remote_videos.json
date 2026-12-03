@@ -122,8 +122,8 @@
   },
   "tut-v2-idmc-data-trust": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 980.9,
-   "mb": 20.3
+   "dur": 1097.1,
+   "mb": 22.1
   },
   "tut-v2-incident-response": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -207,8 +207,8 @@
   },
   "tut-v2-warranty-repair": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
-   "dur": 892.0,
-   "mb": 18.0
+   "dur": 1010.7,
+   "mb": 20.0
   }
  }
 }
