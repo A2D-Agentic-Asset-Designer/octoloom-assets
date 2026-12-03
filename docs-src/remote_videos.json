@@ -65,6 +65,11 @@
    "dur": 599.5,
    "mb": 11.9
   },
+  "tut-v1-customer-service-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 737.6,
+   "mb": 16.1
+  },
   "tut-v1-employee-onboarding": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 588.2,
@@ -80,6 +85,11 @@
    "dur": 513.2,
    "mb": 10.6
   },
+  "tut-v1-hr-leave-secured": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 638.0,
+   "mb": 13.4
+  },
   "tut-v1-it-helpdesk": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 652.3,
@@ -89,6 +99,11 @@
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 983.6,
    "mb": 18.3
+  },
+  "tut-v1-library-services": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 593.0,
+   "mb": 12.2
   },
   "tut-v1-patient-intake": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
