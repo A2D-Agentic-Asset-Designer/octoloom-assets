@@ -87,6 +87,16 @@
    "dur": 588.2,
    "mb": 12.2
   },
+  "tut-v1-employee-onboarding-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 728.4,
+   "mb": 16.4
+  },
+  "tut-v1-fleet-maintenance": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 654.2,
+   "mb": 13.1
+  },
   "tut-v1-hotel-concierge": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 541.8,
@@ -101,6 +111,11 @@
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 638.0,
    "mb": 13.4
+  },
+  "tut-v1-idmc-customer-steward": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 607.2,
+   "mb": 12.7
   },
   "tut-v1-it-helpdesk": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
@@ -122,6 +137,11 @@
    "dur": 528.3,
    "mb": 10.9
   },
+  "tut-v1-patient-intake-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 638.6,
+   "mb": 14.1
+  },
   "tut-v1-procurement": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 676.0,
@@ -131,6 +151,11 @@
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 831.2,
    "mb": 17.4
+  },
+  "tut-v1-travel-expense-governed": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dur": 1071.1,
+   "mb": 24.8
   },
   "tut-v2-campaign-studio": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
