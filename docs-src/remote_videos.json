@@ -54,6 +54,24 @@
    "dur": 193.0,
    "mb": 7.0
   },
+  "promo-120": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 119.8,
+   "mb": 7.2
+  },
+  "promo-180": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 179.9,
+   "mb": 10.8
+  },
+  "promo-60": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
+   "dir": "feat",
+   "dur": 66.7,
+   "mb": 3.7
+  },
   "sidebar": {
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dir": "feat",

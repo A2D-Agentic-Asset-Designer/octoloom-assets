@@ -121,6 +121,9 @@ VIDEO_TITLES = {
     'starter': ('Why does your organization need Agent Fabric + Octoloom?', 'Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.'),
     'docsite': ('A tour of this site', 'Templates, tutorials, the Video Gallery, Quick Starts and Before you start: what is here and how to run a workshop or hackathon with it.'),
     'pitch': ('Octoloom in 3 minutes', 'Design-first agent orchestration: the whole tool in one tour.'),
+    'promo-60': ('Octoloom short: the 1-minute cut', 'Vertical short: from the pain to a governed network with a router, deployed, chatted with and traced in the Agent Network Tracer.'),
+    'promo-120': ('Octoloom short: the 2-minute cut', 'Vertical short: templates, Exchange, policies, governance, run locally, chat, Tracer, Share, the coverage map and Explain.'),
+    'promo-180': ('Octoloom short: the 3-minute cut', 'Vertical short: the full tour, from onboarding and flow patterns to problems and fixes, local Tracer and Setup & Connect.'),
     'governance': ('Governance', 'Rulesets, findings, Fix and Fix all, the report and the canvas marks.'),
     'chat-traces-tracer': ('Chat, traces and the Agent Network Tracer', 'Talk to a broker, read every span, follow a task through the network.'),
     'exploratory': ('Exploratory sessions', 'Share a broker with testers through A²D, collect ratings and comments, continue in the chat.'),
@@ -206,6 +209,9 @@ def gallery_items():
         items.append(dict(name='docsite', title=VIDEO_TITLES['docsite'][0], text=VIDEO_TITLES['docsite'][1], tags=['Product tour'], groups=['product'], links=[]))
     if has_video('pitch'):
         items.append(dict(name='pitch', title=VIDEO_TITLES['pitch'][0], text=VIDEO_TITLES['pitch'][1], tags=['Product tour'], groups=['product'], links=[]))
+    for pv in ('promo-60', 'promo-120', 'promo-180'):
+        if has_video(pv):
+            items.append(dict(name=pv, title=VIDEO_TITLES[pv][0], text=VIDEO_TITLES[pv][1], tags=['Product tour'], groups=['product'], links=[]))
     for mid, mt, names in VIDEO_MODULES:
         for n in names:
             if not has_video(n): continue
