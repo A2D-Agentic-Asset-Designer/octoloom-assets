@@ -8,7 +8,7 @@
 
 Everyone who suggested or built a change. A change counts for the person who filed the request and for the person who implemented it; a change without a request is credited to its implementer.
 
-[Amir Khan](https://github.com/amirkhan-ak-sf) · [Gabriel Bustos Sölch](https://github.com/gabrielmule) · [George Jeffcock](https://github.com/jeffcock) · [Tommaso Bolis](https://github.com/tommasobolis) · [Burak Tas](https://github.com/burak-tas)
+[Amir Khan](https://github.com/amirkhan-ak-sf) · [Gabriel Bustos Sölch](https://github.com/gabrielmule) · [George Jeffcock](https://github.com/jeffcock) · [Tommaso Bolis](https://github.com/tommasobolis) · [Burak Tas](https://github.com/burak-tas) · [Aleksandra Zieminska](https://github.com/olazieminska)
 
 ## 0.9.30
 
@@ -32,11 +32,11 @@ Everyone who suggested or built a change. A change counts for the person who fil
 
 - **Canvas: Exchange dependencies show what they offer**. A dependency node (an A2A agent, MCP server or LLM dropped from the Agent Fabric palette) is titled with its Exchange display name and shows its skills, tools or models read-only, also in the inspector's *From Exchange* section. The details are cached in memory only and never written to the project files; offline, the node looks as before.
 
-    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf), [Aleksandra Zieminska](https://github.com/olazieminska)</span>
 
 - **Asset Palette: A2A 1.0 and platform agent cards**. Exchange agents whose card is published as an A2A 1.0 card or only as a platform card now show their description, skills and URL in the palette and on the canvas.
 
-    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf), [Aleksandra Zieminska](https://github.com/olazieminska)</span>
 
 - **Pre-deploy: Duplicated connection name**. A v2 connection to an Exchange dependency that another project already deployed under the same name is flagged before the deploy, with the rename Fix, instead of failing after the publish.
 
