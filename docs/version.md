@@ -2,7 +2,7 @@
 
 # Version history
 
-<p class="lede">Every Octoloom release from the very first, newest first: what changed, in plain words, and who made it happen. <b>61 versions</b>, <b>231 changes</b>.</p>
+<p class="lede">Every Octoloom release from the very first, newest first: what changed, in plain words, and who made it happen. <b>61 versions</b>, <b>247 changes</b>.</p>
 
 ## Contributors
 
@@ -12,13 +12,83 @@ Everyone who suggested or built a change. A change counts for the person who fil
 
 ## 0.9.30
 
-<span class="ol-ver-meta">in development</span>
+<span class="ol-ver-meta">2026-12-04 · released</span>
 
 :material-play-circle-outline: [What's New in 0.9.30](video-gallery/whats-new.md): the release on video.
 
-- **Send feedback**. Report a bug, request a feature or share feedback without leaving VS Code: **Octoloom: Send feedback**, Home → Quick Actions → **Send feedback**, or the opt-in status bar item open the **Send feedback** tab. Pick the type card, write a **Subject** and the description in Markdown (toolbar, Write / Preview; paste a screenshot and it is attached with a `![name](attachment:name)` reference), add optional sections with the **+** chips (for a bug: Steps to reproduce, What you expected), pick up to 3 **Areas**, and under *Additional information to attach* add the Octoloom CLI log (keys masked, shown before it is added) and your tooling versions; attach up to 5 screenshots or text files (5 MB each, 10 MB in total) and confirm that nothing you submit is confidential or sensitive. **Submit** sends it through the A²D feedback relay with your A²D connection, or with your Anypoint login when only Agent Fabric is connected: no GitHub account is needed, Octoloom holds no GitHub token, and A²D creates the issue with its own GitHub App in the Octoloom team's private repository. *You may email me about this issue* is off by default; the email stays in A²D. Not connected, or the relay is down? **Open on GitHub** opens GitHub's form in your browser, prefilled. Keys, tokens, JWTs, private keys and password values block the button, also in attached text files. **My feedback** lists the issues you sent with your connection (All / Open / Closed, assignee, labels and the replies the team shares with you). The A²D side of the relay is not live yet: until A²D switches it on, Submit says the service is not available and offers Open on GitHub, and My feedback stays empty.
+- **Send feedback**. Report a bug, request a feature or share feedback without leaving VS Code, and follow up on what you sent.
+    - **Open it** with **Octoloom: Send feedback**, Home → Quick Actions → **Send feedback**, or the opt-in status bar item.
+    - **Write it:** pick the type card, write a **Subject** and the description in Markdown (toolbar, Write / Preview). Paste a screenshot and it is attached with a `![name](attachment:name)` reference. The **+** chips add optional sections (for a bug: Steps to reproduce, What you expected); pick up to 3 **Areas**.
+    - **Attach:** the Octoloom CLI log (keys masked, shown before it is added), your tooling versions, and up to 5 screenshots or text files (5 MB each, 10 MB in total). Confirm that nothing you submit is confidential or sensitive.
+    - **Submit** sends it through the A²D feedback relay with your A²D connection, or with your Anypoint login when only Agent Fabric is connected. No GitHub account is needed and Octoloom holds no GitHub token: A²D creates the issue with its own GitHub App in the Octoloom team's private repository. *You may email me about this issue* is off by default; the email stays in A²D.
+    - **Open on GitHub** (not connected, or the relay is down) opens GitHub's form in your browser, prefilled. Keys, tokens, JWTs, private keys and password values block the button, also in attached text files.
+    - **My feedback** lists the issues you sent with your connection: All / Open / Closed, assignee, labels and the replies the team shares with you.
 
     <span class="ol-by">:material-account-heart-outline: [Burak Tas](https://github.com/burak-tas), [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Network inspector: Connections show the full name and the authentication**. The inspector of an agent, MCP server or LLM lists each connection as a row with its full name and how it authenticates (for example *OAuth 2.0 client credentials*, or *No authentication*). A row opens the connection, where authentication is set.
+
+    <span class="ol-by">:material-account-heart-outline: [Tommaso Bolis](https://github.com/tommasobolis), [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Canvas: Exchange dependencies show what they offer**. A dependency node (an A2A agent, MCP server or LLM dropped from the Agent Fabric palette) is titled with its Exchange display name and shows its skills, tools or models read-only, also in the inspector's *From Exchange* section. The details are cached in memory only and never written to the project files; offline, the node looks as before.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Asset Palette: A2A 1.0 and platform agent cards**. Exchange agents whose card is published as an A2A 1.0 card or only as a platform card now show their description, skills and URL in the palette and on the canvas.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Pre-deploy: Duplicated connection name**. A v2 connection to an Exchange dependency that another project already deployed under the same name is flagged before the deploy, with the rename Fix, instead of failing after the publish.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **v1: Exchange agent, MCP and LLM links use this project's connection**. Linking an Exchange dependency in a v1 network names this project's own connection, so the broker initialises its client on any gateway; older projects get a pre-deploy finding with a Fix.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Flow editor: Structured output where the CLI expects it**. A subagent or orchestrator *Structured output* is written under `reasoning.outputs`, so the project builds; a block from an older build moves on the first edit.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Linking MCP tools: no reserved input names**. Linking an MCP tool no longer writes action inputs with a name the CLI reserves (such as `id`); the Problems bar flags existing ones.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **MCP tools keep their input schema**. Tools picked for a broker in the network editor are written with their real input schema instead of an empty one.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **YAML values that look like dates stay strings**. Values such as an MCP protocol version `2025-06-18`, `yes` or `on` are written quoted, so the CLI build no longer fails on them.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Empty agent cards build; switching A2A 0.3 ↔ 1.x keeps only allowed fields**. *Plus › Agent › Empty* creates a card the CLI accepts, and changing the interface keeps only the fields the new card allows.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **A²D sessions: who could not be emailed**. When A²D can't email an invite, the confirmation names who wasn't emailed and the visitor row says *not emailed*; send them the link yourself.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Marketplace page: no private links**, and the README **Usage** line says the public Usage page publishes groups of at least 3 machines.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **What's New video on every release**. Each release now comes with a narrated video of its new and changed features, shown live in Octoloom: [What's New in 0.9.30](https://octoloom.a2d-ai.com/video-gallery/whats-new/) is in the Video Gallery (*Product tour → What's New*) and linked from the Version tab of the documentation.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Contributing: code freeze before a release**. Before a release or an urgent fix, the maintainer can freeze `develop`: while the freeze is on, only changes he allows are merged, so the release ships exactly what was tested. Nothing changes in the extension.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Contributing: new and contributed UI follows the Octoloom look**. Every new view, dialog or panel, also one built by a contributor, is mapped onto the existing Octoloom patterns before it ships, so the extension keeps one look and feel; Send feedback and My feedback joined the protected views. Nothing changes in the extension.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Smaller repository**. An old packaged extension file was removed from the source repository, and packaged files are no longer committed. Nothing changes in the extension.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
 
 
 ## 0.9.29
