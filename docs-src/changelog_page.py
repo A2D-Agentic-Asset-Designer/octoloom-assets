@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'contributors.json')
-NAMES = {'amirkhan-ak-sf': 'Amir Khan', 'jeffcock': 'George Jeffcock', 'burak-tas': 'Burak Tas', 'tommasobolis': 'Tommaso Bolis', 'gabrielmule': 'Gabriel Bustos Sölch'}
+NAMES = {'amirkhan-ak-sf': 'Amir Khan', 'jeffcock': 'George Jeffcock', 'burak-tas': 'Burak Tas', 'tommasobolis': 'Tommaso Bolis', 'gabrielmule': 'Gabriel Bustos Sölch', 'olazieminska': 'Aleksandra Zieminska'}
 EARLY = ['gabrielmule', 'amirkhan-ak-sf']  # every change before 0.7.0
 
 
