@@ -50,7 +50,7 @@ extra_javascript:
 extra:
   generator: false
   version: "0.9.29"
-  installs: "172"
+  installs: "171"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
   social:
     - icon: material/microsoft-visual-studio-code
@@ -97,6 +97,7 @@ nav:
   - "Video Gallery":
       - "All videos": video-gallery/index.md
       - "Product tour": video-gallery/product-tour.md
+      - "What's New": video-gallery/whats-new.md
       - "Modules":
           - "All modules": video-gallery/modules.md
           - "Start": video-gallery/module-start.md

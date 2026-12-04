@@ -213,6 +213,12 @@ def gallery_items():
     for pv in ('promo-60', 'promo-120', 'promo-180'):
         if has_video(pv):
             items.append(dict(name=pv, title=VIDEO_TITLES[pv][0], text=VIDEO_TITLES[pv][1], tags=['Product tour'], groups=['product'], links=[]))
+    # What's New (octoloom#433): one narrated video per release, newest first, in Product tour and What's New
+    wn = sorted((n for n in REMOTE if n.startswith('whats-new-')), key=lambda n: changelog_page.vt(n[len('whats-new-'):]), reverse=True)
+    for n in wn:
+        v = n[len('whats-new-'):]
+        items.append(dict(name=n, title=f"What's New in {v}", text=f'The new and changed features of Octoloom {v}, shown live in the UI.',
+                          tags=['Product tour', "What's New"], groups=['product', 'whatsnew'], links=[('Version history', 'version.md')]))
     for mid, mt, names in VIDEO_MODULES:
         for n in names:
             if not has_video(n): continue
@@ -275,6 +281,8 @@ def video_gallery():
             'Click a card to play it; search or pick a filter to narrow the list.', items, search=True))]
     if sel('product'):
         nav.append(('Product tour', gpage('video-gallery/product-tour.md', 'Video Gallery', 'Product tour', 'Octoloom in one tour.', sel('product'))))
+    if sel('whatsnew'):
+        nav.append(("What's New", gpage('video-gallery/whats-new.md', 'Video Gallery', "What's New", 'One narrated video per release: its new and changed features, shown live in Octoloom. Newest first.', sel('whatsnew'))))
     mods = []
     for mid, mt, _ in VIDEO_MODULES:
         if sel('module:' + mid):

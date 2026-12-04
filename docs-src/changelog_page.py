@@ -117,6 +117,8 @@ def page(repo, released):
         meta = [dates[tag]] if tag in dates else []
         meta.append('in development' if state == 'in development' else 'released')
         o += [f'## {tag}', '', f'<span class="ol-ver-meta">{" · ".join(meta)}</span>', '']
+        if os.path.exists(os.path.join(HERE, 'remote_videos.json')) and f'whats-new-{tag}' in json.load(open(os.path.join(HERE, 'remote_videos.json'))).get('videos', {}):
+            o += [f":material-play-circle-outline: [What's New in {tag}](video-gallery/whats-new.md): the release on video.", '']   # octoloom#433
         for p in v['intro']: o += [clean(p), '']
         if not v['items']: continue
         for it in v['items']:

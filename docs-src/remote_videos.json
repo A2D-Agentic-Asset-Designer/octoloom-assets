@@ -304,6 +304,12 @@
    "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/",
    "dur": 1010.7,
    "mb": 20.0
+  },
+  "whats-new-0.9.30": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 110.5,
+   "mb": 2.1
   }
  }
 }
