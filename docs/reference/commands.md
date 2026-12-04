@@ -5,6 +5,7 @@ All commands are under the **Octoloom** category in the command palette.
 | Command | What it does |
 |---|---|
 | Welcome | Open the Octoloom Welcome page: new network, recently built projects, statistics |
+| Send feedback | Open the Send feedback tab: report a bug, request a feature or share feedback with the Octoloom team, sent through A²D (no GitHub account needed) |
 | Coverage Map | Every agent network on this machine: policy coverage, authentication, governance, lifecycle and where the assets come from |
 | New Agent Network Project | Create a v1 or v2 project skeleton |
 | Download Agent Network from Exchange | Pick a published agent network and version, save it in a new workspace folder and open it |

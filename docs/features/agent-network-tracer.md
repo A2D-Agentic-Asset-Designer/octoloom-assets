@@ -65,7 +65,7 @@
 
 ## In detail
 
-Click the **Tracer** button on a project's **Deployed and running** box (or its **Running locally** box, for the local run) in Projects & Deploy, or the **Tracer** icon under a deployed chat reply or a reply of a running local run. The chat panel opens with the Tracer below the network and the chat. The **Full height** icon at the right end of the Tracer header hides the network and the chat; press it again to bring them back.
+Click the **Agent Network Tracer** button on a project's **Deployed and running** box (or its **Running locally** box, for the local run) in Projects & Deploy, or the **Agent Network Tracer** icon under a deployed chat reply or a reply of a running local run. The chat panel opens with the Tracer below the network and the chat. The **Full height** icon at the right end of the Tracer header hides the network and the chat; press it again to bring them back.
 
 - **Tasks** (left): the broker's tasks in the period you pick, newest first, with their nodes, time and tools. Error-only runs are marked in red. Opening a task also shows its span waterfall in the chat's **Trace** view above (top left).
 - **Task** (middle): **Graph** draws the broker's `.agent` flow with Octoloom's own cards and the path the task took: numbered hops, and dimmed nodes it didn't reach. **Minimize all** (the workflow icon at the top left of the graph, one node branching to two) turns the cards into icons, as on the flow canvas, so long flows fit; press it again (**Open all**, two linked cards) to bring them back. **Tree** lists the nodes in order (iterations for v1 brokers) and **List** shows every log line.
@@ -97,8 +97,8 @@ Shows what a deployed broker did for each task: the nodes it ran, the tools and 
 
 **Examples and details:**
 
-- Tracer button on a "Deployed and running" box in Projects & Deploy: opens the chat with the Tracer below it. The "Running locally" box has the same button: it opens the chat on Local with the Tracer of the local run
-- Tracer icon under a deployed chat reply: opens that turn's task (logs arrive about 20 seconds after a turn). A reply of a running local run has the same icon: the task comes from the local Docker logs
+- Agent Network Tracer button on a "Deployed and running" box in Projects & Deploy: opens the chat with the Tracer below it. The "Running locally" box has the same button: it opens the chat on Local with the Tracer of the local run
+- Agent Network Tracer icon under a deployed chat reply: opens that turn's task (logs arrive about 20 seconds after a turn). A reply of a running local run has the same icon: the task comes from the local Docker logs
 - Graph: the broker's .agent flow with the path taken (numbered hops); nodes not reached are dimmed. Tree: the nodes in order; List: every log line
 - Click a node or a line, then read it in Message, Metadata or Log (the spans are in the chat's Trace view); Story shows the conversation and node outputs the broker stored
 - JSON: the whole task as one document (or NDJSON) for Splunk or Datadog, with credentials masked

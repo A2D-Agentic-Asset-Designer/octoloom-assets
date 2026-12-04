@@ -20,21 +20,22 @@
 | <span class="ol-n">3</span> | **Projects & Deploy** | The projects list with status lights |
 | <span class="ol-n">4</span> | **Setup & Connect** | Connect Anypoint, A²D and IDMC |
 | <span class="ol-n">5</span> | **Open the coverage map** | Open the coverage map: policies, governance, authentication and where the assets of every agent network come from |
-| <span class="ol-n">6</span> | **Quick Start** | Collapse Quick Start |
-| <span class="ol-n">7</span> | **Open the Beginner onboarding** | Open the Beginner onboarding: 9 steps |
-| <span class="ol-n">8</span> | **Agent Fabric** | Agent Fabric is connected |
-| <span class="ol-n">9</span> | **Open the Advanced onboarding** | Open the Advanced onboarding: 9 steps |
-| <span class="ol-n">10</span> | **A²D** | A²D is connected |
-| <span class="ol-n">11</span> | **Open the Expert onboarding** | Open the Expert onboarding: 10 steps |
-| <span class="ol-n">12</span> | **Needs P4A** | Needs P4A: the onboarding shows how to connect it |
-| <span class="ol-n">13</span> | **Tutorials** | Collapse Tutorials |
-| <span class="ol-n">14</span> | **Getting started** | Open the Getting started tutorial on GitHub |
-| <span class="ol-n">15</span> | **All template tutorials** | Open the list of template tutorials on GitHub |
-| <span class="ol-n">16</span> | **Open the Octoloom documentation site** | Open the Octoloom documentation site (octoloom.a2d-ai.com): every view, button and component with screenshots |
-| <span class="ol-n">17</span> | **Recently built** | Collapse Recently built |
-| <span class="ol-n">18</span> | **Open folder** | Open the folder in this window |
-| <span class="ol-n">19</span> | **Your statistics** | Collapse Your statistics |
-| <span class="ol-n">20</span> | **Explain anything** | Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place |
+| <span class="ol-n">6</span> | **Send feedback** | Send feedback: report a bug, request a feature or share feedback with the Octoloom team (no GitHub account needed) |
+| <span class="ol-n">7</span> | **Quick Start** | Collapse Quick Start |
+| <span class="ol-n">8</span> | **Open the Beginner onboarding** | Open the Beginner onboarding: 9 steps |
+| <span class="ol-n">9</span> | **Agent Fabric** | Agent Fabric is connected |
+| <span class="ol-n">10</span> | **Open the Advanced onboarding** | Open the Advanced onboarding: 9 steps |
+| <span class="ol-n">11</span> | **A²D** | A²D is connected |
+| <span class="ol-n">12</span> | **Open the Expert onboarding** | Open the Expert onboarding: 10 steps |
+| <span class="ol-n">13</span> | **Needs P4A** | Needs P4A: the onboarding shows how to connect it |
+| <span class="ol-n">14</span> | **Tutorials** | Collapse Tutorials |
+| <span class="ol-n">15</span> | **Getting started** | Open the Getting started tutorial on GitHub |
+| <span class="ol-n">16</span> | **All template tutorials** | Open the list of template tutorials on GitHub |
+| <span class="ol-n">17</span> | **Open the Octoloom documentation site** | Open the Octoloom documentation site (octoloom.a2d-ai.com): every view, button and component with screenshots |
+| <span class="ol-n">18</span> | **Recently built** | Collapse Recently built |
+| <span class="ol-n">19</span> | **Open folder** | Open the folder in this window |
+| <span class="ol-n">20</span> | **Your statistics** | Collapse Your statistics |
+| <span class="ol-n">21</span> | **Explain anything** | Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place |
 
 <figure markdown>
 ![The installed version, with a link when the Marketplace has a newer one](../assets/ui/welcome-update-light.webp#only-light){ loading=lazy }
@@ -90,7 +91,7 @@ The same text as the in-app **Explain** button (click the floating **i**, then t
 
 ### Octoloom Welcome
 
-The start page of Octoloom, in five sections that are open by default; click a heading to fold it, and Octoloom remembers it. Quick Actions: create a Probabilistic or Deterministic network, open a folder, Projects & Deploy, Setup & Connect and the Coverage map. Quick Start: the Beginner, Advanced and Expert onboarding tabs. Tutorials: Getting started and one per template, on GitHub, and the documentation site. Recently built: the five agent network projects built last on this machine. Your statistics: your totals. The totals count workspaces, network projects (and the Probabilistic / Deterministic ratio), brokers, agents, MCP servers, Exchange, A²D and IDMC assets, governed assets (brokers, agents and MCP servers with at least one policy), policies in networks, deployments, publishes and the top 3 LLM providers. Everything is counted locally on this user profile from the projects Octoloom has seen; nothing is sent anywhere. Under the title you see the installed Octoloom version, and a link when the Marketplace has a newer one. The Tutorials section also links the Octoloom documentation site.
+The start page of Octoloom, in five sections that are open by default; click a heading to fold it, and Octoloom remembers it. Quick Actions: create a Probabilistic or Deterministic network, open a folder, Projects & Deploy, Setup & Connect, the Coverage map and Send feedback (report a bug, request a feature or share feedback, sent through A²D). Quick Start: the Beginner, Advanced and Expert onboarding tabs. Tutorials: Getting started and one per template, on GitHub, and the documentation site. Recently built: the five agent network projects built last on this machine. Your statistics: your totals. The totals count workspaces, network projects (and the Probabilistic / Deterministic ratio), brokers, agents, MCP servers, Exchange, A²D and IDMC assets, governed assets (brokers, agents and MCP servers with at least one policy), policies in networks, deployments, publishes and the top 3 LLM providers. Everything is counted locally on this user profile from the projects Octoloom has seen; nothing is sent anywhere. Under the title you see the installed Octoloom version, and a link when the Marketplace has a newer one. The Tutorials section also links the Octoloom documentation site.
 
 **When to use it:** It opens when VS Code starts (turn it off with the checkbox or the agentNetwork.showWelcome setting), not when you click the Octoloom icon. Open it any time with the home button in Projects & Deploy or the Octoloom: Welcome command.
 

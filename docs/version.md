@@ -2,13 +2,22 @@
 
 # Version history
 
-<p class="lede">Every Octoloom release from the very first, newest first: what changed, in plain words, and who made it happen. <b>60 versions</b>, <b>230 changes</b>.</p>
+<p class="lede">Every Octoloom release from the very first, newest first: what changed, in plain words, and who made it happen. <b>61 versions</b>, <b>231 changes</b>.</p>
 
 ## Contributors
 
 Everyone who suggested or built a change. A change counts for the person who filed the request and for the person who implemented it; a change without a request is credited to its implementer.
 
 [Amir Khan](https://github.com/amirkhan-ak-sf) · [Gabriel Bustos Sölch](https://github.com/gabrielmule) · [George Jeffcock](https://github.com/jeffcock) · [Tommaso Bolis](https://github.com/tommasobolis) · [Burak Tas](https://github.com/burak-tas)
+
+## 0.9.30
+
+<span class="ol-ver-meta">in development</span>
+
+- **Send feedback**. Report a bug, request a feature or share feedback without leaving VS Code: **Octoloom: Send feedback**, Home → Quick Actions → **Send feedback**, or the opt-in status bar item open the **Send feedback** tab. Pick the type card, write a **Subject** and the description in Markdown (toolbar, Write / Preview; paste a screenshot and it is attached with a `![name](attachment:name)` reference), add optional sections with the **+** chips (for a bug: Steps to reproduce, What you expected), pick up to 3 **Areas**, and under *Additional information to attach* add the Octoloom CLI log (keys masked, shown before it is added) and your tooling versions; attach up to 5 screenshots or text files (5 MB each, 10 MB in total) and confirm that nothing you submit is confidential or sensitive. **Submit** sends it through the A²D feedback relay with your A²D connection, or with your Anypoint login when only Agent Fabric is connected: no GitHub account is needed, Octoloom holds no GitHub token, and A²D creates the issue with its own GitHub App in the Octoloom team's private repository. *You may email me about this issue* is off by default; the email stays in A²D. Not connected, or the relay is down? **Open on GitHub** opens GitHub's form in your browser, prefilled. Keys, tokens, JWTs, private keys and password values block the button, also in attached text files. **My feedback** lists the issues you sent with your connection (All / Open / Closed, assignee, labels and the replies the team shares with you). The A²D side of the relay is not live yet: until A²D switches it on, Submit says the service is not available and offers Open on GitHub, and My feedback stays empty.
+
+    <span class="ol-by">:material-account-heart-outline: [Burak Tas](https://github.com/burak-tas), [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
 
 ## 0.9.29
 
@@ -591,7 +600,7 @@ Versioning: minor releases are 0.9.x from now on, until 1.0.0.
 
     <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
 
-- **Icons instead of text under a reply.** The **Trace** link under a deployed reply is now the **Tracer** icon (same action: open the task in the Agent Network Tracer).
+- **Icons instead of text under a reply.** The **Trace** link under a deployed reply is now the **Agent Network Tracer** icon (same action: open the task in the Agent Network Tracer).
 
     <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
 
@@ -629,7 +638,7 @@ Versioning: minor releases are 0.9.x from now on, until 1.0.0.
 
     <span class="ol-by">:material-account-heart-outline: [George Jeffcock](https://github.com/jeffcock)</span>
 
-- **Agent Network Tracer**. See what a deployed broker did for each task, inside the broker chat panel. Open it with the new **Tracer** button on a *Deployed and running* box, or **Trace** under a deployed chat reply. It has three columns: Read-only: it reads Log Search, runtime logs, Object Store task state and Observability spans with the Agent Fabric connected app. An access check names missing permissions and offers the Anypoint Code Builder sign-in instead. **JSON** exports a whole task (`octoloom.tracer.task/v1`, or NDJSON) for Splunk or Datadog, with credentials masked. New settings `agentNetwork.tracer.debugLog` and `agentNetwork.tracer.debugLogFile`, a new Explain entry and a new screenshot spec `tracer`.
+- **Agent Network Tracer**. See what a deployed broker did for each task, inside the broker chat panel. Open it with the new **Agent Network Tracer** button on a *Deployed and running* box, or **Trace** under a deployed chat reply. It has three columns: Read-only: it reads Log Search, runtime logs, Object Store task state and Observability spans with the Agent Fabric connected app. An access check names missing permissions and offers the Anypoint Code Builder sign-in instead. **JSON** exports a whole task (`octoloom.tracer.task/v1`, or NDJSON) for Splunk or Datadog, with credentials masked. New settings `agentNetwork.tracer.debugLog` and `agentNetwork.tracer.debugLogFile`, a new Explain entry and a new screenshot spec `tracer`.
     - **Tasks:** the broker's tasks in a period.
     - **Task:** Graph, Tree or List. The Graph is the broker's `.agent` flow with the path taken.
     - **Detail:** Status, Story, Message, Metadata, Traces, Log, Raw and JSON.

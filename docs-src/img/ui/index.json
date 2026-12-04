@@ -33,76 +33,81 @@
    },
    {
     "n": 6,
+    "title": "Send feedback: report a bug, request a feature or share feedback with the Octoloom team (no GitHub account needed)",
+    "text": "Send feedback"
+   },
+   {
+    "n": 7,
     "title": "Collapse Quick Start",
     "text": "Quick Start"
    },
    {
-    "n": 7,
+    "n": 8,
     "title": "Open the Beginner onboarding: 9 steps",
     "text": "Beginner9 steps · ~30 minPick a fully mo"
    },
    {
-    "n": 8,
+    "n": 9,
     "title": "Agent Fabric is connected",
     "text": "Agent Fabric"
    },
    {
-    "n": 9,
+    "n": 10,
     "title": "Open the Advanced onboarding: 9 steps",
     "text": "Advanced9 steps · ~45 minConnect A²D, bu"
    },
    {
-    "n": 10,
+    "n": 11,
     "title": "A²D is connected",
     "text": "A²D"
    },
    {
-    "n": 11,
+    "n": 12,
     "title": "Open the Expert onboarding: 10 steps",
     "text": "Expert10 steps · ~60 minConnect A²D and "
    },
    {
-    "n": 12,
+    "n": 13,
     "title": "Needs P4A: the onboarding shows how to connect it",
     "text": "P4A"
    },
    {
-    "n": 13,
+    "n": 14,
     "title": "Collapse Tutorials",
     "text": "Tutorials"
    },
    {
-    "n": 14,
+    "n": 15,
     "title": "Open the Getting started tutorial on GitHub",
     "text": "Getting started"
    },
    {
-    "n": 15,
+    "n": 16,
     "title": "Open the list of template tutorials on GitHub",
     "text": "All template tutorials"
    },
    {
-    "n": 16,
+    "n": 17,
     "title": "Open the Octoloom documentation site (octoloom.a2d-ai.com): every view, button and component with screenshots",
     "text": "Documentation"
    },
    {
-    "n": 17,
+    "n": 18,
     "title": "Collapse Recently built",
     "text": "Recently built"
    },
    {
-    "n": 18,
+    "n": 19,
     "title": "Open the folder in this window",
     "text": "Open folder"
    },
    {
-    "n": 19,
+    "n": 20,
     "title": "Collapse Your statistics",
     "text": "Your statistics"
    },
    {
-    "n": 20,
+    "n": 21,
     "title": "Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place",
     "text": ""
    }
@@ -643,7 +648,7 @@
    },
    {
     "n": 25,
-    "title": "Pre-deploy checks: Before build and deploy, Octoloom checks what the agent-network CLI only reports after a full publish and deploy: a broker implementation file that does not exist, a connection key longer than 51 characters (the local gateway of Run locally names its context <key>-api-context, 63 characters at most; deploys to a managed gateway accept the key, so for Build, Publish and Deploy it is only a warning), and, when Agent Fabric is connected, an exchange.json dependency the org cannot read, a registry key that is already an Exchange asset of another project, a connection key that is already an API instance in the environment, and (v1) a connection key another project already uses for the same Exchange asset in the environment (Duplicated connection name). Findings go to the \"Agent Network CLI\" output with a fix. The project checks (main file, classifier, unused dependencies, undeclared variables, two brokers on one .agent file) are listed there too, as warnings that never stop the build.",
+    "title": "Pre-deploy checks: Before build and deploy, Octoloom checks what the agent-network CLI only reports after a full publish and deploy: a broker implementation file that does not exist, a connection key longer than 51 characters (the local gateway of Run locally names its context <key>-api-context, 63 characters at most; deploys to a managed gateway accept the key, so for Build, Publish and Deploy it is only a warning), and, when Agent Fabric is connected, an exchange.json dependency the org cannot read, a registry key that is already an Exchange asset of another project, a connection key that is already an API instance in the environment, and a connection key another project already uses for the same Exchange asset in the environment (Duplicated connection name; v1, and v2 for connections to an exchange.json dependency dropped from the palette), and a v1 broker link, tool or LLM to an exchange.json dependency that does not name its connection (connection: ref: name) while another project has a connection to the same asset in the environment: the deploy would wire the broker to that other connection, often on another gateway, and every chat would fail with \"Agent card not found\". Palette drops of Exchange assets in v1 name their connection. Findings go to the \"Agent Network CLI\" output with a fix. The project checks (main file, classifier, unused dependencies, undeclared variables, two brokers on one .agent file) are listed there too, as warnings that never stop the build.",
     "text": "Deploy"
    },
    {
