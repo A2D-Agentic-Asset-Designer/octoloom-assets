@@ -50,7 +50,7 @@ extra_javascript:
 extra:
   generator: false
   version: "0.9.29"
-  installs: "168"
+  installs: "169"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
   social:
     - icon: material/microsoft-visual-studio-code
@@ -142,20 +142,6 @@ nav:
           - "Agent Network Tracer": features/agent-network-tracer.md
       - "Help":
           - "Explain anything": features/explain-anything.md
-  - "UI reference":
-      - "Overview": reference/index.md
-      - "Broker flow nodes": reference/flow-nodes.md
-      - "Network components": reference/network-components.md
-      - "Canvases and editors": reference/canvases-editors.md
-      - "Toolbar buttons": reference/toolbar-buttons.md
-      - "Projects & Deploy buttons": reference/projects-deploy.md
-      - "Side bar, Home and New project": reference/side-bar-home.md
-      - "Chat, Share and Tracer": reference/chat-tracer.md
-      - "Governance": reference/governance.md
-      - "Help": reference/help.md
-      - "Guided tours": reference/guided-tours.md
-      - "Commands": reference/commands.md
-      - "Settings": reference/settings.md
   - "Agent Networks":
       - "Overview": networks/index.md
       - "Probabilistic":
@@ -266,6 +252,20 @@ nav:
           - "Troubleshooting": networks/v2/troubleshooting.md
       - "All templates": catalog/index.md
       - "All tutorials": tutorials/index.md
+  - "UI reference":
+      - "Overview": reference/index.md
+      - "Broker flow nodes": reference/flow-nodes.md
+      - "Network components": reference/network-components.md
+      - "Canvases and editors": reference/canvases-editors.md
+      - "Toolbar buttons": reference/toolbar-buttons.md
+      - "Projects & Deploy buttons": reference/projects-deploy.md
+      - "Side bar, Home and New project": reference/side-bar-home.md
+      - "Chat, Share and Tracer": reference/chat-tracer.md
+      - "Governance": reference/governance.md
+      - "Help": reference/help.md
+      - "Guided tours": reference/guided-tours.md
+      - "Commands": reference/commands.md
+      - "Settings": reference/settings.md
   - "Skills for AI assistants":
       - "Overview": skills/index.md
       - "agent-network-a2d-mocks": skills/agent-network-a2d-mocks.md

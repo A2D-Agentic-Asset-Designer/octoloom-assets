@@ -1125,8 +1125,8 @@ def main():
                            + [('Install from the Marketplace', MARKET)]),
            *([('Video Gallery', vg)] if vg else []),
            ('Using Octoloom', [('All features', 'features/index.md')] + features(E)),
-           ('UI reference', [('Overview', 'reference/index.md')] + reference(E, G)),
-           ('Agent Networks', agent_networks(templates(), tut, vg_tpl or {}, vg_tut or {}))]
+           ('Agent Networks', agent_networks(templates(), tut, vg_tpl or {}, vg_tut or {})),
+           ('UI reference', [('Overview', 'reference/index.md')] + reference(E, G))]
     sk = skills()
     if sk: nav.append(('Skills for AI assistants', [('Overview', 'skills/index.md')] + sk))
     ref_pages(); team()
