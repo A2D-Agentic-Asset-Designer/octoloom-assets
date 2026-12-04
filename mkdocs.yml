@@ -50,7 +50,7 @@ extra_javascript:
 extra:
   generator: false
   version: "0.9.29"
-  installs: "169"
+  installs: "172"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
   social:
     - icon: material/microsoft-visual-studio-code
@@ -252,6 +252,14 @@ nav:
           - "Troubleshooting": networks/v2/troubleshooting.md
       - "All templates": catalog/index.md
       - "All tutorials": tutorials/index.md
+      - "AI Skills":
+          - "Overview": skills/index.md
+          - "agent-network-a2d-mocks": skills/agent-network-a2d-mocks.md
+          - "agent-network-deploy-test": skills/agent-network-deploy-test.md
+          - "agent-network-design": skills/agent-network-design.md
+          - "agent-network-governance": skills/agent-network-governance.md
+          - "agent-network-v1": skills/agent-network-v1.md
+          - "agent-network-v2-flows": skills/agent-network-v2-flows.md
   - "UI reference":
       - "Overview": reference/index.md
       - "Broker flow nodes": reference/flow-nodes.md
@@ -266,14 +274,6 @@ nav:
       - "Guided tours": reference/guided-tours.md
       - "Commands": reference/commands.md
       - "Settings": reference/settings.md
-  - "Skills for AI assistants":
-      - "Overview": skills/index.md
-      - "agent-network-a2d-mocks": skills/agent-network-a2d-mocks.md
-      - "agent-network-deploy-test": skills/agent-network-deploy-test.md
-      - "agent-network-design": skills/agent-network-design.md
-      - "agent-network-governance": skills/agent-network-governance.md
-      - "agent-network-v1": skills/agent-network-v1.md
-      - "agent-network-v2-flows": skills/agent-network-v2-flows.md
   - "About":
       - "Requirements": about/requirements.md
       - "Tooling versions": about/tooling-versions.md

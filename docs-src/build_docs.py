@@ -1120,15 +1120,15 @@ def main():
     vg_tut, vg_tpl = vg_tut or {}, vg_tpl or {}
     pre = prereqs()
     qs = quick_starts(E)
+    sk = skills()   # AI Skills sit under Agent Networks (nav)
     nav = [('Get started', [('Introduction', 'index.md'), ('Getting started', 'getting-started.md')]
                            + ([('Before you start', pre)] if pre else []) + ([('Quick Starts', qs)] if qs else [])
                            + [('Install from the Marketplace', MARKET)]),
            *([('Video Gallery', vg)] if vg else []),
            ('Using Octoloom', [('All features', 'features/index.md')] + features(E)),
-           ('Agent Networks', agent_networks(templates(), tut, vg_tpl or {}, vg_tut or {})),
+           ('Agent Networks', agent_networks(templates(), tut, vg_tpl or {}, vg_tut or {})
+                              + ([('AI Skills', [('Overview', 'skills/index.md')] + sk)] if sk else [])),
            ('UI reference', [('Overview', 'reference/index.md')] + reference(E, G))]
-    sk = skills()
-    if sk: nav.append(('Skills for AI assistants', [('Overview', 'skills/index.md')] + sk))
     ref_pages(); team()
     req = open(os.path.join(DOCS, 'about', 'requirements.md')).read()
     write('about/requirements.md', req + '\n\n' + img('setup-connect', '../', 'Setup & Connect → Tooling checks every requirement and installs what is missing'))
