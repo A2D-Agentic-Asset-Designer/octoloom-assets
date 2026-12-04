@@ -17,17 +17,17 @@ Octoloom turns <code>agent-network.yaml</code> and AgentScript <code>.agent</cod
 deploys them with the Anypoint CLI and lets you chat with the deployed broker and trace every call. Meet Loomi, the octopus who weaves your agents together.</p>
 
 <div class="ol-stats">
-<a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom"><b class="ol-installs" data-fallback="167">167</b><span>Marketplace installs</span></a>
+<a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom"><b class="ol-installs" data-fallback="168">168</b><span>Marketplace installs</span></a>
 <a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom&ssr=false#review-details"><b><span class="ol-rating">5.0</span> ★</b><span><span class="ol-ratings">3</span> ratings</span></a>
 <div class="ol-stat"><b class="ol-version">0.9.29</b><span>Latest version</span></div>
-<a class="ol-stat" href="catalog/"><b>43</b><span>Templates (20 v1 · 23 v2)</span></a>
-<a class="ol-stat" href="tutorials/"><b>43</b><span>Tutorials</span></a>
+<a class="ol-stat" href="networks/"><b>43</b><span>Templates (20 v1 · 23 v2)</span></a>
+<a class="ol-stat" href="networks/"><b>43</b><span>Tutorials</span></a>
 </div>
 
 [Install from the Marketplace](https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom){ .md-button .md-button--primary }
 [Getting started](getting-started.md){ .md-button }
 [Features](features/index.md){ .md-button }
-[Templates](catalog/index.md){ .md-button }
+[Agent Networks](networks/index.md){ .md-button }
 
 <div class="ol-hero-video" markdown="0"><a class="ol-vg-card" href="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" data-poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" data-title="Why does your organization need Agent Fabric + Octoloom?" aria-label="Play: Why does your organization need Agent Fabric + Octoloom?"><img src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" alt=""><span class="ol-vg-play" aria-hidden="true"></span><span class="ol-vg-dur">2:41</span></a><div class="ol-hero-video-text"><h2 class="ol-starter">Why does your organization need Agent Fabric + Octoloom?</h2><p>Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.</p><p><a href="video-gallery/">More in the Video Gallery</a></p></div></div>
 
@@ -104,7 +104,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 
     ---
 
-    Search **Octoloom** in the Extensions view, or open the Marketplace page. Version 0.9.29, 167 installs.
+    Search **Octoloom** in the Extensions view, or open the Marketplace page. Version 0.9.29, 168 installs.
 
 -   :material-rocket-launch: **[Getting started](getting-started.md)**
 
@@ -112,17 +112,29 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 
     A 20-minute tour: install, connect, create a project from a template, deploy and chat.
 
--   :material-school: **[Tutorials](tutorials/index.md)**
+-   :material-sitemap: **[Agent Networks](networks/index.md)**
+
+    ---
+
+    Probabilistic and Deterministic: templates, tutorials, tips and troubleshooting for each.
+
+-   :material-school: **Tutorials: [Probabilistic](networks/v1/tutorials.md) · [Deterministic](networks/v2/tutorials.md)**
 
     ---
 
     One per template, each with three paths: *Just use it*, *Learn step by step* and *Build it from scratch*.
 
--   :material-view-grid: **[Templates](catalog/index.md)**
+-   :material-view-grid: **Templates: [Probabilistic](networks/v1/templates.md) · [Deterministic](networks/v2/templates.md)**
 
     ---
 
     Ready-to-run agent networks: use cases, governed, secured, fully mocked and Informatica IDMC.
+
+-   :material-lifebuoy: **Help: [Tips](networks/v2/tips.md) · [Troubleshooting](networks/v2/troubleshooting.md)**
+
+    ---
+
+    Good practices with Octoloom, and every error we met with what it means and how to solve it.
 
 -   :material-gesture-tap-button: **[UI reference](reference/index.md)**
 

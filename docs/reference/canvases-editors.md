@@ -46,6 +46,7 @@ The canvas of one agent network file: brokers, agents, MCP servers, LLMs, connec
 - Use the zoom bar, minimap and Minimize all to find your way in a large network
 - Hover a button of the tool stack on the left (+ Add, Asset Palette, Auto layout, Minimize all) to see its name
 - A dashed icon tile (in the card's colour) marks an external asset: an agent, MCP server or LLM referenced from Exchange (exchange.json dependency) and not declared in this project
+- A dependency card shows the Exchange display name (its asset ID stays in the subtitle and is the key in the files) and what Exchange publishes for it, read-only: the skills of an agent, the tools of an MCP server, the models of an LLM. Select it for the From Exchange details and Open in Exchange. These details are read for display only, kept in memory while VS Code runs, never written to a project file and not used by Build or Deploy; offline, or when the connected org cannot read the asset, the card shows the asset ID as before and the inspector says the Exchange details are not available with the current connection
 
 ## AgentScript flow
 

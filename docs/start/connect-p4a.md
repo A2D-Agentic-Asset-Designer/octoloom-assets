@@ -18,4 +18,4 @@ Another P4A host: set `agentNetwork.p4aBaseUrl`.
 
 ---
 
-**Next:** [pick a tutorial](../tutorials/index.md)
+**Next:** [pick a template and its tutorial](../networks/index.md)

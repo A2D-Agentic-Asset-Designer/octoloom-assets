@@ -206,4 +206,4 @@ The Expert tab lists these templates; click one to create the project right in t
 
 ---
 
-**Next:** [pick a tutorial](../tutorials/index.md)
+**Next:** [pick a template and its tutorial](../networks/index.md)

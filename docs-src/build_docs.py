@@ -15,6 +15,7 @@ import html, json, os, re, shutil, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ui_meta import SECTIONS, F, REF_SHOT, CARD_IMG, KEY_SHOT, SHOT_STEP, CARD_SHOT
 import changelog_page
+import kb
 import usage_page
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -289,10 +290,16 @@ def video_gallery():
         nav.append(('Templates', [('All template videos', gpage('video-gallery/templates.md', 'Video Gallery', 'Template videos',
                                    'Every template, built from scratch on video, by kind.', sel('template'), groups=[(l, sel('template:' + k)) for k, l, _ in TPL_KINDS]))]
                     + [(l, gpage(f'video-gallery/templates-{k}.md', 'Video Gallery · Templates', l, f'The videos of the <strong>{l.lower()}</strong> templates.', sel('template:' + k))) for k, l, _ in TPL_KINDS if sel('template:' + k)]))
-    tut = gpage('tutorials/videos.md', 'Tutorials', 'Tutorial videos', 'Every tutorial on video: build it from scratch, then deploy and chat.', sel('tutorial'),
-                groups=[(l, sel('tutorial:' + v)) for l, v in tg]) if sel('tutorial') else None
-    tpl = gpage('catalog/videos.md', 'Templates', 'Template videos', 'Every template on video, by kind.', sel('template'),
-                groups=[(l, sel('template:' + k)) for k, l, _ in TPL_KINDS]) if sel('template') else None
+    # Agent Networks > <style> > Templates / Tutorials > ... videos (octoloom#419)
+    tut, tpl = {}, {}
+    for l, v in tg:
+        vi = sel('tutorial:' + v)
+        if not vi: continue
+        tut[v] = gpage(f'networks/{v}/tutorial-videos.md', f'Agent Networks · {l}', f'{l} tutorial videos',
+                       f'Every {l.lower()} tutorial on video: build it from scratch, then deploy and chat.', vi)
+        tpl[v] = gpage(f'networks/{v}/template-videos.md', f'Agent Networks · {l}', f'{l} template videos',
+                       f'Every {l.lower()} template on video, by kind.', vi,
+                       groups=[(kl, [i for i in sel('template:' + k) if i in vi]) for k, kl, _ in TPL_KINDS])
     return nav, tut, tpl
 
 
@@ -512,14 +519,14 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 <a class="ol-stat" href="{MARKET}"><b class="ol-installs" data-fallback="{mk['installs']:,}">{mk['installs']:,}</b><span>Marketplace installs</span></a>
 <a class="ol-stat" href="{MARKET}&ssr=false#review-details"><b><span class="ol-rating">{mk['rating']:.1f}</span> ★</b><span><span class="ol-ratings">{mk['ratings']}</span> ratings</span></a>
 <div class="ol-stat"><b class="ol-version">{mk['version']}</b><span>Latest version</span></div>
-<a class="ol-stat" href="catalog/"><b>{len(INDEX)}</b><span>Templates ({n_v1} v1 · {n_v2} v2)</span></a>
-<a class="ol-stat" href="tutorials/"><b>{len(INDEX)}</b><span>Tutorials</span></a>
+<a class="ol-stat" href="networks/"><b>{len(INDEX)}</b><span>Templates ({n_v1} v1 · {n_v2} v2)</span></a>
+<a class="ol-stat" href="networks/"><b>{len(INDEX)}</b><span>Tutorials</span></a>
 </div>
 
 [Install from the Marketplace]({MARKET}){{ .md-button .md-button--primary }}
 [Getting started](getting-started.md){{ .md-button }}
 [Features](features/index.md){{ .md-button }}
-[Templates](catalog/index.md){{ .md-button }}
+[Agent Networks](networks/index.md){{ .md-button }}
 
 {starter_block}</div>
 
@@ -549,17 +556,29 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 
     A 20-minute tour: install, connect, create a project from a template, deploy and chat.
 
--   :material-school: **[Tutorials](tutorials/index.md)**
+-   :material-sitemap: **[Agent Networks](networks/index.md)**
+
+    ---
+
+    Probabilistic and Deterministic: templates, tutorials, tips and troubleshooting for each.
+
+-   :material-school: **Tutorials: [Probabilistic](networks/v1/tutorials.md) · [Deterministic](networks/v2/tutorials.md)**
 
     ---
 
     One per template, each with three paths: *Just use it*, *Learn step by step* and *Build it from scratch*.
 
--   :material-view-grid: **[Templates](catalog/index.md)**
+-   :material-view-grid: **Templates: [Probabilistic](networks/v1/templates.md) · [Deterministic](networks/v2/templates.md)**
 
     ---
 
     Ready-to-run agent networks: use cases, governed, secured, fully mocked and Informatica IDMC.
+
+-   :material-lifebuoy: **Help: [Tips](networks/v2/tips.md) · [Troubleshooting](networks/v2/troubleshooting.md)**
+
+    ---
+
+    Good practices with Octoloom, and every error we met with what it means and how to solve it.
 
 -   :material-gesture-tap-button: **[UI reference](reference/index.md)**
 
@@ -772,9 +791,25 @@ def templates():
             write(f'catalog/{t["id"]}.md', '\n'.join(md))
             sub.append((t['title'], f'catalog/{t["id"]}.md'))
         idx.append('')
-        nav.append((style[v].split(' (')[0], sub))
+        nav.append((v, sub))
+        # Agent Networks > <style> > Templates (octoloom#419): the same cards and table for this style only.
+        lab = style[v].split(' (')[0]
+        pv = [f'<span class="ol-pill">Agent Networks · {lab}</span>', '', f'# {lab} templates', '',
+              f'<p class="lede">The {len(lst)} ready-to-run {lab.lower()} templates ({style[v]}). Open one with **New Project**; every upstream is a public A²D mock. '
+              'You need an Anypoint organization with Agent Fabric, a gateway and a connected app: see [Before you start](../../start/index.md).</p>', '',
+              '<div class="grid cards" markdown>', '']
+        for t in lst:
+            th = f'{RAW}/tutorials/{t["id"]}/img/canvas.png'
+            pv += [f'-   **[{t["title"]}](../../catalog/{t["id"]}.md)**', '', f'    ![{t["title"]}]({th}){{ loading=lazy }}', '',
+                   f'    <small>{tkind(t)} · {t.get("agents", 0)} agents · {t.get("mcps", 0)} MCP · {len(t.get("policies") or [])} policies</small>', '',
+                   f'    {t.get("summary", "")}', '']
+        pv += ['</div>', '', '| Template | Kind | Agents | MCP | Policies | Tutorial |', '|---|---|---|---|---|---|']
+        pv += [f'| [{t["title"]}](../../catalog/{t["id"]}.md) | {tkind(t)} | {t.get("agents", 0)} | {t.get("mcps", 0)} | {len(t.get("policies") or [])} | [Tutorial](../../tutorials/{t["id"]}.md) |' for t in lst]
+        pv += ['', '---', '', '**Before you deploy:** read the [Tips](tips.md). **Something failed?** See [Troubleshooting](troubleshooting.md). '
+               'All templates of both styles, with filters: [All templates](../../catalog/index.md).', '']
+        write(f'networks/{v}/templates.md', '\n'.join(pv))
     write('catalog/index.md', '\n'.join(idx))
-    return nav
+    return dict(nav)
 
 
 # The Quick Start prerequisites of the extension (media/onboarding/steps), one page each (#349).
@@ -809,7 +844,7 @@ def prereqs():
         md = re.sub(r' ?This step ticks itself off[^.]*\.', '', md)
         md = re.sub(r'^# .*\n', f'<span class="ol-pill">Before you start · {i} of {len(PREREQ)}</span>\n\n# {title}\n', md, count=1)
         nxt = PREREQ[i] if i < len(PREREQ) else None
-        md += '\n\n---\n\n' + (f'**Next:** [{nxt[1]}]({nxt[0]}.md)' if nxt else '**Next:** [pick a tutorial](../tutorials/index.md)') + '\n'
+        md += '\n\n---\n\n' + (f'**Next:** [{nxt[1]}]({nxt[0]}.md)' if nxt else '**Next:** [pick a template and its tutorial](../networks/index.md)') + '\n'
         write(f'start/{slug_}.md', md)
         idx.append(f'{i}. [{title}]({slug_}.md)')
         nav.append((title, f'start/{slug_}.md'))
@@ -896,7 +931,7 @@ def quick_starts(E):
         for t in sorted(tl, key=lambda t: (t['version'] != 'v2', t['title'])):
             md.append(f'| [{t["title"]}](../catalog/{t["id"]}.md) | {"Deterministic" if t["version"] == "v2" else "Probabilistic"} | {t.get("agents", 0)} | {t.get("mcps", 0)} | [Tutorial](../tutorials/{t["id"]}.md) |')
         nxt = {'beginner': ('advanced', 'Advanced'), 'advanced': ('expert', 'Expert')}.get(jid)
-        md += ['', '---', '', f'**Next:** [the {nxt[1]} journey]({nxt[0]}.md)' if nxt else '**Next:** [pick a tutorial](../tutorials/index.md)', '']
+        md += ['', '---', '', f'**Next:** [the {nxt[1]} journey]({nxt[0]}.md)' if nxt else '**Next:** [pick a template and its tutorial](../networks/index.md)', '']
         write(f'quick-starts/{jid}.md', '\n'.join(md))
         nav.append((level, f'quick-starts/{jid}.md'))
     return nav
@@ -941,7 +976,19 @@ def tutorials():
     gs = re.sub(r'\]\(README\.md\)', '](tutorials/index.md)', gs)
     gs = re.sub(r'\]\(([\w-]+)/README\.md\)', r'](tutorials/\1.md)', gs)
     write('getting-started.md', site_links(gs, ''))
-    return [('Probabilistic', nav['v1']), ('Deterministic', nav['v2'])]
+    for v, lab in (('v1', 'Probabilistic'), ('v2', 'Deterministic')):
+        lst = [t for t in INDEX if t['version'] == v and os.path.exists(os.path.join(TUTS, t['id'], 'README.md'))]
+        pv = [f'<span class="ol-pill">Agent Networks · {lab}</span>', '', f'# {lab} tutorials', '',
+              f'<p class="lede">One tutorial per {lab.lower()} template, each with three paths: <em>Just use it</em>, <em>Learn step by step</em> and '
+              '<em>Build it from scratch</em>.</p>', '', '<div class="grid cards" markdown>', '']
+        for t in lst:
+            th = f'{RAW}/tutorials/{t["id"]}/img/canvas.png'
+            pv += [f'-   **[{t["title"]}](../../tutorials/{t["id"]}.md)**', '', f'    ![{t["title"]}]({th}){{ loading=lazy }}', '',
+                   f'    <small>{tkind(t)} · [template](../../catalog/{t["id"]}.md)</small>', '']
+        pv += ['</div>', '', '---', '', '**Stuck?** See [Tips](tips.md) and [Troubleshooting](troubleshooting.md). '
+               'All tutorials of both styles: [All tutorials](../../tutorials/index.md).', '']
+        write(f'networks/{v}/tutorials.md', '\n'.join(pv))
+    return nav
 
 
 def skills():
@@ -998,6 +1045,37 @@ def ref_pages():
         write(f'about/{rel}', f'# {title}\n\n' + body)
 
 
+def agent_networks(tpl_nav, tut_nav, tpl_vid, tut_vid):
+    """Agent Networks > Probabilistic / Deterministic > Templates, Tutorials, Tips, Troubleshooting (octoloom#419)."""
+    out = [('Overview', 'networks/index.md')]
+    ov = ['<span class="ol-pill">Agent Networks</span>', '', '# Agent Networks', '',
+          '<p class="lede">Octoloom builds two kinds of Agent Fabric networks. Each has its own templates, tutorials, tips and troubleshooting.</p>', '',
+          '<div class="grid cards" markdown>', '']
+    for v, lab, what in (('v1', 'Probabilistic', 'Agent Network 1.0: an LLM broker picks the agents and MCP tools from its instructions.'),
+                         ('v2', 'Deterministic', 'Agent Network 2.0: the broker follows an AgentScript flow you draw step by step.')):
+        nt, nu = len(tpl_nav.get(v, [])), len(tut_nav.get(v, []))
+        ov += [f'-   **[{lab}]({v}/index.md)**', '', '    ---', '', f'    {what}', '',
+               f'    [Templates]({v}/templates.md) ({nt}) · [Tutorials]({v}/tutorials.md) ({nu}) · [Tips]({v}/tips.md) · [Troubleshooting]({v}/troubleshooting.md)', '']
+        pg = [f'<span class="ol-pill">Agent Networks · {lab}</span>', '', f'# {lab} networks', '', f'<p class="lede">{what}</p>', '',
+              '| | |', '|---|---|',
+              f'| [Templates](templates.md) | {nt} ready-to-run {lab.lower()} networks' + (f', also on [video](template-videos.md)' if v in tpl_vid else '') + ' |',
+              f'| [Tutorials](tutorials.md) | {nu} tutorials, one per template' + (f', also on [video](tutorial-videos.md)' if v in tut_vid else '') + ' |',
+              '| [Tips](tips.md) | Good practices: Problems bar, tooling, connectivity, business groups and environments, deployment |',
+              '| [Troubleshooting](troubleshooting.md) | Every error we met: what it means and how to solve it |', '',
+              f'The canvas of this style: [Network canvas](../../features/network-canvas-agent-network-yaml.md). Both styles: '
+              '[All templates](../../catalog/index.md) · [All tutorials](../../tutorials/index.md).', '']
+        write(f'networks/{v}/index.md', '\n'.join(pg))
+        write(f'networks/{v}/tips.md', kb.tips_md(v, img))
+        write(f'networks/{v}/troubleshooting.md', kb.trouble_md(v))
+        tpls = [(f'All {lab.lower()} templates', f'networks/{v}/templates.md')] + ([('Template videos', tpl_vid[v])] if v in tpl_vid else []) + tpl_nav.get(v, [])
+        tuts = [(f'All {lab.lower()} tutorials', f'networks/{v}/tutorials.md')] + ([('Tutorial videos', tut_vid[v])] if v in tut_vid else []) + tut_nav.get(v, [])
+        out.append((lab, [('Overview', f'networks/{v}/index.md'), ('Templates', tpls), ('Tutorials', tuts),
+                          ('Tips', f'networks/{v}/tips.md'), ('Troubleshooting', f'networks/{v}/troubleshooting.md')]))
+    ov += ['</div>', '', 'Both styles in one list: [All templates](../catalog/index.md) (with filters) · [All tutorials](../tutorials/index.md).', '']
+    write('networks/index.md', '\n'.join(ov))
+    return out + [('All templates', 'catalog/index.md'), ('All tutorials', 'tutorials/index.md')]
+
+
 def nav_yaml(items, ind=2):
     out = []
     for title, x in items:
@@ -1039,6 +1117,7 @@ def main():
     write('index.md', home(version))
     tut = tutorials()
     vg, vg_tut, vg_tpl = video_gallery()
+    vg_tut, vg_tpl = vg_tut or {}, vg_tpl or {}
     pre = prereqs()
     qs = quick_starts(E)
     nav = [('Get started', [('Introduction', 'index.md'), ('Getting started', 'getting-started.md')]
@@ -1047,8 +1126,7 @@ def main():
            *([('Video Gallery', vg)] if vg else []),
            ('Using Octoloom', [('All features', 'features/index.md')] + features(E)),
            ('UI reference', [('Overview', 'reference/index.md')] + reference(E, G)),
-           ('Templates', [('All templates', 'catalog/index.md')] + ([('Template videos', vg_tpl)] if vg_tpl else []) + templates()),
-           ('Tutorials', [('All tutorials', 'tutorials/index.md')] + ([('Tutorial videos', vg_tut)] if vg_tut else []) + tut)]
+           ('Agent Networks', agent_networks(templates(), tut, vg_tpl or {}, vg_tut or {}))]
     sk = skills()
     if sk: nav.append(('Skills for AI assistants', [('Overview', 'skills/index.md')] + sk))
     ref_pages(); team()
