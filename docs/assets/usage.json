@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-06T11:03:43.381Z",
+  "refreshed": "2026-12-07T12:18:12.068Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -8,25 +8,25 @@
   },
   "totals": {
     "active": {
-      "day": 18,
+      "day": 22,
       "week": 41,
-      "month": 45,
-      "quarter": 45
+      "month": 48,
+      "quarter": 48
     },
     "events": {
-      "build": 16,
-      "validate": 33,
+      "build": 17,
+      "validate": 41,
       "publish": 10,
       "deploy": 66,
       "governance": 5,
-      "create": 42
+      "create": 43
     }
   },
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "machines": 18
+      "machines": 19
     },
     {
       "code": "IT",
@@ -60,17 +60,17 @@
     },
     {
       "code": "Other",
-      "machines": 16
+      "machines": 18
     }
   ],
   "regions": [
     {
       "region": "North America",
-      "machines": 20
+      "machines": 21
     },
     {
       "region": "Europe",
-      "machines": 19
+      "machines": 20
     },
     {
       "region": "Asia-Pacific",
@@ -79,27 +79,31 @@
     {
       "region": "Latin America",
       "machines": 3
+    },
+    {
+      "region": "Middle East & Africa",
+      "machines": 3
     }
   ],
   "versions": [
     {
       "version": "0.9.29",
-      "machines": 46
+      "machines": 47
     },
     {
-      "version": "Other",
-      "machines": 3
+      "version": "0.9.30",
+      "machines": 7
     }
   ],
   "platforms": {
     "os": [
       {
         "os": "mac",
-        "machines": 38
+        "machines": 40
       },
       {
         "os": "win",
-        "machines": 8
+        "machines": 9
       }
     ]
   },
@@ -107,7 +111,7 @@
     {
       "id": "agentNetwork.newProject",
       "machines": 12,
-      "uses": 21
+      "uses": 22
     },
     {
       "id": "agentNetwork.connectAnypoint",
@@ -115,12 +119,12 @@
       "uses": 15
     },
     {
-      "id": "agentNetwork.openChat",
-      "machines": 8,
-      "uses": 19
+      "id": "agentNetwork.openVisual",
+      "machines": 9,
+      "uses": 21
     },
     {
-      "id": "agentNetwork.openVisual",
+      "id": "agentNetwork.openChat",
       "machines": 8,
       "uses": 19
     },
@@ -157,7 +161,7 @@
     {
       "id": "agentNetwork.validate",
       "machines": 6,
-      "uses": 9
+      "uses": 10
     },
     {
       "id": "agentNetwork.runLocal",
@@ -197,14 +201,14 @@
     {
       "id": "Other",
       "machines": 23,
-      "uses": 39
+      "uses": 40
     }
   ],
   "featureAreas": [
     {
       "area": "Start & projects",
       "machines": 20,
-      "uses": 56
+      "uses": 57
     },
     {
       "area": "Publish & deploy",
@@ -224,17 +228,17 @@
     {
       "area": "Design",
       "machines": 9,
-      "uses": 24
+      "uses": 26
     },
     {
       "area": "Validate & build",
       "machines": 7,
-      "uses": 19
+      "uses": 20
     },
     {
       "area": "Other",
       "machines": 3,
-      "uses": 9
+      "uses": 10
     }
   ],
   "templates": [
@@ -266,7 +270,7 @@
       "style": "other",
       "template": "Other",
       "machines": 8,
-      "uses": 20
+      "uses": 21
     }
   ],
   "templateKinds": [
@@ -283,34 +287,34 @@
     {
       "kind": "usecase",
       "machines": 3,
-      "uses": 11
+      "uses": 12
     }
   ],
   "styles": {
     "build": {
       "v2": {
-        "uses": 16,
+        "uses": 17,
         "machines": 6,
-        "withPolicies": 4,
-        "governed": 4
+        "withPolicies": 5,
+        "governed": 5
       }
     },
     "create": {
       "v1": null,
       "v2": {
-        "uses": 36,
+        "uses": 37,
         "machines": 9
       }
     }
   },
   "outcomes": {
     "build": {
-      "fail": 9,
+      "fail": 10,
       "ok": 7
     },
     "validate": {
       "ok": 10,
-      "fail": 23
+      "fail": 31
     },
     "publish": {
       "ok": 4,
@@ -323,11 +327,11 @@
     "governance": null
   },
   "connections": {
-    "machines": 45,
-    "anypoint": 18,
-    "a2d": 15,
+    "machines": 48,
+    "anypoint": 19,
+    "a2d": 16,
     "p4a": 9,
-    "idmc": 5
+    "idmc": 6
   },
   "trends": [
     {
@@ -339,10 +343,17 @@
     },
     {
       "week": "2026-11-30",
-      "active": 41,
-      "build": 7,
+      "active": 42,
+      "build": 8,
       "deploy": 43,
       "create": 28
+    },
+    {
+      "week": "2026-12-07",
+      "active": 21,
+      "build": 0,
+      "deploy": 0,
+      "create": 1
     }
   ],
   "empty": false
