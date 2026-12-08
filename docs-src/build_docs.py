@@ -437,7 +437,7 @@ GROUPS = [
     ('flow-nodes', 'Broker flow nodes', 'The steps of an AgentScript flow (`brokers/*.agent`), as cards on the broker canvas.',
      ['trigger', 'generator', 'router', 'subagent', 'orchestrator', 'executor', 'echo']),
     ('network-components', 'Network components', 'The cards of the network canvas (`agent-network.yaml`).',
-     ['broker', 'agent', 'mcp', 'llm', 'connection', 'policy']),
+     ['broker', 'agent', 'mcp', 'llm', 'connection', 'connectionsRow', 'policy']),
     ('canvases-editors', 'Canvases and editors', 'The editors, the canvas tools and the panels around them.',
      ['networkCanvas', 'flowCanvas', 'inspector', 'canvasTools', 'flowOutline', 'problems', 'codeView', 'exchangeEditor', 'minimize', 'patterns', 'toolbar']),
     ('toolbar-buttons', 'Toolbar buttons', 'The buttons at the top of every Octoloom editor.',
@@ -445,11 +445,11 @@ GROUPS = [
     ('projects-deploy', 'Projects & Deploy buttons', 'The project card in the side bar: build, validate, publish, deploy, run locally.',
      ['projects', 'validate', 'pjBuild', 'pjPublish', 'pjRunLocal', 'pjSetupGateways', 'pjUndeploy', 'pjUnpublish', 'pjRemove', 'preDeploy', 'deployForm']),
     ('side-bar-home', 'Side bar, Home and New project', 'Setup & Connect, the Asset Palette, Home, the Coverage map and the New Project dialog.',
-     ['setupConnect', 'palette', 'llmFromExchange', 'welcome', 'welcomeTutorials', 'octoloomVersion', 'coverage', 'coverageKpis', 'coverageOrigins', 'coverageTable', 'coverageDetail', 'newProject', 'exchangeImport']),
+     ['setupConnect', 'toolVersions', 'palette', 'llmFromExchange', 'welcome', 'welcomeTutorials', 'octoloomVersion', 'coverage', 'coverageKpis', 'coverageOrigins', 'coverageTable', 'coverageDetail', 'newProject', 'exchangeImport']),
     ('chat-tracer', 'Chat, Share and Tracer', 'Talk to a deployed broker, share it and see what it did.',
      ['chat', 'chatNetwork', 'chatTrace', 'chatAuth', 'chatPortal', 'errorDetail', 'tracer']),
     ('governance', 'Governance', 'Local compliance checks with rulesets.', ['governance', 'ruleset', 'governanceReport']),
-    ('help', 'Help', 'The floating Explain button and the guided tours.', ['explainAnything']),
+    ('help', 'Help', 'The floating Explain button, the guided tours and Send feedback.', ['explainAnything', 'feedback']),
 ]
 
 
@@ -684,7 +684,9 @@ def reference(E, G):
         nav.append((title, f'reference/{gid}.md'))
     # Everything not in a group (the Quick Start entry) lives on the Quick Starts pages, not on a "More" page.
     rest = [k for k in E if k not in used and k not in QS_KEYS]
-    if rest: print('  Explain entries on no page:', rest)
+    if rest:  # octoloom#441: a new Explain entry must get a Reference page, or it silently drops off the site
+        sys.exit(f'STOP: Explain entries on no page: {rest}. Add each key to a group in GROUPS (docs-src/build_docs.py) '
+                 f'and its screenshot to KEY_SHOT (docs-src/ui_meta.py) and SHOTS (docs-src/shots/make.py).')
     # guided tours
     md = ['# Guided tours', '', 'Each canvas shows a short tour the first time you open it (*Don\'t show again* hides it). '
           'Replay it with **Guide** in the toolbar or **Start the guide** on the Explain button.', '']
