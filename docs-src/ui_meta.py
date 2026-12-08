@@ -215,6 +215,7 @@ KEY_SHOT = {
     'chatNetwork': 'chat-network', 'chatTrace': 'chat-trace', 'chatAuth': 'chat-auth', 'chatPortal': 'chat-share-web',
     'errorDetail': 'assets-error-detail', 'tracer': 'tracer', 'governance': 'governance', 'ruleset': 'governance',
     'governanceReport': 'governance-fix-all', 'connection': 'network-v2-context', 'minimize': None,
+    'feedback': 'feedback-filled', 'toolVersions': 'setup-connect-versions', 'connectionsRow': 'network-v2-connection-auth',  # octoloom#441
 }
 
 

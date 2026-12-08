@@ -33,6 +33,7 @@ SHOTS = {
     'tracer': 1, 'tracer-mini': 0,
     'governance': 1, 'governance-fix-all': 0,
     'explain-anything': 0, 'explain-guide': 0, 'explain-docs': 0,
+    'feedback-filled': 0, 'setup-connect-versions': 0, 'network-v2-connection-auth': 0,  # octoloom#441 Reference pages
 }
 # Quick Starts (docs only): the onboarding tab at each journey step after the four prerequisites
 SHOTS.update({f'qs-{j}-{k}': 0 for j, n in (('beginner', 9), ('advanced', 10), ('expert', 11)) for k in range(4, n)})

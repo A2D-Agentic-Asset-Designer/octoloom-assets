@@ -56,6 +56,24 @@ One-time setup in the Octoloom side bar, most important first: Connections to Ag
 <figcaption>Setup & Connect: connections, tooling and appearance</figcaption>
 </figure>
 
+## Tooling versions
+
+Octoloom knows the oldest and the newest tested version of each tool it runs: the agent-network CLI plugin, anypoint-cli-v4, Node.js and Java. A tool below its minimum shows a warning with the version it needs; a tool newer than the tested one shows "untested". Nothing is blocked: commands still run, and a failed command names an outdated or untested plugin as the likely cause.
+
+**When to use it:** Check Tooling when a build, deploy or local run fails without a clear reason, or after you updated the CLI or the plugin by hand. Install tested versions installs the pinned versions after a confirmation; installing the plugin also changes your own anypoint-cli-v4 setup.
+
+**Examples and details:**
+
+- agent-network plugin 1.1.0: "needs 1.5.0 or newer" (warning), Install tested versions runs plugins:install mulesoft-anypoint-cli-agent-fabric-plugin@1.6.1 (and installs Node.js 22.23.4 when yours is older)
+- Node.js 26: "untested" (info), commands still run
+- Node.js 22.12: enough for plugin 1.5; plugin 1.6 needs Node.js 22.23.4 or newer
+
+<figure markdown>
+![Tooling versions](../assets/ui/setup-connect-versions-light.webp#only-light){ loading=lazy }
+![Tooling versions](../assets/ui/setup-connect-versions-dark.webp#only-dark){ loading=lazy }
+<figcaption>Tooling versions</figcaption>
+</figure>
+
 ## Assets
 
 The assets you can add to a network: agents and MCP servers from Exchange, A²D, Headless IDMC and your project, and LLMs from Exchange and A²D. Each card is one asset. The Agent Fabric and A²D tabs have the LLMs filter; IDMC has MCP servers and agents only. A²D LLMs are LLM mocks: fake OpenAI, Azure OpenAI or Gemini LLMs hosted by A²D that answer from scenarios (broker answers, tool calls, errors, delays), so a network runs without a real model key. Dropping one adds a project LLM (registry.llms in v2, llmProviders in v1) and an LLM connection to the mock URL, with no Exchange dependency; a mock that accepts any key gets the placeholder key a2d-mock-key, and dropped on a broker it becomes the broker LLM with the first model of the mock. The IDMC tab lists the shared Informatica MCP servers of your pod and the composite MCP servers of your org (it needs the AI Engineering license in your Informatica org and a pod that runs Headless IDMC); adding one sets its IDS-SESSION-ID authentication from the secret variable idmc.sessionId in exchange.json. LLMs (the LLMs filter) are published LLM assets: dropping one on a broker adds an exchange.json dependency (llm-metadata), an LLM connection with a URL variable and a secret apiKey variable, and makes it the broker LLM. The LLM is referenced, never copied, so publish creates no new LLM asset. LLMs with an input format (such as MuleSoft openai) work in Deterministic (v2) networks only; the Probabilistic (v1) build rejects them (error 3061).

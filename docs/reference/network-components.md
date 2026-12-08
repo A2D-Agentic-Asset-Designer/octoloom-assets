@@ -129,6 +129,25 @@ Where and how the gateway reaches an agent, MCP server or LLM: URL, authenticati
 <figcaption>Context edges between a broker and its agents</figcaption>
 </figure>
 
+## Connections and authentication
+
+The connections this agent, MCP server or LLM is reached through. Authentication belongs to the connection, not to the agent: each row shows the full connection name and how it authenticates (for example "OAuth 2.0 client credentials"), or "No authentication".
+
+**When to use it:** Finding where to set up authentication for an agent, MCP server or LLM.
+
+**Examples and details:**
+
+- Click a row (or focus it and press Enter) to open the connection; its Authentication section is in the connection form
+- Hover a row to read the full name and the authentication kind
+- "No authentication" means a public upstream, or authentication still to be set up
+- v1 LLM connections keep their key in Configuration → API key, so they show "API key"
+
+<figure markdown>
+![Connections and authentication](../assets/ui/network-v2-connection-auth-light.webp#only-light){ loading=lazy }
+![Connections and authentication](../assets/ui/network-v2-connection-auth-dark.webp#only-dark){ loading=lazy }
+<figcaption>Connections and authentication</figcaption>
+</figure>
+
 ## Policy
 
 <div class="grid" markdown>

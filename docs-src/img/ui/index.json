@@ -2025,6 +2025,27 @@
    "light"
   ]
  },
+ "feedback-filled": {
+  "size": "1280,1400",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "setup-connect-versions": {
+  "size": "500,760",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "network-v2-connection-auth": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
  "qs-beginner-4": {
   "size": "1400,900",
   "themes": [

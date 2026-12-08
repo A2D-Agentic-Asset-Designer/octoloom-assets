@@ -17,7 +17,7 @@
 
     ![Network components](../assets/ui/network-v2-light.webp){ loading=lazy }
 
-    Broker, Agent, MCP server, LLM provider, Connection, Policy
+    Broker, Agent, MCP server, LLM provider, Connection, Connections and authentication, Policy
 
 -   **[Canvases and editors](canvases-editors.md)**
 
@@ -41,7 +41,7 @@
 
     ![Side bar, Home and New project](../assets/ui/welcome-light.webp){ loading=lazy }
 
-    Setup & Connect, Assets, LLMs from Exchange, Octoloom Welcome, Tutorials, Octoloom version, Coverage map, Coverage summary, Where your assets come from, Coverage table, Network details, New project, Agent network from Exchange
+    Setup & Connect, Tooling versions, Assets, LLMs from Exchange, Octoloom Welcome, Tutorials, Octoloom version, Coverage map, Coverage summary, Where your assets come from, Coverage table, Network details, New project, Agent network from Exchange
 
 -   **[Chat, Share and Tracer](chat-tracer.md)**
 
@@ -59,7 +59,7 @@
 
     ![Help](../assets/ui/explain-anything-light.webp){ loading=lazy }
 
-    Explain anything
+    Explain anything, Send feedback
 
 </div>
 
