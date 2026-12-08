@@ -633,7 +633,7 @@ Everyone who suggested or built a change. A change counts for the person who fil
 
 ## 0.9.3
 
-<span class="ol-ver-meta">in development</span>
+<span class="ol-ver-meta">released</span>
 
 - **Traces tab removed** from the Tracer's detail column: the same spans, as a waterfall with span details, are in the chat's Trace view, which opening a task now drives.
 

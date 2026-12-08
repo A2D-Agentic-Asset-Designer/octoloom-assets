@@ -15,11 +15,12 @@ Octoloom acts as a **connected app** (client credentials), with only the scopes 
    | Exchange | Exchange Viewer | the Asset Palette, governance rulesets |
    | Exchange | Exchange Contributor | Publish |
    | Runtime Manager | Read Applications, Create Applications | Deploy and the status lights |
-   | Gateways | read access to the Omni Gateways | the gateway chips of the Deploy form |
+   | Runtime Manager | View Servers | the gateway chips of the Deploy form and *Check my gateway* |
+   | Runtime Fabric | Runtime Fabric read | the Target space chips (private spaces) of the Deploy form |
    | API Manager | View APIs Configuration, Manage APIs Configuration, Manage Policies | broker instances and their policies |
    | Monitoring | Monitoring Viewer | Traces and the Tracer (optional) |
 
-   Use **Filter scopes** to find each one; don't tick whole groups.
+   Use **Filter scopes** to find each one; don't tick whole groups. Anypoint has no *Gateways* area: the Omni Gateways are listed with **View Servers** (filter for *Servers*).
 
    Then pick your **business group** and the **environments** (for example Sandbox), and review.
 
