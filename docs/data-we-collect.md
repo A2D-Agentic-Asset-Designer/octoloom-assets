@@ -54,7 +54,7 @@ Every event also carries these common properties:
 
 - **Processor:** PostHog Cloud **EU** (servers in the EU). The project discards the IP address after the country lookup and keeps no person profiles.
 - **Retention:** raw events for **1 year**. After that only monthly aggregates are kept (counts, no machine ids).
-- **Public numbers:** the [Usage](usage.md) page shows only totals, and countries or other breakdowns only when they cover at least **3 machines**; smaller groups are shown as *Other*.
+- **Public numbers:** the [Usage](usage.md) page shows only totals and aggregates: a country from **1 machine** (the map and the country table name no machine, only how many), every other breakdown (regions, versions, features, templates, …) only when it covers at least **3 machines**; smaller groups are shown as *Other*.
 
 ## Turn it off
 

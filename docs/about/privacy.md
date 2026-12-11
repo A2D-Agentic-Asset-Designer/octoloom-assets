@@ -7,7 +7,7 @@
   - **Never:** names, paths, URLs, hosts, org, environment, user or pod names, file contents, prompts, chat text, error messages, keys or tokens. A random VS Code machine id is the only identifier; no person profiles are created.
   - **Where:** PostHog Cloud EU (Frankfurt) is the processor. The country is derived from the IP address, then the IP is discarded; nothing finer than the country is kept.
   - **How long:** raw events 1 year; monthly totals are kept longer, without machine ids.
-  - **Public:** [octoloom.a2d-ai.com](https://octoloom.a2d-ai.com/usage/) shows totals only, and only groups (countries, regions, features, templates) of at least 3 machines.
+  - **Public:** [octoloom.a2d-ai.com](https://octoloom.a2d-ai.com/usage/) shows totals only: countries from 1 machine (how many, never which), and every other group (regions, features, templates) only from 3 machines.
   - **Turn it off:** set VS Code's `telemetry.telemetryLevel` to `off` (this always wins), or `agentNetwork.telemetry.enabled` to `false`. Octoloom shows a one-time notice with **Turn off**. Nothing is sent from Development or Test hosts.
   - **See what is sent:** run **Developer: Set Log Level…** → *Trace*, then open the *Output* panel → *Extension Telemetry* (VS Code's own log of every event an extension sends).
   - **Deletion:** raw events are deleted automatically after 1 year. On our current PostHog plan the events of one machine can't be deleted earlier, so we don't offer deletion on request. Turning telemetry off (above) stops every further event at once. No IP address and no person profile is stored, so the events are not linked to you. Details: [Data we collect](https://octoloom.a2d-ai.com/data-we-collect/).
