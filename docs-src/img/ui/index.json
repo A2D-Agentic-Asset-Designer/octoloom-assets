@@ -1198,45 +1198,50 @@
    {
     "n": 16,
     "title": "Add node",
-    "text": "Add node"
+    "text": ""
    },
    {
     "n": 17,
-    "title": "Discard manual positions",
-    "text": "Auto layout"
+    "title": "Auto layout: discard manual positions",
+    "text": ""
    },
    {
     "n": 18,
-    "title": "Minimize all nodes to their icons (click an icon to open or minimize one). Auto layout packs them.",
-    "text": "Minimize all"
+    "title": "Data flow: show which step uses the values of another step (dotted lines with the field names). View only: the file does not change.",
+    "text": ""
    },
    {
     "n": 19,
-    "title": "Zoom out",
+    "title": "Minimize all: every node becomes its icon (click an icon to open or minimize one). Auto layout packs them.",
     "text": ""
    },
    {
     "n": 20,
+    "title": "Zoom out",
+    "text": ""
+   },
+   {
+    "n": 21,
     "title": "Reset to 100%",
     "text": "27%"
    },
    {
-    "n": 21,
+    "n": 22,
     "title": "Zoom in",
     "text": ""
    },
    {
-    "n": 22,
+    "n": 23,
     "title": "Fit to screen",
     "text": ""
    },
    {
-    "n": 23,
+    "n": 24,
     "title": "Hide the minimap",
     "text": ""
    },
    {
-    "n": 24,
+    "n": 25,
     "title": "Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place",
     "text": ""
    }
@@ -1251,6 +1256,55 @@
  },
  "agent-flow-orchestrator": {
   "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "agent-data-flow": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "agent-traceability": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "agent-pills": {
+  "size": "1500,1700",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "agent-when-builder": {
+  "size": "1500,1000",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "agent-when-mixed": {
+  "size": "1500,1000",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "agent-last-seen": {
+  "size": "1500,2300",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "network-dd-type": {
+  "size": "1400,900",
   "themes": [
    "dark",
    "light"
@@ -1918,6 +1972,27 @@
  },
  "tracer-mini": {
   "size": "1500,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-network-live": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-network-replay": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-network-data": {
+  "size": "1500,900",
   "themes": [
    "dark",
    "light"

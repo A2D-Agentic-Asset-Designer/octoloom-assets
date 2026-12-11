@@ -28,14 +28,15 @@
 | <span class="ol-n">14</span> | **Router** | Branch on conditions |
 | <span class="ol-n">15</span> | **Reply** | Send a status message or artifact to the caller |
 | <span class="ol-n">16</span> | **Add node** | Add a step to the flow |
-| <span class="ol-n">17</span> | **Auto layout** | Discard manual positions |
-| <span class="ol-n">18</span> | **Minimize all** | Minimize all nodes to their icons (click an icon to open or minimize one). Auto layout packs them. |
-| <span class="ol-n">19</span> | **Zoom out** | Zoom the canvas out |
-| <span class="ol-n">20</span> | **27%** | Reset to 100% |
-| <span class="ol-n">21</span> | **Zoom in** | Zoom the canvas in |
-| <span class="ol-n">22</span> | **Fit to screen** | Fit all cards into the view |
-| <span class="ol-n">23</span> | **Hide the minimap** | Show or hide the minimap |
-| <span class="ol-n">24</span> | **Explain anything** | Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place |
+| <span class="ol-n">17</span> | **Auto layout** | Auto layout: discard manual positions |
+| <span class="ol-n">18</span> | **Data flow** | Data flow: show which step uses the values of another step (dotted lines with the field names). View only: the file does not change. |
+| <span class="ol-n">19</span> | **Minimize all** | Minimize all: every node becomes its icon (click an icon to open or minimize one). Auto layout packs them. |
+| <span class="ol-n">20</span> | **Zoom out** | Zoom the canvas out |
+| <span class="ol-n">21</span> | **27%** | Reset to 100% |
+| <span class="ol-n">22</span> | **Zoom in** | Zoom the canvas in |
+| <span class="ol-n">23</span> | **Fit to screen** | Fit all cards into the view |
+| <span class="ol-n">24</span> | **Hide the minimap** | Show or hide the minimap |
+| <span class="ol-n">25</span> | **Explain anything** | Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place |
 
 ## Trigger
 
@@ -83,6 +84,7 @@ One LLM call. With outputs.properties it returns typed fields (structured output
 - Extract order_id and reason from "Return ORD-1001, too small"
 - Classify into "billing" | "shipping" | "other"
 - Summarize a long complaint in two sentences
+- Prompt: pick Insert value… › Request › message text to insert {!@request.payload.message.parts[0].text} at the cursor
 
 ??? note "In the file"
 
@@ -108,7 +110,7 @@ One LLM call. With outputs.properties it returns typed fields (structured output
 
 Deterministic branch. Evaluates routes top to bottom and follows the first whose when condition is true; otherwise is the fallback.
 
-**When to use it:** After a generator or subagent with structured outputs. Conditions use ==, != and and.
+**When to use it:** After a generator or subagent with structured outputs. Conditions use ==, != and and. In the inspector, When is a condition builder: pick a value from a step that runs before the router, an operator (is, is not, is empty, > for numbers) and what to compare to (the enum values of the output, true / false, or text, quoted for you); add rows with and / or (and is checked before or: A or B and C means A or (B and C); the builder says so when a condition mixes both). The expression it writes shows under the rows; Edit as expression switches to the text, and a condition with functions or parentheses opens as an expression, unchanged.
 
 </div>
 
@@ -117,6 +119,7 @@ Deterministic branch. Evaluates routes top to bottom and follows the first whose
 - eligible == "yes" → create the RMA, otherwise explain
 - case == "billing" → billing subagent
 - risk == "high" and amount > 1000 → manual review
+- When: Warranty Gate › covered · is · yes writes @subagent.warrantyGate.output.covered == "yes"
 
 ??? note "In the file"
 
@@ -147,6 +150,7 @@ An LLM loop that may call the actions you list (MCP tools or A2A agents) up to m
 - Tool gate: call check_eligibility, output eligible yes/no
 - Delegate to a Refund agent
 - Answer a question using a knowledge-base tool
+- Reasoning instructions: Insert value… › Extract Device › serial adds {!@generator.extractDevice.output.serial}; an action argument takes a value with Value…
 
 ## Orchestrator
 
@@ -201,7 +205,7 @@ Deterministic, no LLM. Runs actions with bound inputs (run @actions.x with a = e
 ![card-echo](../assets/ui/card-echo-light.webp#only-light){ loading=lazy }
 ![card-echo](../assets/ui/card-echo-dark.webp#only-dark){ loading=lazy }
 
-Sends a status update or message to the caller and sets the task state (completed, failed, canceled, rejected). Every path must end in a terminal state: the CLI build rejects a branch that ends with input required.
+Sends a status update or message to the caller and sets the task state (completed, failed, canceled, rejected). Every path must end in a terminal state: the CLI build rejects a branch that ends with input required. Message text is plain text: Insert value… adds a value from the request or an earlier step as {!@reference}, and Octoloom writes it as "text " + @reference; the code icon (Edit as expression / Edit as text) switches between text and expression.
 
 **When to use it:** At the end of every path. To ask for missing details, reply completed with the question; the user answers in the next message.
 
@@ -213,3 +217,4 @@ Sends a status update or message to the caller and sets the task state (complete
 - Completed with a question: "Which order do you mean?"
 - Failed: "The order system is unavailable"
 - Rejected: "I can't help with that"
+- Completed with values: Booked {!@generator.extractBooking.output.seats} seats for {!@generator.extractBooking.output.event_id}

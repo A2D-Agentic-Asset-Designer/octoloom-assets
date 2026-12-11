@@ -212,7 +212,7 @@ KEY_SHOT = {
     'newProject': 'new-project', 'exchangeImport': 'exchange-import', 'networkCanvas': 'network-v2', 'flowCanvas': 'agent-flow',
     'inspector': 'policies-fold', 'codeView': 'code-yaml', 'exchangeEditor': 'exchange-locked', 'patterns': 'agent-patterns',
     'projects': 'projects-deploy', 'deployForm': 'deploy-form', 'preDeploy': 'deploy-auth', 'chat': 'chat-progress',
-    'chatNetwork': 'chat-network', 'chatTrace': 'chat-trace', 'chatAuth': 'chat-auth', 'chatPortal': 'chat-share-web',
+    'chatNetwork': 'chat-network', 'dataFlow': 'agent-data-flow', 'tracerDataFlow': 'tracer-mini', 'chatTrace': 'chat-trace', 'chatAuth': 'chat-auth', 'chatPortal': 'chat-share-web',
     'errorDetail': 'assets-error-detail', 'tracer': 'tracer', 'governance': 'governance', 'ruleset': 'governance',
     'governanceReport': 'governance-fix-all', 'connection': 'network-v2-context', 'minimize': None,
     'feedback': 'feedback-filled', 'toolVersions': 'setup-connect-versions', 'connectionsRow': 'network-v2-connection-auth',  # octoloom#441

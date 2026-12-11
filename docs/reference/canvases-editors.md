@@ -50,7 +50,7 @@ The canvas of one agent network file: brokers, agents, MCP servers, LLMs, connec
 
 ## AgentScript flow
 
-The canvas of one .agent file: its nodes (trigger, generator, router, sub-agent, orchestrator, executor, echo) and the paths between them. It edits the AgentScript text. A card lists the actions it calls: MCP tools under MCP actions (MCP icon) and agents (A2A) under Agent actions (agent icon); a card with no actions shows one empty Actions section. Hover an action chip to see the connection it goes through; in the inspector, click the connection name under an action to open the network canvas with that connection selected.
+The canvas of one .agent file: its nodes (trigger, generator, router, sub-agent, orchestrator, executor, echo) and the paths between them. It edits the AgentScript text. A card lists the actions it calls: MCP tools under MCP actions (MCP icon) and agents (A2A) under Agent actions (agent icon); a card with no actions shows one empty Actions section. Hover an action chip to see the connection it goes through; in the inspector, click the connection name under an action to open the network canvas with that connection selected. Values from earlier steps: the Insert value icon (instructions, prompts, reply text and action arguments) and the When builder (routers) list only what is available at the selected step: the request, the steps that run before it in flow order, with each output's type, description and enum, and the variables; a step only some branches run is marked (may be empty here). After a chat call that got an answer, each value the last run saw is shown next to it (Last run: "SN-1001" · 10:42), in the pill tooltip and in the { list: the message text from the chat and, for a deployed v2 broker, the step outputs the Tracer reads. It is kept in this workspace only; headers, tokens, variables and secret-looking fields are never kept. In instructions, prompts and reply text each {!@reference} shows as a pill (Extract Device › serial; dashed when the value is not available at this step) and is deleted as one piece; typing { or @ opens the same list. The file keeps the plain {!@reference} text, so the Code view is unchanged. Problems warns when a step uses the output of a step that runs later, or on a path that skips it. It also warns when a reply text joins a number, boolean or object value with + (the runtime only joins text and has no str()). Small icons with a tooltip: Insert value, Insert template (book), Edit as expression / Edit as text (code, a toggle), Add action (+) and, in executors, Add a Run action step (play) and Add a Set variable step.
 
 **When to use it:** Designing the behaviour of one agent.
 
@@ -81,6 +81,24 @@ The properties of the selected card or node. Edits go straight into the file.
 ![A broker with three policies, two folded](../assets/ui/policies-fold-light.webp#only-light){ loading=lazy }
 ![A broker with three policies, two folded](../assets/ui/policies-fold-dark.webp#only-dark){ loading=lazy }
 <figcaption>A broker with three policies, two folded</figcaption>
+</figure>
+
+## Data flow and Traceability
+
+Data flow (canvas button, data icon) draws a dotted line from a step to every step that uses one of its values: the request (from the trigger), an output field (@generator.extractDevice.output.serial) or a variable (from each step that sets it). The line runs under the cards in the colour of the source step, with a chip naming the field, or the first field and +N more; hover it for every reference and where it is used (routes[0].when, reasoning.instructions, ...). Select a card and only its lines stay bright. An amber line marks a value that can be empty there: the source runs later, or on a path that skips it (Problems warns about the same). Each step has a Traceability section in the inspector (collapsed): Uses values from and Values used by, with the fields, and the output fields no step uses. Click an entry to select that step. The setting is kept per file; it is a view only and never changes the .agent file.
+
+**When to use it:** Checking where a value comes from before you change a step, finding outputs nobody uses, or explaining a flow.
+
+**Examples and details:**
+
+- Turn on Data flow and select Warranty Gate: its lines from Extract Device (serial) and to the router (covered) stay bright
+- Open Traceability on a step to see which later steps break if you rename one of its output fields
+- An amber line: the value is read on a path that skips the step that sets it
+
+<figure markdown>
+![Data flow and Traceability](../assets/ui/agent-data-flow-light.webp#only-light){ loading=lazy }
+![Data flow and Traceability](../assets/ui/agent-data-flow-dark.webp#only-dark){ loading=lazy }
+<figcaption>Data flow and Traceability</figcaption>
 </figure>
 
 ## Canvas tools

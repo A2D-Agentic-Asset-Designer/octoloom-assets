@@ -72,6 +72,9 @@ The Network tab of the chat, read-only. With no reply picked it is the whole net
 - Gateway router hops and Mule flow spans are not drawn: their calls belong to the agent, MCP server or LLM above them. A failed call is drawn in the error colour
 - The network icon in the sequence header goes back to the whole network; the pulse icon on the canvas shows the picked reply again
 - Switch to Trace for the same reply as a span waterfall. The trace is loaded once and kept while the chat is open, so switching between Network and Trace is instant; the refresh icon in the section header loads it again
+- Live network (AgentScript brokers, Live on): while the broker answers, the card of each step it runs lights up with the selected ring, a dot runs from the broker to the LLM, agent or MCP server that step calls, and a pill in the canvas toolbar (top left) names the step, e.g. "Eligibility Gate · estimated". The steps come from the broker's progress messages, so steps without a progress message are not shown. Deployed and local runs work the same way
+- Replay (the play icon in the canvas toolbar, next to Minimize all) plays the last interaction of the chosen target (Deployed or Local) on the network again, at 1×, 2× or 4×; the close icon stops it. Finished cards and their lines turn the success colour, a failed step the error colour, so the path the reply took stays visible. Subtle / Bold / Vivid next to the speed sets how strong the rings, lines and glow are (Bold by default, kept for the next time). Replay reads the reply's trace once (Anypoint logs or the local Docker logs): with it the pill says "from trace", with every step and the calls it really made. Only the last interaction is kept, and a new message stops a replay. With reduced motion set in your system, the dot is not drawn
+- Data flow (the data icon in the canvas toolbar of an AgentScript broker, on by default): a dotted line runs from the broker to each agent, MCP server and LLM its steps call, in that card's colour, with a chip naming the values the steps send (e.g. order_id +1). Hover a line for each step: what it sends and which of its returned fields later steps use. With Data flow on, the path of the last reply stays highlighted on the network, also without Live or Replay; the icon hides the lines and the path again. View only: nothing changes in the project
 
 <figure markdown>
 ![The network, read-only, in the chat](../assets/ui/chat-network-light.webp#only-light){ loading=lazy }
@@ -197,4 +200,23 @@ Shows what a deployed broker did for each task: the nodes it ran, the tools and 
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-light.webp#only-light){ loading=lazy }
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-dark.webp#only-dark){ loading=lazy }
 <figcaption>The Agent Network Tracer: tasks, the path on the broker graph, the story</figcaption>
+</figure>
+
+## Tracer Data flow
+
+The Data flow icon in the Graph view of the Agent Network Tracer (AgentScript brokers, on by default) draws the dotted data lines of the canvas Data flow on the task's graph: from the step that produces a value (the request, an output field, a variable) to every step that uses it. When the broker stored the task (Object Store), each chip carries the value of that task, secrets scrubbed; hover a line for every field and its value. Lines of steps the task did not reach are faded, so the data of the path taken stands out. Click a chip to open the step that used the value. Nothing is changed in the .agent file or in your organization: the values come from the same lookup as the Story tab.
+
+**When to use it:** Following which value went where in one task, or why a step got an empty value.
+
+**Examples and details:**
+
+- Open a task, Graph: Extract Booking → Availability Gate shows event_id = "EV-501"
+- Hover a line: every field it carries with its value in this task
+- The data icon hides the lines; the path taken stays
+- No stored story (no Object Store): the lines show without values
+
+<figure markdown>
+![The tracer with every node minimized](../assets/ui/tracer-mini-light.webp#only-light){ loading=lazy }
+![The tracer with every node minimized](../assets/ui/tracer-mini-dark.webp#only-dark){ loading=lazy }
+<figcaption>The tracer with every node minimized</figcaption>
 </figure>

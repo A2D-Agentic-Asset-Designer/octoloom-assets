@@ -12,6 +12,16 @@
 
     <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
 
+!!! example "Watch: Live network and Replay"
+    Watch which agent, tool and model runs while the broker answers, then play the last interaction again.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-chat-live-network.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-chat-live-network.mp4" aria-label="Live network and Replay" style="width:100%;border-radius:8px"></video>
+
+!!! example "Watch: Data flow in the Tracer and the chat"
+    The values one task carried on the Tracer graph, and which agent, tool or model got which value.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-data-flow.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-data-flow.mp4" aria-label="Data flow in the Tracer and the chat" style="width:100%;border-radius:8px"></video>
+
 !!! example "Watch: Exploratory sessions"
     Share a broker with testers through A²D, collect ratings and comments, continue in the chat.
 
@@ -211,6 +221,9 @@ The Network tab of the chat, read-only. With no reply picked it is the whole net
 - Gateway router hops and Mule flow spans are not drawn: their calls belong to the agent, MCP server or LLM above them. A failed call is drawn in the error colour
 - The network icon in the sequence header goes back to the whole network; the pulse icon on the canvas shows the picked reply again
 - Switch to Trace for the same reply as a span waterfall. The trace is loaded once and kept while the chat is open, so switching between Network and Trace is instant; the refresh icon in the section header loads it again
+- Live network (AgentScript brokers, Live on): while the broker answers, the card of each step it runs lights up with the selected ring, a dot runs from the broker to the LLM, agent or MCP server that step calls, and a pill in the canvas toolbar (top left) names the step, e.g. "Eligibility Gate · estimated". The steps come from the broker's progress messages, so steps without a progress message are not shown. Deployed and local runs work the same way
+- Replay (the play icon in the canvas toolbar, next to Minimize all) plays the last interaction of the chosen target (Deployed or Local) on the network again, at 1×, 2× or 4×; the close icon stops it. Finished cards and their lines turn the success colour, a failed step the error colour, so the path the reply took stays visible. Subtle / Bold / Vivid next to the speed sets how strong the rings, lines and glow are (Bold by default, kept for the next time). Replay reads the reply's trace once (Anypoint logs or the local Docker logs): with it the pill says "from trace", with every step and the calls it really made. Only the last interaction is kept, and a new message stops a replay. With reduced motion set in your system, the dot is not drawn
+- Data flow (the data icon in the canvas toolbar of an AgentScript broker, on by default): a dotted line runs from the broker to each agent, MCP server and LLM its steps call, in that card's colour, with a chip naming the values the steps send (e.g. order_id +1). Hover a line for each step: what it sends and which of its returned fields later steps use. With Data flow on, the path of the last reply stays highlighted on the network, also without Live or Replay; the icon hides the lines and the path again. View only: nothing changes in the project
 
 ### Trace of a chat reply
 

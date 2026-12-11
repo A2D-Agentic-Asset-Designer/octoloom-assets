@@ -12,6 +12,16 @@
 
     <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/prob-vs-det.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/prob-vs-det.mp4" aria-label="Probabilistic vs Deterministic networks" style="width:100%;border-radius:8px"></video>
 
+!!! example "Watch: Values from earlier steps, no code"
+    Insert value, pills with the last run values, the When condition builder and the and / or hint.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-no-code-values.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-no-code-values.mp4" aria-label="Values from earlier steps, no code" style="width:100%;border-radius:8px"></video>
+
+!!! example "Watch: Data flow and Traceability"
+    Dotted lines from the step that produces a value to every step that uses it, and both directions for one step.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-broker-data-flow.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-broker-data-flow.mp4" aria-label="Data flow and Traceability" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![A 2.0 broker flow: explorer, nodes and transitions](../assets/ui/agent-flow-annot-light.webp#only-light){ loading=lazy }
 ![A 2.0 broker flow: explorer, nodes and transitions](../assets/ui/agent-flow-annot-dark.webp#only-dark){ loading=lazy }
@@ -36,14 +46,15 @@
 | <span class="ol-n">14</span> | **Router** | Branch on conditions |
 | <span class="ol-n">15</span> | **Reply** | Send a status message or artifact to the caller |
 | <span class="ol-n">16</span> | **Add node** | Add a step to the flow |
-| <span class="ol-n">17</span> | **Auto layout** | Discard manual positions |
-| <span class="ol-n">18</span> | **Minimize all** | Minimize all nodes to their icons (click an icon to open or minimize one). Auto layout packs them. |
-| <span class="ol-n">19</span> | **Zoom out** | Zoom the canvas out |
-| <span class="ol-n">20</span> | **27%** | Reset to 100% |
-| <span class="ol-n">21</span> | **Zoom in** | Zoom the canvas in |
-| <span class="ol-n">22</span> | **Fit to screen** | Fit all cards into the view |
-| <span class="ol-n">23</span> | **Hide the minimap** | Show or hide the minimap |
-| <span class="ol-n">24</span> | **Explain anything** | Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place |
+| <span class="ol-n">17</span> | **Auto layout** | Auto layout: discard manual positions |
+| <span class="ol-n">18</span> | **Data flow** | Data flow: show which step uses the values of another step (dotted lines with the field names). View only: the file does not change. |
+| <span class="ol-n">19</span> | **Minimize all** | Minimize all: every node becomes its icon (click an icon to open or minimize one). Auto layout packs them. |
+| <span class="ol-n">20</span> | **Zoom out** | Zoom the canvas out |
+| <span class="ol-n">21</span> | **27%** | Reset to 100% |
+| <span class="ol-n">22</span> | **Zoom in** | Zoom the canvas in |
+| <span class="ol-n">23</span> | **Fit to screen** | Fit all cards into the view |
+| <span class="ol-n">24</span> | **Hide the minimap** | Show or hide the minimap |
+| <span class="ol-n">25</span> | **Explain anything** | Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place |
 
 ## How to use it
 
@@ -91,7 +102,7 @@ The same text as the in-app **Explain** button (click the floating **i**, then t
 
 ### AgentScript flow
 
-The canvas of one .agent file: its nodes (trigger, generator, router, sub-agent, orchestrator, executor, echo) and the paths between them. It edits the AgentScript text. A card lists the actions it calls: MCP tools under MCP actions (MCP icon) and agents (A2A) under Agent actions (agent icon); a card with no actions shows one empty Actions section. Hover an action chip to see the connection it goes through; in the inspector, click the connection name under an action to open the network canvas with that connection selected.
+The canvas of one .agent file: its nodes (trigger, generator, router, sub-agent, orchestrator, executor, echo) and the paths between them. It edits the AgentScript text. A card lists the actions it calls: MCP tools under MCP actions (MCP icon) and agents (A2A) under Agent actions (agent icon); a card with no actions shows one empty Actions section. Hover an action chip to see the connection it goes through; in the inspector, click the connection name under an action to open the network canvas with that connection selected. Values from earlier steps: the Insert value icon (instructions, prompts, reply text and action arguments) and the When builder (routers) list only what is available at the selected step: the request, the steps that run before it in flow order, with each output's type, description and enum, and the variables; a step only some branches run is marked (may be empty here). After a chat call that got an answer, each value the last run saw is shown next to it (Last run: "SN-1001" · 10:42), in the pill tooltip and in the { list: the message text from the chat and, for a deployed v2 broker, the step outputs the Tracer reads. It is kept in this workspace only; headers, tokens, variables and secret-looking fields are never kept. In instructions, prompts and reply text each {!@reference} shows as a pill (Extract Device › serial; dashed when the value is not available at this step) and is deleted as one piece; typing { or @ opens the same list. The file keeps the plain {!@reference} text, so the Code view is unchanged. Problems warns when a step uses the output of a step that runs later, or on a path that skips it. It also warns when a reply text joins a number, boolean or object value with + (the runtime only joins text and has no str()). Small icons with a tooltip: Insert value, Insert template (book), Edit as expression / Edit as text (code, a toggle), Add action (+) and, in executors, Add a Run action step (play) and Add a Set variable step.
 
 **When to use it:** Designing the behaviour of one agent.
 
@@ -153,6 +164,7 @@ One LLM call. With outputs.properties it returns typed fields (structured output
 - Extract order_id and reason from "Return ORD-1001, too small"
 - Classify into "billing" | "shipping" | "other"
 - Summarize a long complaint in two sentences
+- Prompt: pick Insert value… › Request › message text to insert {!@request.payload.message.parts[0].text} at the cursor
 
 ??? note "In the file"
 
@@ -178,7 +190,7 @@ One LLM call. With outputs.properties it returns typed fields (structured output
 
 Deterministic branch. Evaluates routes top to bottom and follows the first whose when condition is true; otherwise is the fallback.
 
-**When to use it:** After a generator or subagent with structured outputs. Conditions use ==, != and and.
+**When to use it:** After a generator or subagent with structured outputs. Conditions use ==, != and and. In the inspector, When is a condition builder: pick a value from a step that runs before the router, an operator (is, is not, is empty, > for numbers) and what to compare to (the enum values of the output, true / false, or text, quoted for you); add rows with and / or (and is checked before or: A or B and C means A or (B and C); the builder says so when a condition mixes both). The expression it writes shows under the rows; Edit as expression switches to the text, and a condition with functions or parentheses opens as an expression, unchanged.
 
 </div>
 
@@ -187,6 +199,7 @@ Deterministic branch. Evaluates routes top to bottom and follows the first whose
 - eligible == "yes" → create the RMA, otherwise explain
 - case == "billing" → billing subagent
 - risk == "high" and amount > 1000 → manual review
+- When: Warranty Gate › covered · is · yes writes @subagent.warrantyGate.output.covered == "yes"
 
 ??? note "In the file"
 
@@ -217,6 +230,7 @@ An LLM loop that may call the actions you list (MCP tools or A2A agents) up to m
 - Tool gate: call check_eligibility, output eligible yes/no
 - Delegate to a Refund agent
 - Answer a question using a knowledge-base tool
+- Reasoning instructions: Insert value… › Extract Device › serial adds {!@generator.extractDevice.output.serial}; an action argument takes a value with Value…
 
 ### Orchestrator
 
@@ -271,7 +285,7 @@ Deterministic, no LLM. Runs actions with bound inputs (run @actions.x with a = e
 ![card-echo](../assets/ui/card-echo-light.webp#only-light){ loading=lazy }
 ![card-echo](../assets/ui/card-echo-dark.webp#only-dark){ loading=lazy }
 
-Sends a status update or message to the caller and sets the task state (completed, failed, canceled, rejected). Every path must end in a terminal state: the CLI build rejects a branch that ends with input required.
+Sends a status update or message to the caller and sets the task state (completed, failed, canceled, rejected). Every path must end in a terminal state: the CLI build rejects a branch that ends with input required. Message text is plain text: Insert value… adds a value from the request or an earlier step as {!@reference}, and Octoloom writes it as "text " + @reference; the code icon (Edit as expression / Edit as text) switches between text and expression.
 
 **When to use it:** At the end of every path. To ask for missing details, reply completed with the question; the user answers in the next message.
 
@@ -283,6 +297,7 @@ Sends a status update or message to the caller and sets the task state (complete
 - Completed with a question: "Which order do you mean?"
 - Failed: "The order system is unavailable"
 - Rejected: "I can't help with that"
+- Completed with values: Booked {!@generator.extractBooking.output.seats} seats for {!@generator.extractBooking.output.event_id}
 
 ### Flow outline
 
@@ -320,3 +335,21 @@ Patterns insert several wired nodes at once from + Step or the right-click menu:
 - Retry once: attempt → router → second attempt with the first error → router → FAILED
 - Human in the loop: generator complete yes / no → question reply or continue
 - Guardrail check: generator allowed / blocked → REJECTED with reason or continue
+
+### Data flow and Traceability
+
+Data flow (canvas button, data icon) draws a dotted line from a step to every step that uses one of its values: the request (from the trigger), an output field (@generator.extractDevice.output.serial) or a variable (from each step that sets it). The line runs under the cards in the colour of the source step, with a chip naming the field, or the first field and +N more; hover it for every reference and where it is used (routes[0].when, reasoning.instructions, ...). Select a card and only its lines stay bright. An amber line marks a value that can be empty there: the source runs later, or on a path that skips it (Problems warns about the same). Each step has a Traceability section in the inspector (collapsed): Uses values from and Values used by, with the fields, and the output fields no step uses. Click an entry to select that step. The setting is kept per file; it is a view only and never changes the .agent file.
+
+**When to use it:** Checking where a value comes from before you change a step, finding outputs nobody uses, or explaining a flow.
+
+<figure markdown>
+![Data flow and Traceability](../assets/ui/agent-data-flow-light.webp#only-light){ loading=lazy }
+![Data flow and Traceability](../assets/ui/agent-data-flow-dark.webp#only-dark){ loading=lazy }
+<figcaption>Data flow and Traceability</figcaption>
+</figure>
+
+**Examples and details:**
+
+- Turn on Data flow and select Warranty Gate: its lines from Extract Device (serial) and to the router (covered) stay bright
+- Open Traceability on a step to see which later steps break if you rename one of its output fields
+- An amber line: the value is read on a path that skips the step that sets it

@@ -310,6 +310,36 @@
    "dir": "feat",
    "dur": 110.5,
    "mb": 2.1
+  },
+  "feat-no-code-values": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 69.5,
+   "mb": 1.9
+  },
+  "feat-broker-data-flow": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 34.0,
+   "mb": 1.0
+  },
+  "feat-network-dropdowns": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 25.0,
+   "mb": 0.6
+  },
+  "feat-chat-live-network": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 33.8,
+   "mb": 0.8
+  },
+  "feat-tracer-data-flow": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 36.4,
+   "mb": 1.0
   }
  }
 }

@@ -23,7 +23,7 @@
 
     ![Canvases and editors](../assets/ui/network-v2-light.webp){ loading=lazy }
 
-    Agent network canvas, AgentScript flow, Inspector, Canvas tools, Flow outline, Problems, Code view, exchange.json editor, Minimize to icons, Patterns, Toolbar
+    Agent network canvas, AgentScript flow, Inspector, Data flow and Traceability, Canvas tools, Flow outline, Problems, Code view, exchange.json editor, Minimize to icons, Patterns, Toolbar
 
 -   **[Toolbar buttons](toolbar-buttons.md)**
 
@@ -47,7 +47,7 @@
 
     ![Chat, Share and Tracer](../assets/ui/chat-progress-light.webp){ loading=lazy }
 
-    Broker chat, Agent Network View, Trace of a chat reply, Chat authentication, Share: A²D sessions and local portal, Why a call failed, Agent Network Tracer
+    Broker chat, Agent Network View, Trace of a chat reply, Chat authentication, Share: A²D sessions and local portal, Why a call failed, Agent Network Tracer, Tracer Data flow
 
 -   **[Governance](governance.md)**
 

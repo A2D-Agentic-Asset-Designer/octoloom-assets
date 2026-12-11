@@ -12,6 +12,11 @@
 
     <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.mp4" aria-label="Chat, traces and the Agent Network Tracer" style="width:100%;border-radius:8px"></video>
 
+!!! example "Watch: Data flow in the Tracer and the chat"
+    The values one task carried on the Tracer graph, and which agent, tool or model got which value.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-data-flow.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-data-flow.mp4" aria-label="Data flow in the Tracer and the chat" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-annot-light.webp#only-light){ loading=lazy }
 ![The Agent Network Tracer: tasks, the path on the broker graph, the story](../assets/ui/tracer-annot-dark.webp#only-dark){ loading=lazy }
@@ -109,3 +114,22 @@ Shows what a deployed broker did for each task: the nodes it ran, the tools and 
 - Minimize all (the workflow icon top left of the Graph: one node branching to two) turns every node into its icon so long flows fit; the path taken stays highlighted. Press it again (Open all, two linked cards) to bring the cards back. The choice is kept per broker file
 - Local runs (v2): switch the chat to Local while Run locally is running and the Tracer reads the Docker logs of the local agent graph (header "Local · Docker / localhost:<port> / <broker>"). Tasks, the Graph path, Tree, List, Message, Metadata, Log and JSON work as for a deployment; Story and the spans are not available locally (the local agent graph keeps its state in memory and runs with tracing off), and Status says so. Nothing is called in your organization
 - Large environments: the broker is found among all API Manager instances (every page is read), so it works with hundreds of APIs. Runtime logs and the Object Store are found through the deployment named in the broker's upstream URL (http://<deployment>:8081/<broker>/)
+
+### Tracer Data flow
+
+The Data flow icon in the Graph view of the Agent Network Tracer (AgentScript brokers, on by default) draws the dotted data lines of the canvas Data flow on the task's graph: from the step that produces a value (the request, an output field, a variable) to every step that uses it. When the broker stored the task (Object Store), each chip carries the value of that task, secrets scrubbed; hover a line for every field and its value. Lines of steps the task did not reach are faded, so the data of the path taken stands out. Click a chip to open the step that used the value. Nothing is changed in the .agent file or in your organization: the values come from the same lookup as the Story tab.
+
+**When to use it:** Following which value went where in one task, or why a step got an empty value.
+
+<figure markdown>
+![The tracer with every node minimized](../assets/ui/tracer-mini-light.webp#only-light){ loading=lazy }
+![The tracer with every node minimized](../assets/ui/tracer-mini-dark.webp#only-dark){ loading=lazy }
+<figcaption>The tracer with every node minimized</figcaption>
+</figure>
+
+**Examples and details:**
+
+- Open a task, Graph: Extract Booking → Availability Gate shows event_id = "EV-501"
+- Hover a line: every field it carries with its value in this task
+- The data icon hides the lines; the path taken stays
+- No stored story (no Object Store): the lines show without values

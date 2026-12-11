@@ -26,11 +26,12 @@ SHOTS = {
     'network-v2': 1, 'network-v1': 1, 'network-v2-context': 0, 'broker-protected': 0, 'policies-fold': 0, 'policy-picker': 0,
     'network-problems-fix': 0, 'network-v1-exchange-llm': 0, 'network-mcp-url': 0, 'network-fab-tip': 0,
     'agent-flow': 1, 'agent-patterns': 0, 'agent-flow-orchestrator': 0,
+    'agent-data-flow': 0, 'agent-traceability': 0, 'agent-pills': 0, 'agent-when-builder': 0, 'agent-when-mixed': 0, 'agent-last-seen': 0, 'network-dd-type': 0,  # 0.9.31 features
     'code-yaml': 1, 'code-find': 0,
     'exchange-locked': 1, 'exchange-unlocked': 0,
     'chat-progress': 1, 'chat-auth': 0, 'chat-network': 0, 'chat-network-sequence': 0, 'chat-trace': 1, 'chat-trace-colors': 0,
     'chat-share-a2d': 0, 'chat-share-web': 0, 'chat-share-a2d-review': 0, 'chat-narrow': 0,
-    'tracer': 1, 'tracer-mini': 0,
+    'tracer': 1, 'tracer-mini': 0, 'chat-network-live': 0, 'chat-network-replay': 0, 'chat-network-data': 0,
     'governance': 1, 'governance-fix-all': 0,
     'explain-anything': 0, 'explain-guide': 0, 'explain-docs': 0,
     'feedback-filled': 0, 'setup-connect-versions': 0, 'network-v2-connection-auth': 0,  # octoloom#441 Reference pages

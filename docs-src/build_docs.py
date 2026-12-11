@@ -134,19 +134,25 @@ VIDEO_TITLES = {
     'prob-vs-det': ('Probabilistic vs Deterministic networks', 'What each style does and when to use which.'),
     'exchange': ('Load from Exchange', 'Open an agent network from Exchange; when it is deployed, the chat is ready.'),
     'templates': ('Templates', 'Use cases, technical use cases and fully mocked templates: create, run locally, deploy and chat.'),
+    # feature videos (octoloom#470)
+    'feat-no-code-values': ('Values from earlier steps, no code', 'Insert value, pills with the last run values, the When condition builder and the and / or hint.'),
+    'feat-broker-data-flow': ('Data flow and Traceability', 'Dotted lines from the step that produces a value to every step that uses it, and both directions for one step.'),
+    'feat-network-dropdowns': ('Network canvas dropdowns', 'The inspector pickers as the same menus as the broker flow editor.'),
+    'feat-chat-live-network': ('Live network and Replay', 'Watch which agent, tool and model runs while the broker answers, then play the last interaction again.'),
+    'feat-tracer-data-flow': ('Data flow in the Tracer and the chat', 'The values one task carried on the Tracer graph, and which agent, tool or model got which value.'),
 }
 # feature page slug -> the videos shown on it
 FEATURE_VIDEOS = {
     'governance-rulesets-for-brokers-agents-and-mcp-servers': ['governance'],
-    'broker-chat': ['chat-traces-tracer', 'exploratory'],
-    'agent-network-tracer': ['chat-traces-tracer'],
+    'broker-chat': ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'exploratory'],
+    'agent-network-tracer': ['chat-traces-tracer', 'feat-tracer-data-flow'],
     'coverage-map': ['coverage-map'],
     'explain-anything': ['explain'],
     'setup-connect': ['sidebar'],
     'projects-deploy': ['sidebar'],
     'asset-palette-agent-fabric-and-a2d': ['sidebar'],
-    'network-canvas-agent-network-yaml': ['prob-vs-det'],
-    'broker-flow-editor-brokers-agent': ['prob-vs-det'],
+    'network-canvas-agent-network-yaml': ['prob-vs-det', 'feat-network-dropdowns'],
+    'broker-flow-editor-brokers-agent': ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow'],
     'agent-network-from-exchange': ['exchange'],
     'new-project-from-templates': ['templates'],
 }
@@ -181,9 +187,9 @@ def video(name, up, label):
 
 # Video Gallery (octoloom#396): one card per video (thumbnail, duration, tags), a player overlay (gallery.js),
 # the whole gallery on the root page and filtered subsets on the module / tutorial / template pages.
-VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det']),
+VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow', 'feat-network-dropdowns']),
                  ('govern', 'Govern', ['governance', 'coverage-map']), ('deploy', 'Deploy and run', ['sidebar']),
-                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'exploratory']), ('help', 'Help', ['explain'])]
+                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'exploratory']), ('help', 'Help', ['explain'])]
 TPL_KINDS = [('use-cases', 'Use cases', lambda t: t['category'] == 'usecase' and not t.get('mocked')),
              ('technical', 'Technical use cases', lambda t: t['category'] == 'technical'),
              ('fully-mocked', 'Fully mocked', lambda t: bool(t.get('mocked')))]
@@ -420,7 +426,7 @@ FEATURE_EXPLAIN = {
     'broker-llm-provider': ['llm'],
     'llm-authentication-api-key-or-oauth-2-0-jwt': ['llm', 'connection'],
     'policies-and-p4a': ['policy'],
-    'broker-flow-editor-brokers-agent': ['flowCanvas', 'trigger', 'generator', 'router', 'subagent', 'orchestrator', 'executor', 'echo', 'flowOutline', 'patterns'],
+    'broker-flow-editor-brokers-agent': ['flowCanvas', 'trigger', 'generator', 'router', 'subagent', 'orchestrator', 'executor', 'echo', 'flowOutline', 'patterns', 'dataFlow'],
     'code-view-yaml-agentscript-json': ['codeView', 'tbVisualCode'],
     'asset-editor-exchange-json': ['exchangeEditor', 'tbExchangeJson'],
     'asset-palette-agent-fabric-and-a2d': ['palette', 'llmFromExchange'],
@@ -430,7 +436,7 @@ FEATURE_EXPLAIN = {
     'minimize-to-icons': ['minimize'],
     'explain-anything': ['explainAnything'],
     'broker-chat': ['chat', 'chatNetwork', 'chatTrace', 'chatAuth', 'chatPortal', 'errorDetail'],
-    'agent-network-tracer': ['tracer'],
+    'agent-network-tracer': ['tracer', 'tracerDataFlow'],
 }
 
 GROUPS = [
@@ -439,7 +445,7 @@ GROUPS = [
     ('network-components', 'Network components', 'The cards of the network canvas (`agent-network.yaml`).',
      ['broker', 'agent', 'mcp', 'llm', 'connection', 'connectionsRow', 'policy']),
     ('canvases-editors', 'Canvases and editors', 'The editors, the canvas tools and the panels around them.',
-     ['networkCanvas', 'flowCanvas', 'inspector', 'canvasTools', 'flowOutline', 'problems', 'codeView', 'exchangeEditor', 'minimize', 'patterns', 'toolbar']),
+     ['networkCanvas', 'flowCanvas', 'inspector', 'dataFlow', 'canvasTools', 'flowOutline', 'problems', 'codeView', 'exchangeEditor', 'minimize', 'patterns', 'toolbar']),
     ('toolbar-buttons', 'Toolbar buttons', 'The buttons at the top of every Octoloom editor.',
      [k for k in ['tbVisualCode', 'tbExplorer', 'tbOpenNetwork', 'tbNetworkSettings', 'tbPreview', 'tbNewVersion', 'tbCommitVersion', 'tbBumpPatch', 'tbExchangeJson', 'tbBuildDeploy', 'tbSave']]),
     ('projects-deploy', 'Projects & Deploy buttons', 'The project card in the side bar: build, validate, publish, deploy, run locally.',
@@ -447,7 +453,7 @@ GROUPS = [
     ('side-bar-home', 'Side bar, Home and New project', 'Setup & Connect, the Asset Palette, Home, the Coverage map and the New Project dialog.',
      ['setupConnect', 'toolVersions', 'palette', 'llmFromExchange', 'welcome', 'welcomeTutorials', 'octoloomVersion', 'coverage', 'coverageKpis', 'coverageOrigins', 'coverageTable', 'coverageDetail', 'newProject', 'exchangeImport']),
     ('chat-tracer', 'Chat, Share and Tracer', 'Talk to a deployed broker, share it and see what it did.',
-     ['chat', 'chatNetwork', 'chatTrace', 'chatAuth', 'chatPortal', 'errorDetail', 'tracer']),
+     ['chat', 'chatNetwork', 'chatTrace', 'chatAuth', 'chatPortal', 'errorDetail', 'tracer', 'tracerDataFlow']),
     ('governance', 'Governance', 'Local compliance checks with rulesets.', ['governance', 'ruleset', 'governanceReport']),
     ('help', 'Help', 'The floating Explain button, the guided tours and Send feedback.', ['explainAnything', 'feedback']),
 ]
