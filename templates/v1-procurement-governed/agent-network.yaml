@@ -32,9 +32,9 @@ brokers:
         ref:
           name: octo_p1g_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-6.1-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You turn purchase requests into compliant purchase orders.
         - Find the item in the catalog, check the cost-centre budget and look up the supplier.
@@ -93,7 +93,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-6.1-terra
 connections:
   openai-connection:
     kind: llm

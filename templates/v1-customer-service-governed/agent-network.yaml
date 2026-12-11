@@ -33,9 +33,9 @@ brokers:
         ref:
           name: octo_cs1g_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-6.1-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You are the single front door for customer questions.
         - Identify the customer first with the CRM tool get_customer (customer ids look like C-2001).
@@ -82,7 +82,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-6.1-terra
 connections:
   openai-connection:
     kind: llm

@@ -284,7 +284,7 @@ Back in the broker inspector, open **Instructions and limits**. Replace the defa
 - Expenses: convert amounts with convert_currency, audit them with the Expense Audit agent and pay out through the Reimbursement agent.
 
 Set **Max number of loops** `25`, **Max consecutive errors** `3` and **Task timeout (s)** `90`.
-Under **Model parameters → OpenAI**, set **Reasoning effort** to `MINIMAL`. The broker then answers within the gateway timeout.
+Under **Model parameters → OpenAI**, set **Reasoning effort** to `LOW`. The broker then answers within the gateway timeout.
 
 Optionally, fill the broker's **Agent card (A2A 0.3.0)** description: *Five specialist agents and four travel and finance tool servers plan trips and settle expenses.*
 

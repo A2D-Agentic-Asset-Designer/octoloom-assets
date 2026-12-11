@@ -120,7 +120,7 @@ registry:
       metadata:
         platform: OpenAI
         models:
-          - gpt-5-mini
+          - gpt-6.1-terra
 context:
   connections:
     ticketing_agent_connection:

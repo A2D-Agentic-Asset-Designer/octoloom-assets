@@ -25,9 +25,9 @@ const out = path.resolve(here, '..');
 const ids = JSON.parse(fs.readFileSync(path.join(here, 'a2d-ids.json'), 'utf8'));
 const A2D = 'https://www.a2d-ai.com/api/platform';
 const AF = '68ef9520-24e9-4cf2-b2f5-620025690913';
-const MODEL = 'gpt-5-mini';
+const MODEL = 'gpt-6.1-terra';
 // One LLM call must finish within the gateway's upstream response timeout (15 s by default); medium reasoning takes ~26 s.
-const EFFORT = 'MINIMAL';
+const EFFORT = 'LOW';
 const camel = (s) => s.replace(/[-_]+(\w)/g, (_, c) => c.toUpperCase());
 // Quote date-like scalars (MCP protocolVersion) so the Agent Fabric parser keeps them as strings.
 const dump = (o) => YAML.stringify(o, { lineWidth: 0, aliasDuplicateObjects: false }).replace(/: (\d{4}-\d{2}-\d{2})$/gm, ': "$1"');

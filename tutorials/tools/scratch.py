@@ -422,7 +422,7 @@ def path3(t, m, img, n0=1):
         step('Build the broker flow')
         llm = (bd.get('llm') or {}).get('default') or {}
         L += [f"On the broker card (or in its inspector), click **Open broker flow**. Then set up the flow:", '',
-              f"1. **Settings → Language Settings**: on the `default` model, set **Reasoning effort (OpenAI)** to `{llm.get('reasoning_effort', 'MINIMAL')}`" + (' (the mock ignores it; it keeps the flow ready for a real model, like the template)' if t.get('mocked') else '') + ".",
+              f"1. **Settings → Language Settings**: on the `default` model, set **Reasoning effort (OpenAI)** to `{llm.get('reasoning_effort', 'LOW')}`" + (' (the mock ignores it; it keeps the flow ready for a real model, like the template)' if t.get('mocked') else '') + ".",
               f"2. **Settings → System Messages**: set the instructions to: *{(bd.get('system') or {}).get('instructions', '')}*",
               '3. Select the `assistant` subagent and delete it (trash icon). The trigger and the built-in `done` reply stay.',
               '4. Add the steps below in order. Select the step that comes before, click **Add node**, pick the kind and choose **Empty**, then set its **API name** in **General**. Octoloom wires each new step after the selected one, and you set the exact next step in the inspector.', '',

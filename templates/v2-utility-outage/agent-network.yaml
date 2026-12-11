@@ -152,7 +152,7 @@ registry:
       metadata:
         platform: OpenAI
         models:
-          - gpt-5-mini
+          - gpt-6.1-terra
 context:
   connections:
     comms_agent_connection:

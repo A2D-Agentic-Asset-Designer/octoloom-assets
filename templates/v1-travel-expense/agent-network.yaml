@@ -39,9 +39,9 @@ brokers:
         ref:
           name: octo_te1_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-6.1-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You plan business trips and settle travel expenses.
         - Check the travel policy with the Policy Advisor agent before booking anything.
@@ -95,7 +95,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-6.1-terra
 connections:
   openai-connection:
     kind: llm

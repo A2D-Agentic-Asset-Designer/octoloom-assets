@@ -243,7 +243,7 @@ Back in the broker inspector, open **Instructions and limits**. Replace the defa
 - Ask the Payroll agent about pay impact only for unpaid leave. Finish with the request id and its status.
 
 Set **Max number of loops** `25`, **Max consecutive errors** `3` and **Task timeout (s)** `90`.
-Under **Model parameters → OpenAI**, set **Reasoning effort** to `MINIMAL`. The broker then answers within the gateway timeout.
+Under **Model parameters → OpenAI**, set **Reasoning effort** to `LOW`. The broker then answers within the gateway timeout.
 
 Optionally, fill the broker's **Agent card (A2A 0.3.0)** description: *Employees ask for time off; the broker checks balance, policy and team calendar before submitting the request.*
 

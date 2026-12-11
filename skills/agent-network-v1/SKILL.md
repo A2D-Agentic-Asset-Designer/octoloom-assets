@@ -40,8 +40,8 @@ brokers:
       llm:
         ref: { name: octo_ih1_openai }
         configuration:
-          model: gpt-5-mini
-          openAI: { reasoningEffort: MINIMAL }
+          model: gpt-6.1-terra
+          openAI: { reasoningEffort: LOW }
       instructions:
         - You are the IT helpdesk for employees.
         - Before opening an incident, check service health with get_service_health and search the knowledge base with search_articles.
@@ -64,7 +64,7 @@ Rules:
 - `instructions` is a list of short sentences. Name every tool you want called and say when. Say what the answer must contain (ids, dates).
 - `tools[].mcp.allowed` lists the tool names the broker may use. Leave out the dangerous ones.
 - `links` lists agents the broker may call.
-- Use `reasoningEffort: MINIMAL` with `gpt-5-mini` for fast answers. Gateways time out near 15 s with `MEDIUM`.
+- Use `reasoningEffort: LOW` with `gpt-6.1-terra` for fast answers. Current OpenAI models (gpt-5.1 and later) reject `MINIMAL`, and gateways time out near 15 s with `MEDIUM`.
 
 ## LLM provider and connection
 
@@ -73,7 +73,7 @@ llmProviders:
   octo_ih1_openai:
     label: OpenAI
     description: OpenAI LLM provider
-    metadata: { platform: OpenAI, models: [gpt-5-mini] }
+    metadata: { platform: OpenAI, models: [gpt-6.1-terra] }
 connections:
   openai-connection:
     kind: llm

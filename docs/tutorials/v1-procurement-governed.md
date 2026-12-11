@@ -264,7 +264,7 @@ Back in the broker inspector, open **Instructions and limits**. Replace the defa
 - Ask the Sourcing agent for alternatives when an item is unavailable or over budget.
 
 Set **Max number of loops** `25`, **Max consecutive errors** `3` and **Task timeout (s)** `90`.
-Under **Model parameters → OpenAI**, set **Reasoning effort** to `MINIMAL`. The broker then answers within the gateway timeout.
+Under **Model parameters → OpenAI**, set **Reasoning effort** to `LOW`. The broker then answers within the gateway timeout.
 
 Optionally, fill the broker's **Agent card (A2A 0.3.0)** description: *A tool-heavy broker: two agents and five procurement tool servers turn requests into purchase orders.*
 

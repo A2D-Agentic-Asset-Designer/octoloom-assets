@@ -33,9 +33,9 @@ brokers:
         ref:
           name: octo_hl1s_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-6.1-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You help employees request time off.
         - Look up the leave balance with get_leave_balance using the employee id from the request (for example E-3001).
@@ -81,7 +81,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-6.1-terra
 connections:
   openai-connection:
     kind: llm

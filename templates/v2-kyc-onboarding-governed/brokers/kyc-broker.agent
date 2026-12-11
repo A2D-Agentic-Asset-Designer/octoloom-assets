@@ -13,8 +13,8 @@ llm:
   default:
     target: "llm://openai_connection"
     kind: "OpenAI"
-    model: "gpt-5-mini"
-    reasoning_effort: "MINIMAL"
+    model: "gpt-6.1-terra"
+    reasoning_effort: "LOW"
 
 actions:
   verify_document:

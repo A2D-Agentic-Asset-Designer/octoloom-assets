@@ -33,9 +33,9 @@ brokers:
         ref:
           name: octo_eo1g_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-6.1-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You coordinate employee onboarding for new hires.
         - Always look up the employee in the identity directory first, using the employee id from the request (for example E-1001).
@@ -84,7 +84,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-6.1-terra
 connections:
   openai-connection:
     kind: llm

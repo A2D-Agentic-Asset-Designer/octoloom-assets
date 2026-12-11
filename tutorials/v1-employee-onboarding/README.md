@@ -232,7 +232,7 @@ Back in the broker inspector, open **Instructions and limits**. Replace the defa
 - Finish with a short checklist of what was done and what is still open.
 
 Set **Max number of loops** `25`, **Max consecutive errors** `3` and **Task timeout (s)** `90`.
-Under **Model parameters → OpenAI**, set **Reasoning effort** to `MINIMAL`. The broker then answers within the gateway timeout.
+Under **Model parameters → OpenAI**, set **Reasoning effort** to `LOW`. The broker then answers within the gateway timeout.
 
 Optionally, fill the broker's **Agent card (A2A 0.3.0)** description: *HR, IT and facilities agents plus directory and learning tools prepare a new hire for day one.*
 

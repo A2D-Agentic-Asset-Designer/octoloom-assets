@@ -227,7 +227,7 @@ Back in the broker inspector, open **Instructions and limits**. Replace the defa
 - Say clearly when a tool returns no data or an authentication error (the OAuth client or token may be wrong).
 
 Set **Max number of loops** `20`, **Max consecutive errors** `3` and **Task timeout (s)** `120`.
-Under **Model parameters → OpenAI**, set **Reasoning effort** to `MINIMAL`. The broker then answers within the gateway timeout.
+Under **Model parameters → OpenAI**, set **Reasoning effort** to `LOW`. The broker then answers within the gateway timeout.
 
 Optionally, fill the broker's **Agent card (A2A 0.3.0)** description: *Answers customer and data questions with governed Informatica data: master records from MDM SaaS, verified addresses, catalog metadata and data quality scores.*
 
