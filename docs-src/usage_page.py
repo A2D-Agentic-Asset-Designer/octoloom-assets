@@ -130,7 +130,7 @@ Every event also carries these common properties:
 
 - **Processor:** PostHog Cloud **EU** (servers in the EU). The project discards the IP address after the country lookup and keeps no person profiles.
 - **Retention:** raw events for **1 year**. After that only monthly aggregates are kept (counts, no machine ids).
-- **Public numbers:** the [Usage](usage.md) page shows only totals, and countries or other breakdowns only when they cover at least **3 machines**; smaller groups are shown as *Other*.
+- **Public numbers:** the [Usage](usage.md) page shows only totals and aggregates: a country from **1 machine** (the map and the country table name no machine, only how many), every other breakdown (regions, versions, features, templates, …) only when it covers at least **3 machines**; smaller groups are shown as *Other*.
 
 ## Turn it off
 
@@ -155,7 +155,7 @@ hide:
 
 # Usage
 
-How Octoloom is used, in totals. The numbers come from the anonymous usage counts described in [Data we collect](data-we-collect.md): only aggregates, and only groups of at least **3 machines** (smaller groups are shown as *Other*). Installs come from the VS Code Marketplace.
+How Octoloom is used, in totals. The numbers come from the anonymous usage counts described in [Data we collect](data-we-collect.md): only aggregates: countries from 1 machine, every other group from at least **3 machines** (smaller groups are shown as *Other*). Installs come from the VS Code Marketplace.
 
 <div class="ol-usage" id="ol-usage" markdown="0">
 <p class="ol-u-empty" hidden><b>No data yet.</b> The numbers appear here once the first release that sends anonymous usage counts is in use. Until then, see the Marketplace installs below.</p>
@@ -202,7 +202,7 @@ How Octoloom is used, in totals. The numbers come from the anonymous usage count
 <div class="ol-u-trend" data-u-trend></div>
 <table class="ol-u-table" data-u-table="trends"><thead><tr><th>Week</th><th>Active machines</th><th>Builds</th><th>Deploys</th><th>Projects created</th></tr></thead><tbody></tbody></table>
 
-<p class="ol-u-meta">Last refresh: <span data-u="refreshed">–</span> · groups below 3 machines are shown as Other · <a href="../data-we-collect/">What we collect</a></p>
+<p class="ol-u-meta">Last refresh: <span data-u="refreshed">–</span> · countries from 1 machine, other groups below 3 machines are shown as Other · <a href="../data-we-collect/">What we collect</a></p>
 <div class="ol-u-tip" role="tooltip" hidden></div>
 </div>
 '''
