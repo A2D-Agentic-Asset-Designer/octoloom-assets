@@ -95,7 +95,7 @@ llm:
   default:
     target: "llm://openai_connection"
     kind: "OpenAI"
-    model: "gpt-6.1-terra"
+    model: "gpt-5.6-terra"
     reasoning_effort: "LOW"
 
 actions:

@@ -25,7 +25,7 @@ const out = path.resolve(here, '..');
 const ids = JSON.parse(fs.readFileSync(path.join(here, 'a2d-ids.json'), 'utf8'));
 const A2D = 'https://www.a2d-ai.com/api/platform';
 const AF = '68ef9520-24e9-4cf2-b2f5-620025690913';
-const MODEL = 'gpt-6.1-terra';
+const MODEL = 'gpt-5.6-terra';
 // One LLM call must finish within the gateway's upstream response timeout (15 s by default); medium reasoning takes ~26 s.
 const EFFORT = 'LOW';
 const camel = (s) => s.replace(/[-_]+(\w)/g, (_, c) => c.toUpperCase());

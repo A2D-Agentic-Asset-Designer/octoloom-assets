@@ -128,7 +128,7 @@ registry:
       metadata:
         platform: OpenAI
         models:
-          - gpt-6.1-terra
+          - gpt-5.6-terra
 context:
   connections:
     repair_agent_connection:
