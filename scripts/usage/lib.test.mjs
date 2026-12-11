@@ -40,12 +40,15 @@ const RAW = {
   trends: [['2026-11-16', 10, 30, 10, 5], ['2026-11-23', 12, 20, 10, 4]],
 };
 
-test('buildUsage: aggregates only, k >= 3 in every breakdown', () => {
+test('buildUsage: aggregates only, countries from 1 machine, k >= 3 in every other breakdown', () => {
   const u = buildUsage(RAW, '2026-11-24T03:00:00.000Z');
   assert.deepEqual(validSchema(u), []);
   assert.equal(u.empty, false);
-  // IS (1) and LU (2) are below k each; together 3 machines, so they show only as Other.
-  assert.deepEqual(u.countries, [{ code: 'CH', name: 'Switzerland', machines: 20 }, { code: 'DE', name: 'Germany', machines: 6 }, { code: 'Other', machines: 3 }]);
+  // octoloom#471: countries show from 1 machine (IS 1, LU 2), so the map highlights every country with a user.
+  assert.deepEqual(u.countries, [{ code: 'CH', name: 'Switzerland', machines: 20 }, { code: 'DE', name: 'Germany', machines: 6 },
+    { code: 'LU', name: 'Luxembourg', machines: 2 }, { code: 'IS', name: 'Iceland', machines: 1 }]);
+  assert.equal(u.window.countryK, 1);
+  assert.equal(u.window.k, 3);
   assert.deepEqual(u.features, [{ id: 'agentNetwork.build', machines: 12, uses: 40 }]);
   assert.equal(u.styles.build.v1, null);
   assert.equal(u.styles.build.v2.withPolicies, 12);

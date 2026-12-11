@@ -5,6 +5,8 @@
 // query itself, so a machine is counted once per group, and they follow the same k rule.
 
 export const K = 3;
+/** Countries alone are coarse enough to show from one machine (octoloom#471): the map highlights every country with a user. */
+export const COUNTRY_K = 1;
 export const WINDOW_DAYS = 30;
 export const TREND_WEEKS = 12;
 
@@ -71,7 +73,7 @@ export function buildUsage(raw, refreshed = new Date().toISOString()) {
     events: Object.fromEntries(['build', 'validate', 'publish', 'deploy', 'governance', 'create'].map((e) => [e, ev[e] ?? 0])),
   };
   const rows = (x, f) => (x ?? []).map(f);
-  const countries = kAnon(rows(raw.countries, ([code, name, m]) => ({ key: code, name, machines: m })), K, 'code');
+  const countries = kAnon(rows(raw.countries, ([code, name, m]) => ({ key: code, name, machines: m })), COUNTRY_K, 'code');
   const versions = kAnon(rows(raw.versions, ([v, m]) => ({ key: v, machines: m })), K, 'version');
   const os = kAnon(rows(raw.os, ([v, m]) => ({ key: v, machines: m })), K, 'os');
   const features = kAnon(rows(raw.features, ([id, uses, m]) => ({ key: id, uses, machines: m })), K, 'id');
@@ -96,7 +98,7 @@ export function buildUsage(raw, refreshed = new Date().toISOString()) {
   const cm = c[CONNECTIONS.length] ?? 0;
   const connections = { machines: cm, ...Object.fromEntries(CONNECTIONS.map((x, i) => [x, atLeastK(c[i] ?? 0, cm) === null ? null : (c[i] ?? 0) >= K ? c[i] : null])) };
   const trends = rows(raw.trends, ([week, active, build, deploy, create]) => ({ week: String(week).slice(0, 10), active: n(active), build: n(build), deploy: n(deploy), create: n(create) }));
-  const out = { schema: 1, refreshed, window: { days: WINDOW_DAYS, k: K, trendWeeks: TREND_WEEKS }, totals, countries, regions, versions, platforms: { os }, features, featureAreas, templates, templateKinds, styles, outcomes, connections, trends };
+  const out = { schema: 1, refreshed, window: { days: WINDOW_DAYS, k: K, countryK: COUNTRY_K, trendWeeks: TREND_WEEKS }, totals, countries, regions, versions, platforms: { os }, features, featureAreas, templates, templateKinds, styles, outcomes, connections, trends };
   out.empty = totals.active.quarter === 0 && Object.values(totals.events).every((x) => x === 0);
   assertSafe(out);
   return out;
