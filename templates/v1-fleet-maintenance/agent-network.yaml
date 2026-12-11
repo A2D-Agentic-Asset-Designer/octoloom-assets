@@ -32,9 +32,9 @@ brokers:
         ref:
           name: octo_fm1_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-5.6-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You keep a delivery fleet on the road.
         - For a repair, read the vehicle status first (for example TRK-77), check the part, book a workshop slot and ask the Dispatch agent for a replacement vehicle.
@@ -78,7 +78,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-5.6-terra
 connections:
   openai-connection:
     kind: llm

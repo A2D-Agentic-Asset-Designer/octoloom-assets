@@ -246,7 +246,7 @@ Every agent and MCP card now has a **Broker** row with **Link to Repair Broker**
 
 On the broker card (or in its inspector), click **Open broker flow**. Then set up the flow:
 
-1. **Settings → Language Settings**: on the `default` model, set **Reasoning effort (OpenAI)** to `MINIMAL` (the mock ignores it; it keeps the flow ready for a real model, like the template).
+1. **Settings → Language Settings**: on the `default` model, set **Reasoning effort (OpenAI)** to `LOW` (the mock ignores it; it keeps the flow ready for a real model, like the template).
 2. **Settings → System Messages**: set the instructions to: *You are the repair desk of an electronics brand. Repair free of charge only when the registry says the device is covered.*
 3. Select the `assistant` subagent and delete it (trash icon). The trigger and the built-in `done` reply stay.
 4. Add the steps below in order. Select the step that comes before, click **Add node**, pick the kind and choose **Empty**, then set its **API name** in **General**. Octoloom wires each new step after the selected one, and you set the exact next step in the inspector.

@@ -229,7 +229,7 @@ Back in the broker inspector, open **Instructions and limits**. Replace the defa
 - Finish with the appointment, the coverage and what the patient should bring.
 
 Set **Max number of loops** `25`, **Max consecutive errors** `3` and **Task timeout (s)** `90`.
-Under **Model parameters → OpenAI**, set **Reasoning effort** to `MINIMAL`. The broker then answers within the gateway timeout.
+Under **Model parameters → OpenAI**, set **Reasoning effort** to `LOW`. The broker then answers within the gateway timeout.
 
 Optionally, fill the broker's **Agent card (A2A 0.3.0)** description: *A clinic front desk: triage questions, insurance check and appointment booking from one conversation. Fictional patients only.*
 

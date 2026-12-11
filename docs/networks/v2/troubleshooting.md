@@ -57,7 +57,7 @@
 | **503 Service Unavailable from a connection** | The connection's upstream cannot be reached from the gateway the network runs on, for example an internal `http://<gateway>:8082/` address from another space. | Use the asset's public upstream URL in the `exchange.json` variable default and deploy a new version. |
 | **404 on the broker URL** | Wrong gateway URL (each gateway has its own domain), or the broker route is not applied yet. | Copy the URL from the deployment box; wait a minute after the deploy and try again. |
 | **Unsupported A2A version (-32009)** | v2 brokers speak A2A 1.0 and reject 0.3 messages. | Octoloom retries with the other protocol; for your own clients, send A2A 1.0. |
-| **upstream request timeout / OpenAI 504** | The gateway's upstream response timeout (often 15 s) is shorter than the LLM call. | Use a 60 s timeout on the gateway and a lower reasoning effort (`MINIMAL`) on the broker. |
+| **upstream request timeout / OpenAI 504** | The gateway's upstream response timeout (often 15 s) is shorter than the LLM call. | Use a 60 s timeout on the gateway and a lower reasoning effort (`LOW`) on the broker. |
 | **The broker stops at input-required** | The instructions make it wait for a confirmation the user never gives. | Say in the instructions which checks count as the authorization. |
 | **401 No API key / Unauthorized** | The secret the connection needs is missing or wrong (for example after an app change that cleared the secure properties). | Set the secret again (Deploy form or exchange.json secret variable) and redeploy. |
 | **MCP error -32602: Tool X not found** | The tool name declared in the network is not one the MCP server offers. | Pick the tool again from the live list in the inspector. |

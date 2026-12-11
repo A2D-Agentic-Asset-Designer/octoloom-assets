@@ -33,9 +33,9 @@ brokers:
         ref:
           name: octo_pi1s_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-5.6-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You are the front desk of a fictional outpatient clinic. All data is demo data; never give medical advice.
         - Find the patient record with lookup_patient using the patient id from the request (for example P-5001).
@@ -79,7 +79,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-5.6-terra
 connections:
   openai-connection:
     kind: llm

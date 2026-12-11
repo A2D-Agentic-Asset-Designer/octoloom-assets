@@ -103,7 +103,7 @@ Every connection, broker and LLM of a network is an API on the gateway. A small 
 
 ### Give the gateway enough upstream timeout
 
-A broker that calls a reasoning LLM can need more than 15 seconds per call. Gateways with a 15 s upstream response timeout cut those calls (*upstream request timeout*, OpenAI 504). Use 60 s on gateways that run agent networks, and a low reasoning effort (`MINIMAL`) for brokers that only route.
+A broker that calls a reasoning LLM can need more than 15 seconds per call. Gateways with a 15 s upstream response timeout cut those calls (*upstream request timeout*, OpenAI 504). Use 60 s on gateways that run agent networks, and a low reasoning effort (`LOW`) for brokers that only route.
 
 ### A redeploy needs a new version
 
@@ -129,7 +129,7 @@ A probabilistic broker picks agents and tools from its instructions and their de
 
 ### Reasoning effort values are upper case
 
-The CLI accepts `MINIMAL`, `LOW`, `MEDIUM` and `HIGH` in upper case for the OpenAI reasoning effort.
+The CLI accepts `NONE`, `MINIMAL`, `LOW`, `MEDIUM` and `HIGH` in upper case for the OpenAI reasoning effort. Current OpenAI models (gpt-5.1 and later) reject `MINIMAL`; use `LOW`.
 
 ---
 

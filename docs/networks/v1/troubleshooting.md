@@ -56,7 +56,7 @@
 | **503 Service Unavailable from a connection** | The connection's upstream cannot be reached from the gateway the network runs on, for example an internal `http://<gateway>:8082/` address from another space. | Use the asset's public upstream URL in the `exchange.json` variable default and deploy a new version. |
 | **404 on the broker URL** | Wrong gateway URL (each gateway has its own domain), or the broker route is not applied yet. | Copy the URL from the deployment box; wait a minute after the deploy and try again. |
 | **Connection reset / 503 upstream connect error with a numeric id** | The v1 runtime resets the connection when the JSON-RPC `id` is a number above 2^31-1. | Send the id as a string (Octoloom does). |
-| **upstream request timeout / OpenAI 504** | The gateway's upstream response timeout (often 15 s) is shorter than the LLM call. | Use a 60 s timeout on the gateway and a lower reasoning effort (`MINIMAL`) on the broker. |
+| **upstream request timeout / OpenAI 504** | The gateway's upstream response timeout (often 15 s) is shorter than the LLM call. | Use a 60 s timeout on the gateway and a lower reasoning effort (`LOW`) on the broker. |
 | **max iterations reached** | The broker kept calling tools without reaching an answer. | Tell it in the instructions to call each tool once, or raise `maxNumberOfLoops`. |
 | **The broker stops at input-required** | The instructions make it wait for a confirmation the user never gives. | Say in the instructions which checks count as the authorization. |
 | **401 No API key / Unauthorized** | The secret the connection needs is missing or wrong (for example after an app change that cleared the secure properties). | Set the secret again (Deploy form or exchange.json secret variable) and redeploy. |

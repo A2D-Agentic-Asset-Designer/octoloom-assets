@@ -265,7 +265,7 @@ Every agent and MCP card now has a **Broker** row with **Link to Loan Originatio
 
 On the broker card (or in its inspector), click **Open broker flow**. Then set up the flow:
 
-1. **Settings → Language Settings**: on the `default` model, set **Reasoning effort (OpenAI)** to `MINIMAL`.
+1. **Settings → Language Settings**: on the `default` model, set **Reasoning effort (OpenAI)** to `LOW`.
 2. **Settings → System Messages**: set the instructions to: *You are a loan origination desk. Decisions follow the credit data; never promise an approval before the assessment.*
 3. Select the `assistant` subagent and delete it (trash icon). The trigger and the built-in `done` reply stay.
 4. Add the steps below in order. Select the step that comes before, click **Add node**, pick the kind and choose **Empty**, then set its **API name** in **General**. Octoloom wires each new step after the selected one, and you set the exact next step in the inspector.

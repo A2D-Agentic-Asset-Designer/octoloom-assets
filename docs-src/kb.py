@@ -93,7 +93,7 @@ TIPS = [
     ('Deployment', 'Give the gateway enough upstream timeout', BOTH,
      'A broker that calls a reasoning LLM can need more than 15 seconds per call. Gateways with a 15 s upstream '
      'response timeout cut those calls (*upstream request timeout*, OpenAI 504). Use 60 s on gateways that run agent '
-     'networks, and a low reasoning effort (`MINIMAL`) for brokers that only route.', None),
+     'networks, and a low reasoning effort (`LOW`) for brokers that only route.', None),
     ('Deployment', 'A redeploy needs a new version', BOTH,
      'Deploy publishes the network to Exchange first. Exchange does not accept the same version twice, so a second '
      'deploy of a changed network needs a new version in `exchange.json` (Publish error *2013*). Octoloom offers the '
@@ -121,7 +121,7 @@ TIPS = [
      'A **Reply** with task state *working* before a slow step shows the user what happens next in the chat (for '
      'example *Checking stock with the Inventory MCP...*).', None),
     ('Design', 'Reasoning effort values are upper case', BOTH,
-     'The CLI accepts `MINIMAL`, `LOW`, `MEDIUM` and `HIGH` in upper case for the OpenAI reasoning effort.', None),
+     'The CLI accepts `NONE`, `MINIMAL`, `LOW`, `MEDIUM` and `HIGH` in upper case for the OpenAI reasoning effort. Current OpenAI models (gpt-5.1 and later) reject `MINIMAL`; use `LOW`.', None),
 ]
 
 # Troubleshooting: (group, message, kinds, meaning, fix).
@@ -225,7 +225,7 @@ TROUBLE = [
      'The v1 runtime resets the connection when the JSON-RPC `id` is a number above 2^31-1.', 'Send the id as a string (Octoloom does).'),
     ('Chat', 'upstream request timeout / OpenAI 504', BOTH,
      'The gateway\'s upstream response timeout (often 15 s) is shorter than the LLM call.',
-     'Use a 60 s timeout on the gateway and a lower reasoning effort (`MINIMAL`) on the broker.'),
+     'Use a 60 s timeout on the gateway and a lower reasoning effort (`LOW`) on the broker.'),
     ('Chat', 'max iterations reached', ('v1',),
      'The broker kept calling tools without reaching an answer.', 'Tell it in the instructions to call each tool once, or raise `maxNumberOfLoops`.'),
     ('Chat', 'The broker stops at input-required', BOTH,

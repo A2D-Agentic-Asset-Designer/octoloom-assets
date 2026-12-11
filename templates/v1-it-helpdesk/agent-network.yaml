@@ -34,9 +34,9 @@ brokers:
         ref:
           name: octo_ih1_openai
         configuration:
-          model: gpt-5-mini
+          model: gpt-5.6-terra
           openAI:
-            reasoningEffort: MINIMAL
+            reasoningEffort: LOW
       instructions:
         - You are the IT helpdesk for employees.
         - Before opening an incident, check service health with get_service_health and search the knowledge base with search_articles.
@@ -80,7 +80,7 @@ llmProviders:
     metadata:
       platform: OpenAI
       models:
-        - gpt-5-mini
+        - gpt-5.6-terra
 connections:
   openai-connection:
     kind: llm
