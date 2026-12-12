@@ -36,6 +36,7 @@ SHOTS = {
     'explain-anything': 0, 'explain-guide': 0, 'explain-docs': 0,
     'feedback-filled': 0, 'setup-connect-versions': 0, 'network-v2-connection-auth': 0,  # octoloom#441 Reference pages
     'network-v2-llm-jwt-bearer': 0,  # octoloom#459
+    'chat-network-sequence-debug': 0, 'chat-network-sequence-stored': 0, 'chat-network-sequence-gateway': 0,  # octoloom#493
 }
 # Quick Starts (docs only): the onboarding tab at each journey step after the four prerequisites
 SHOTS.update({f'qs-{j}-{k}': 0 for j, n in (('beginner', 9), ('advanced', 10), ('expert', 11)) for k in range(4, n)})

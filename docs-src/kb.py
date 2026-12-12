@@ -114,7 +114,9 @@ TIPS = [
      '**Request** and **Response** of a call in the Agent Network Tracer stay mostly empty. In the Deploy form, add '
      '`brokers:logging.level:DEBUG` under **Deployment properties** (key:value, comma-separated; it is passed as '
      '`--deployment-property`) and deploy. The broker then logs LLM requests and responses, tool input and output and '
-     'the messages to and from agents. DEBUG logs message contents: use it in test '
+     'the messages to and from agents. A tool call without a log line shows the arguments the broker stored for it, and a '
+     '**Message Logging** policy on a connection adds the bodies its gateway logged (*logged by the gateway*), at INFO too. '
+     'DEBUG logs message contents: use it in test '
      'environments only, and deploy again without it to go back to INFO. See '
      '[Agent Network Tracer]({up}features/agent-network-tracer.md).', None),
     ('Deployment', 'A v1 broker logs the same at every log level', ('v1',),
@@ -255,7 +257,7 @@ TROUBLE = [
      'Use the full server URL as the connection URL, with transport path `/mcp`.'),
     ('Chat', 'Request and Response of a call are empty in the Tracer', ('v2',),
      'The broker runs at the default log level (INFO), which does not log payloads. Calls that only discover tools or agents never have a request or response.',
-     'Deploy with `brokers:logging.level:DEBUG` in Deploy form → Deployment properties (test environments only), then chat again.'),
+     'Deploy with `brokers:logging.level:DEBUG` in Deploy form → Deployment properties (test environments only), then chat again. Or, at INFO, add a Message Logging policy (`#[payload]`) to the MCP or agent connection: the chat then shows the bodies its gateway logged.'),
     ('Chat', 'Request and Response of an LLM call are empty in the Tracer', ('v1',),
      'A probabilistic broker never logs its LLM requests and responses, at any log level. Tool input and output and the messages sent to agents are logged at INFO already; calls that only discover tools or agents never have a request or response.',
      'Nothing to change in the log level: DEBUG adds nothing for a v1 broker. For the bodies an MCP server or agent receives, add a Message Logging policy (`#[payload]`) to that connection and read its gateway log.'),
