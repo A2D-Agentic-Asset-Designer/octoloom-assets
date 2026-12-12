@@ -109,6 +109,14 @@ TIPS = [
      'uses (`connection: ref: name: <your connection>`). Without it the CLI takes the first connection to that asset '
      'in the environment, often another project\'s on another gateway. Octoloom writes the name when you drop the '
      'asset from the palette, and the pre-deploy check adds it to older projects.', None),
+    ('Deployment', 'Deploy with DEBUG logging to see request and response in the Tracer', BOTH,
+     'At the default log level (INFO) a broker logs the path of a task but not what it sent and got back, so the '
+     '**Request** and **Response** of a call in the Agent Network Tracer stay mostly empty. In the Deploy form, add '
+     '`brokers:logging.level:DEBUG` under **Deployment properties** (key:value, comma-separated; it is passed as '
+     '`--deployment-property`) and deploy. The broker then logs LLM requests and responses, tool input and output and '
+     'the messages to and from agents. A v1 broker logs no LLM requests. DEBUG logs message contents: use it in test '
+     'environments only, and deploy again without it to go back to INFO. See '
+     '[Agent Network Tracer]({up}features/agent-network-tracer.md).', None),
     # ---- Design
     ('Design', 'Keep v1 instructions short and give every tool a purpose', ('v1',),
      'A probabilistic broker picks agents and tools from its instructions and their descriptions. Short instructions '
@@ -238,6 +246,12 @@ TROUBLE = [
     ('Chat', 'MCP 405 Method Not Allowed', BOTH,
      'The broker always calls `<connection url>/mcp`; the URL points at the host instead of the server.',
      'Use the full server URL as the connection URL, with transport path `/mcp`.'),
+    ('Chat', 'Request and Response of a call are empty in the Tracer', BOTH,
+     'The broker runs at the default log level (INFO), which does not log payloads. Calls that only discover tools or agents never have a request or response.',
+     'Deploy with `brokers:logging.level:DEBUG` in Deploy form → Deployment properties (test environments only), then chat again.'),
+    ('Chat', 'The chat stays on Working and no answer comes', BOTH,
+     'The broker stopped without a final state, often because its LLM call failed, for example a model OpenAI has retired (`model_not_found`).',
+     'Open the Agent Network Tracer for the task and look at the LLM call and the runtime log; pick a current model (for example `gpt-5.6-terra` with reasoning effort `LOW`) and deploy again.'),
     # ---- Editor
     ('Editor', 'The ACB canvas opens instead of Octoloom (v1)', ('v1',),
      'Anypoint Code Builder opens its own canvas for v1 network files.',
