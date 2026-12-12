@@ -340,6 +340,12 @@
    "dir": "feat",
    "dur": 36.4,
    "mb": 1.0
+  },
+  "feat-llm-jwt-bearer": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 50.7,
+   "mb": 1.2
   }
  }
 }
