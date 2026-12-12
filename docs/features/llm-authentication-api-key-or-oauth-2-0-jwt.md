@@ -7,6 +7,11 @@
 !!! info "Where to find it"
     LLM card → **Authentication** · v2 LLM connection → **Authentication**
 
+!!! example "Watch: OAuth 2.0 JWT bearer for LLMs"
+    A version 2 LLM connection that signs a JWT with your key and trades it for an access token: Signing key, Issuer, Mode and the optional claims.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-llm-jwt-bearer.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-llm-jwt-bearer.mp4" aria-label="OAuth 2.0 JWT bearer for LLMs" style="width:100%;border-radius:8px"></video>
+
 <figure markdown>
 ![A v2 LLM connection with OAuth 2.0 JWT bearer](../assets/ui/network-v2-llm-jwt-bearer-light.webp#only-light){ loading=lazy }
 ![A v2 LLM connection with OAuth 2.0 JWT bearer](../assets/ui/network-v2-llm-jwt-bearer-dark.webp#only-dark){ loading=lazy }
