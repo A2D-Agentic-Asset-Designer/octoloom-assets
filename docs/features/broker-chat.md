@@ -201,6 +201,7 @@ Talk to a deployed broker (or one running locally) the way a client would: send 
 - Fold the chat into a rail with the chevron in its header; click the rail to bring it back
 - While the broker works, its bubble says so and counts the seconds: "Working on it… 12 s", and after 10 s "Still working, not stuck". A v2 (A2A 1.0) broker also streams its updates, each listed with its time and its own words, e.g. "17:59:24 Working Looking up the practitioner record..."
 - The Live button left of Send turns these broker updates on or off (red when on). v1 (A2A 0.3) brokers answer in one go, so it is greyed out there; the bubble still shows that the broker is working
+- A v2 broker that stops without an answer (often a failed LLM call, such as a model OpenAI has retired) ends as a failed reply: "The broker stopped without an answer (last step: Working)". Open the Agent Network Tracer for that task to see why
 
 ### Agent Network View
 
