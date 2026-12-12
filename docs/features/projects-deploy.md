@@ -180,7 +180,7 @@ Publishes the project to Exchange with the version in exchange.json, as it is: P
 
 ### Run locally
 
-Runs a 2.0 network on this machine in Docker (Flex gateways, a local Exchange and the agent graph). Nothing changes in your Anypoint org. The form takes the port, secrets and non-secret variables for this run; the variables are preloaded with their exchange.json values, so you only change what differs on this machine.
+Runs a 2.0 network on this machine in Docker (Flex gateways, a local Exchange and the agent graph). Nothing changes in your Anypoint org. The form takes the port, secrets (including shared secretRef variables, because Run locally cannot download them from Secret Manager) and non-secret variables for this run; the variables are preloaded with their exchange.json values, so you only change what differs on this machine.
 
 **When to use it:** To try a change without a deploy.
 
@@ -306,7 +306,7 @@ Before build and deploy, Octoloom checks what the agent-network CLI only reports
 
 ### Deploy form
 
-Deploys the project with the Anypoint CLI. Pick a gateway from the chips (the gateways of the connected environment, green = running) or type its name; secrets are passed as --property and never stored. The switches are on by default: Tracing, Wait until the network is ready, Publish before deploy. Turn one off to pass --disable-tracing, --dont-wait-for-agent-network or --disable-autopublish. The gateway chips say which space a gateway runs in; with one gateway the brokers deploy to that space. Target space (-t) lists the private spaces of the organization (marked private) and the CloudHub shared spaces; in Ingress / egress mode it is needed unless your space is called agent-network-space. Deploy… on the canvas, in the command palette, in the editor title or on agent-network.yaml in the Explorer opens this same form for the project.
+Deploys the project with the Anypoint CLI. Pick a gateway from the chips (the gateways of the connected environment, green = running) or type its name; secrets are passed as --property and never stored, while shared secrets (secretRef in exchange.json) show their Secret Manager group and name read-only with no input because Deploy resolves them from Secret Manager. The switches are on by default: Tracing, Wait until the network is ready, Publish before deploy. Turn one off to pass --disable-tracing, --dont-wait-for-agent-network or --disable-autopublish. The gateway chips say which space a gateway runs in; with one gateway the brokers deploy to that space. Target space (-t) lists the private spaces of the organization (marked private) and the CloudHub shared spaces; in Ingress / egress mode it is needed unless your space is called agent-network-space. Deploy… on the canvas, in the command palette, in the editor title or on agent-network.yaml in the Explorer opens this same form for the project.
 
 **When to use it:** Each deploy: the rocket icon on a project in Projects & Deploy, or Deploy… on the canvas.
 
@@ -322,7 +322,7 @@ Deploys the project with the Anypoint CLI. Pick a gateway from the chips (the ga
 - Ingress / egress: click a private space chip under Target space
 - Turn Publish before deploy off to redeploy a version that is already in Exchange
 - Run locally has a Watch files switch (--watch)
-- Deployment properties (key:value, comma-separated) are passed as --deployment-property. brokers:logging.level:DEBUG makes the brokers log what they send to each LLM, MCP tool and agent and what comes back, so the request and response of each call show in the chat's Network view and the Agent Network Tracer. Use it in test environments only: these lines hold the message content. Deploy again without it to go back to INFO
+- Deployment properties (key:value, comma-separated) are passed as --deployment-property. brokers:logging.level:DEBUG makes v2 brokers log what they send to each LLM, MCP tool and agent and what comes back, so the request and response of each call show in the chat's Network view and the Agent Network Tracer. Use it in test environments only: these lines hold the message content. Deploy again without it to go back to INFO
 - Run locally lists the non-secret variables of exchange.json, preloaded with their exchange.json values: change one to pass it as --property for this machine only (remembered per project, exchange.json is not changed); unchanged or empty keeps the exchange.json value
 - Internal host (for example omni-ai-gateway, a host without a domain): it only resolves inside the managed gateway, so a local run warns and asks for the gateway's external address under Variables
 - Deploy the MCP servers and agents a broker connects to first, on the same gateway and space: at deploy the broker checks that it can reach every connection
