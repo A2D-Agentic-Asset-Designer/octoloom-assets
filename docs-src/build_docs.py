@@ -140,6 +140,7 @@ VIDEO_TITLES = {
     'feat-network-dropdowns': ('Network canvas dropdowns', 'The inspector pickers as the same menus as the broker flow editor.'),
     'feat-chat-live-network': ('Live network and Replay', 'Watch which agent, tool and model runs while the broker answers, then play the last interaction again.'),
     'feat-tracer-data-flow': ('Data flow in the Tracer and the chat', 'The values one task carried on the Tracer graph, and which agent, tool or model got which value.'),
+    'feat-llm-jwt-bearer': ('OAuth 2.0 JWT bearer for LLMs', 'A version 2 LLM connection that signs a JWT with your key and trades it for an access token: Signing key, Issuer, Mode and the optional claims.'),
 }
 # feature page slug -> the videos shown on it
 FEATURE_VIDEOS = {
@@ -155,6 +156,7 @@ FEATURE_VIDEOS = {
     'broker-flow-editor-brokers-agent': ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow'],
     'agent-network-from-exchange': ['exchange'],
     'new-project-from-templates': ['templates'],
+    'llm-authentication-api-key-or-oauth-2-0-jwt': ['feat-llm-jwt-bearer'],
 }
 
 
@@ -187,7 +189,7 @@ def video(name, up, label):
 
 # Video Gallery (octoloom#396): one card per video (thumbnail, duration, tags), a player overlay (gallery.js),
 # the whole gallery on the root page and filtered subsets on the module / tutorial / template pages.
-VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow', 'feat-network-dropdowns']),
+VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow', 'feat-network-dropdowns', 'feat-llm-jwt-bearer']),
                  ('govern', 'Govern', ['governance', 'coverage-map']), ('deploy', 'Deploy and run', ['sidebar']),
                  ('chat', 'Chat and observe', ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'exploratory']), ('help', 'Help', ['explain'])]
 TPL_KINDS = [('use-cases', 'Use cases', lambda t: t['category'] == 'usecase' and not t.get('mocked')),
