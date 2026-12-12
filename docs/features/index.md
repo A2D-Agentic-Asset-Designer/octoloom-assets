@@ -88,9 +88,9 @@
 
 -   **[LLM authentication](llm-authentication-api-key-or-oauth-2-0-jwt.md)**
 
-    ![LLM authentication](../assets/ui/network-v1-exchange-llm-light.webp){ loading=lazy }
+    ![LLM authentication](../assets/ui/network-v2-llm-jwt-bearer-light.webp){ loading=lazy }
 
-    How a broker authenticates to its LLM: an API key or OAuth 2.0 (JWT).
+    How a broker authenticates to its LLM: an API key, OAuth 2.0 client credentials or, on v2 LLM connections, **OAuth 2.0 JWT bearer (signed JWT)**: the gateway signs a JWT with your private key and trades it at the token endpoint for an access token.
 
 -   **[Policies and P4A](policies-and-p4a.md)**
 

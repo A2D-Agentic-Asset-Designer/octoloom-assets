@@ -2121,6 +2121,13 @@
    "light"
   ]
  },
+ "network-v2-llm-jwt-bearer": {
+  "size": "1500,1100",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
  "qs-beginner-4": {
   "size": "1400,900",
   "themes": [

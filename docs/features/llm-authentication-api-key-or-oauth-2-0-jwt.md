@@ -2,10 +2,16 @@
 
 # LLM authentication
 
-<p class="lede"><strong>How a broker authenticates to its LLM: an API key or OAuth 2.0 (JWT).</strong> Keys stay out of the files: they are secret variables asked at deploy time.</p>
+<p class="lede"><strong>How a broker authenticates to its LLM: an API key, OAuth 2.0 client credentials or, on v2 LLM connections, **OAuth 2.0 JWT bearer (signed JWT)**: the gateway signs a JWT with your private key and trades it at the token endpoint for an access token.</strong> Keys stay out of the files: they are secret variables asked at deploy time. JWT bearer lets an LLM gateway that only accepts signed assertions be used without a shared client secret.</p>
 
 !!! info "Where to find it"
-    LLM card → **Authentication**
+    LLM card → **Authentication** · v2 LLM connection → **Authentication**
+
+<figure markdown>
+![A v2 LLM connection with OAuth 2.0 JWT bearer](../assets/ui/network-v2-llm-jwt-bearer-light.webp#only-light){ loading=lazy }
+![A v2 LLM connection with OAuth 2.0 JWT bearer](../assets/ui/network-v2-llm-jwt-bearer-dark.webp#only-dark){ loading=lazy }
+<figcaption>A v2 LLM connection with OAuth 2.0 JWT bearer</figcaption>
+</figure>
 
 <figure markdown>
 ![The LLM in the broker inspector](../assets/ui/network-v1-exchange-llm-light.webp#only-light){ loading=lazy }
@@ -15,9 +21,13 @@
 
 ## How to use it
 
-1. Select the LLM card and choose **API key** or **OAuth 2.0**.
+1. Select the LLM card (or its connection on a v2 network) and choose the authentication kind.
 
-2. Enter the variable names; the values are asked at deploy time.
+2. For **OAuth 2.0 JWT bearer**, fill in **Signing key** (an RSA PKCS#8 PEM key of at least 2048 bits, as a secret variable such as `${openai.signingKey}`) and **Issuer**; optionally Mode, Token endpoint, Audience, Subject, Client ID, Key ID, Scope and the lifetimes.
+
+3. The Problems bar checks the rules: JWT bearer is for v2 LLM connections only, Signing key and Issuer are required, and a literal key is a warning.
+
+4. Enter the variable names; the values are asked at deploy time.
 
 ## In detail
 
