@@ -117,6 +117,7 @@ Shows what a deployed broker did for each task: the nodes it ran, the tools and 
 - Minimize all (the workflow icon top left of the Graph: one node branching to two) turns every node into its icon so long flows fit; the path taken stays highlighted. Press it again (Open all, two linked cards) to bring the cards back. The choice is kept per broker file
 - Local runs (v2): switch the chat to Local while Run locally is running and the Tracer reads the Docker logs of the local agent graph (header "Local · Docker / localhost:<port> / <broker>"). Tasks, the Graph path, Tree, List, Message, Metadata, Log and JSON work as for a deployment; Story and the spans are not available locally (the local agent graph keeps its state in memory and runs with tracing off), and Status says so. Nothing is called in your organization
 - Large environments: the broker is found among all API Manager instances (every page is read), so it works with hundreds of APIs. Runtime logs and the Object Store are found through the deployment named in the broker's upstream URL (http://<deployment>:8081/<broker>/)
+- Story on every control plane: the Object Store is read from the control plane of the Agent Fabric connection (US anypoint.mulesoft.com, EU eu1.anypoint.mulesoft.com, Gov), so an EU organization finds its stores in eu-central-1 / eu-west-1
 
 ### Tracer Data flow
 
