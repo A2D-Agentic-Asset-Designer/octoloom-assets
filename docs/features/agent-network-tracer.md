@@ -111,6 +111,7 @@ Shows what a deployed broker did for each task: the nodes it ran, the tools and 
 - JSON: the whole task as one document (or NDJSON) for Splunk or Datadog, with credentials masked
 - The access pill (App 10/10) checks each Anypoint API; when one fails it names the permission to add to the connected app, or traces with your own Anypoint Code Builder sign-in instead
 - Drag the edges of the Tasks and detail columns to resize them; the arrow buttons hide or show them. Full height hides the network and the chat; the full-height icon in the chat header does the opposite (chat only)
+- The request and response of each call (tool input and output, LLM prompts and answers, messages to and from agents) are only logged at DEBUG: deploy the broker with brokers:logging.level:DEBUG in Deploy form › Deployment properties, in test environments only. At INFO the Tracer still shows the path, the nodes and errors
 - v1 brokers: Mule logs carry no trace id, so the spans are found by time (the [BROKER] span that covers the task) and marked "matched by time"; v2 brokers match by trace id
 - Opening a task in the Tasks list also shows its span waterfall in the chat's Trace view (top left); the Full height icon at the right of the Tracer header gives the Tracer the whole panel
 - Minimize all (the workflow icon top left of the Graph: one node branching to two) turns every node into its icon so long flows fit; the path taken stays highlighted. Press it again (Open all, two linked cards) to bring the cards back. The choice is kept per broker file

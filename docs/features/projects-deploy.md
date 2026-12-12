@@ -322,6 +322,7 @@ Deploys the project with the Anypoint CLI. Pick a gateway from the chips (the ga
 - Ingress / egress: click a private space chip under Target space
 - Turn Publish before deploy off to redeploy a version that is already in Exchange
 - Run locally has a Watch files switch (--watch)
+- Deployment properties (key:value, comma-separated) are passed as --deployment-property. brokers:logging.level:DEBUG makes the brokers log what they send to each LLM, MCP tool and agent and what comes back, so the request and response of each call show in the chat's Network view and the Agent Network Tracer. Use it in test environments only: these lines hold the message content. Deploy again without it to go back to INFO
 - Run locally lists the non-secret variables of exchange.json, preloaded with their exchange.json values: change one to pass it as --property for this machine only (remembered per project, exchange.json is not changed); unchanged or empty keeps the exchange.json value
 - Internal host (for example omni-ai-gateway, a host without a domain): it only resolves inside the managed gateway, so a local run warns and asks for the gateway's external address under Variables
 - Deploy the MCP servers and agents a broker connects to first, on the same gateway and space: at deploy the broker checks that it can reach every connection

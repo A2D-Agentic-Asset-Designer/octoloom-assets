@@ -160,7 +160,7 @@ The validation findings of this file and the project checks across agent-network
 - Renaming a broker offers to rename its .agent file too
 - A flow path ends without a final reply: click Go to the final reply (done) to wire it (setting agentNetwork.flowCoach turns this suggestion off)
 - The broker flow checks what Agent Fabric rejects at build or deploy: one trigger per interface, no transition back to the trigger, every path ending in a completed, failed, canceled or rejected reply, empty prompts, unknown LLM settings and out-of-range temperature or top_p
-- Network checks: a broker card needs a description and unique skill ids; amazonSigv4 is for LLM connections only; a TLS context needs both name and group; OBJECT_STORE_DEFAULT_TTL_MS is at most 30 days
+- Network checks: a broker card needs a description and unique skill ids; amazonSigv4 and oauth2-jwt-bearer are for LLM connections only (oauth2-jwt-bearer needs signingKey and issuer, the key as a secret variable); a TLS context needs both name and group; OBJECT_STORE_DEFAULT_TTL_MS is at most 30 days
 - Deleting an agent or MCP server also removes the flow actions that called it and the variables only it used, in one Undo; a message says what went with it
 
 ## Code view

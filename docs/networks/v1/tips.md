@@ -121,6 +121,10 @@ At deploy time the broker checks that it can reach its connections. An MCP serve
 
 In a probabilistic network, a broker link, tool or LLM to an asset from Exchange should say which connection it uses (`connection: ref: name: <your connection>`). Without it the CLI takes the first connection to that asset in the environment, often another project's on another gateway. Octoloom writes the name when you drop the asset from the palette, and the pre-deploy check adds it to older projects.
 
+### Deploy with DEBUG logging to see request and response in the Tracer
+
+At the default log level (INFO) a broker logs the path of a task but not what it sent and got back, so the **Request** and **Response** of a call in the Agent Network Tracer stay mostly empty. In the Deploy form, add `brokers:logging.level:DEBUG` under **Deployment properties** (key:value, comma-separated; it is passed as `--deployment-property`) and deploy. The broker then logs LLM requests and responses, tool input and output and the messages to and from agents. A v1 broker logs no LLM requests. DEBUG logs message contents: use it in test environments only, and deploy again without it to go back to INFO. See [Agent Network Tracer](../../features/agent-network-tracer.md).
+
 ## Design
 
 ### Keep v1 instructions short and give every tool a purpose

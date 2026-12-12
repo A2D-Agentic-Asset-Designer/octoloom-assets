@@ -62,6 +62,8 @@
 | **401 No API key / Unauthorized** | The secret the connection needs is missing or wrong (for example after an app change that cleared the secure properties). | Set the secret again (Deploy form or exchange.json secret variable) and redeploy. |
 | **MCP error -32602: Tool X not found** | The tool name declared in the network is not one the MCP server offers. | Pick the tool again from the live list in the inspector. |
 | **MCP 405 Method Not Allowed** | The broker always calls `<connection url>/mcp`; the URL points at the host instead of the server. | Use the full server URL as the connection URL, with transport path `/mcp`. |
+| **Request and Response of a call are empty in the Tracer** | The broker runs at the default log level (INFO), which does not log payloads. Calls that only discover tools or agents never have a request or response. | Deploy with `brokers:logging.level:DEBUG` in Deploy form → Deployment properties (test environments only), then chat again. |
+| **The chat stays on Working and no answer comes** | The broker stopped without a final state, often because its LLM call failed, for example a model OpenAI has retired (`model_not_found`). | Open the Agent Network Tracer for the task and look at the LLM call and the runtime log; pick a current model (for example `gpt-5.6-terra` with reasoning effort `LOW`) and deploy again. |
 
 ---
 

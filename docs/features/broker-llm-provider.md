@@ -56,6 +56,6 @@ The model provider and models brokers may use. The key comes from a connection s
 
 **Examples and details:**
 
-- OpenAI gpt-5-mini
+- OpenAI gpt-5.6-terra
 - Azure OpenAI deployment
 - Dashed tile: MuleSoft openai from Exchange, shared by every project that references it

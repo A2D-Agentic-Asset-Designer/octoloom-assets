@@ -47,7 +47,7 @@ The model provider and models brokers may use. The key comes from a connection s
 
 **Examples and details:**
 
-- OpenAI gpt-5-mini
+- OpenAI gpt-5.6-terra
 - Azure OpenAI deployment
 - Dashed tile: MuleSoft openai from Exchange, shared by every project that references it
 
@@ -67,4 +67,5 @@ Where and how the gateway reaches an agent, MCP server or LLM: URL, authenticati
 
 - ${refundAgent.url} with PII detection inbound
 - openai_connection with apiKey ${openai.apiKey}
+- v2 LLM connection with OAuth 2.0 JWT bearer: the gateway signs a JWT with signingKey (a secret variable such as ${openai.signingKey}) and issuer, and trades it at the token endpoint for an access token
 - MCP connection URL = server base without /mcp; Test connection calls exactly what the runtime calls

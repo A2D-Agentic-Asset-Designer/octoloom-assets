@@ -117,6 +117,10 @@ The CLI waits for the app to start. When it times out, the rollout is often appl
 
 At deploy time the broker checks that it can reach its connections. An MCP server or agent your own project implements must run before the broker is deployed, on a gateway the broker can reach.
 
+### Deploy with DEBUG logging to see request and response in the Tracer
+
+At the default log level (INFO) a broker logs the path of a task but not what it sent and got back, so the **Request** and **Response** of a call in the Agent Network Tracer stay mostly empty. In the Deploy form, add `brokers:logging.level:DEBUG` under **Deployment properties** (key:value, comma-separated; it is passed as `--deployment-property`) and deploy. The broker then logs LLM requests and responses, tool input and output and the messages to and from agents. A v1 broker logs no LLM requests. DEBUG logs message contents: use it in test environments only, and deploy again without it to go back to INFO. See [Agent Network Tracer](../../features/agent-network-tracer.md).
+
 ## Design
 
 ### Every v2 flow path ends in a reply with a final state

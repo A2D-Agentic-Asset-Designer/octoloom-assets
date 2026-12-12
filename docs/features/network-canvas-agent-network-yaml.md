@@ -95,7 +95,7 @@
 - **Add menu with templates** (the *+* button): each component offers *Empty* or a ready-made entry: LLM providers (OpenAI, Azure OpenAI, Gemini, LLM through a gateway, Bedrock on v2), connections with a chosen authentication, reusable v2 policies, A2A 1.0 / 0.3.0 agents and HTTP / SSE MCP servers. Variables go into `exchange.json`; secrets have no default and are asked for at deploy time.
 - **Tool stack** on the left of the canvas: **+** Add, **Asset Palette**, **Auto layout** and **Minimize all**. Hover a button to see its name.
 - **Inspector** panel: identity, connections, interfaces (A2A card, skills), MCP tools, framework, tags, description, **policies** and a **connectivity test**. Drag its left edge to resize it.
-- **Connections and authentication:** the inspector of an agent, MCP server or LLM lists its connections with the full name and how each one authenticates (for example *OAuth 2.0 client credentials*, or *No authentication*). Authentication is set on the connection: click a row, or focus it and press <kbd>Enter</kbd>, to open it.
+- **Connections and authentication:** the inspector of an agent, MCP server or LLM lists its connections with the full name and how each one authenticates (for example *OAuth 2.0 client credentials*, or *No authentication*). Authentication is set on the connection: click a row, or focus it and press <kbd>Enter</kbd>, to open it. v2 LLM connections also offer *OAuth 2.0 JWT bearer (signed JWT)*: a signing key (keep it a secret variable) and an issuer, plus optional mode, token endpoint, audience, scope and lifetimes.
 - **Inline editing**: click a value with a dashed underline, or the pencil on a row, to edit it on the card. Examples: allowed MCP tools (multi-select read from Exchange or the live server), connection URL, LLM platform, broker loops and timeout.
 - **Dropdowns** in the inspector (setting types, platforms, protocols, …) open the same menu as the broker flow editor, with the current choice checked.
 - **Allowed tools** (v1): choose any number of tools of an MCP server with checkboxes. No selection means all tools are allowed.
@@ -205,7 +205,7 @@ The model provider and models brokers may use. The key comes from a connection s
 
 **Examples and details:**
 
-- OpenAI gpt-5-mini
+- OpenAI gpt-5.6-terra
 - Azure OpenAI deployment
 - Dashed tile: MuleSoft openai from Exchange, shared by every project that references it
 
@@ -225,6 +225,7 @@ Where and how the gateway reaches an agent, MCP server or LLM: URL, authenticati
 
 - ${refundAgent.url} with PII detection inbound
 - openai_connection with apiKey ${openai.apiKey}
+- v2 LLM connection with OAuth 2.0 JWT bearer: the gateway signs a JWT with signingKey (a secret variable such as ${openai.signingKey}) and issuer, and trades it at the token endpoint for an access token
 - MCP connection URL = server base without /mcp; Test connection calls exactly what the runtime calls
 
 ### Inspector
@@ -285,5 +286,5 @@ The validation findings of this file and the project checks across agent-network
 - Renaming a broker offers to rename its .agent file too
 - A flow path ends without a final reply: click Go to the final reply (done) to wire it (setting agentNetwork.flowCoach turns this suggestion off)
 - The broker flow checks what Agent Fabric rejects at build or deploy: one trigger per interface, no transition back to the trigger, every path ending in a completed, failed, canceled or rejected reply, empty prompts, unknown LLM settings and out-of-range temperature or top_p
-- Network checks: a broker card needs a description and unique skill ids; amazonSigv4 is for LLM connections only; a TLS context needs both name and group; OBJECT_STORE_DEFAULT_TTL_MS is at most 30 days
+- Network checks: a broker card needs a description and unique skill ids; amazonSigv4 and oauth2-jwt-bearer are for LLM connections only (oauth2-jwt-bearer needs signingKey and issuer, the key as a secret variable); a TLS context needs both name and group; OBJECT_STORE_DEFAULT_TTL_MS is at most 30 days
 - Deleting an agent or MCP server also removes the flow actions that called it and the variables only it used, in one Undo; a message says what went with it
