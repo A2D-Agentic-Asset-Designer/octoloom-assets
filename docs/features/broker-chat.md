@@ -65,6 +65,24 @@
 | <span class="ol-n">28</span> | **Trace of this reply on the left** | Trace of this reply on the left: every call, in order, with its duration (spans arrive about 20 s after the reply) |
 
 <figure markdown>
+![An LLM call at DEBUG: the messages sent and the answer](../assets/ui/chat-network-sequence-debug-light.webp#only-light){ loading=lazy }
+![An LLM call at DEBUG: the messages sent and the answer](../assets/ui/chat-network-sequence-debug-dark.webp#only-dark){ loading=lazy }
+<figcaption>An LLM call at DEBUG: the messages sent and the answer</figcaption>
+</figure>
+
+<figure markdown>
+![A tool call: the arguments the broker stored](../assets/ui/chat-network-sequence-stored-light.webp#only-light){ loading=lazy }
+![A tool call: the arguments the broker stored](../assets/ui/chat-network-sequence-stored-dark.webp#only-dark){ loading=lazy }
+<figcaption>A tool call: the arguments the broker stored</figcaption>
+</figure>
+
+<figure markdown>
+![An MCP call at INFO with Message Logging: logged by the gateway](../assets/ui/chat-network-sequence-gateway-light.webp#only-light){ loading=lazy }
+![An MCP call at INFO with Message Logging: logged by the gateway](../assets/ui/chat-network-sequence-gateway-dark.webp#only-dark){ loading=lazy }
+<figcaption>An MCP call at INFO with Message Logging: logged by the gateway</figcaption>
+</figure>
+
+<figure markdown>
 ![The chat in a narrow tab](../assets/ui/chat-narrow-light.webp#only-light){ loading=lazy }
 ![The chat in a narrow tab](../assets/ui/chat-narrow-dark.webp#only-dark){ loading=lazy }
 <figcaption>The chat in a narrow tab</figcaption>
@@ -102,7 +120,7 @@
     <figcaption>Span colours and legend</figcaption>
     </figure>
 
-4. Use **Authentication** if the broker needs credentials, **Share** to invite testers.
+4. On the **Network** tab, pick a call in the sequence to see its **Request** and **Response**: LLM calls when the broker runs at DEBUG, the arguments the broker stored for a tool call, and the bodies a Message Logging policy logged (*logged by the gateway*).
 
     <figure markdown>
     ![Authentication: user sign-in suggested by JWT Validation](../assets/ui/chat-auth-light.webp#only-light){ loading=lazy }
@@ -121,6 +139,8 @@
     ![Share: local portal](../assets/ui/chat-share-web-dark.webp#only-dark){ loading=lazy }
     <figcaption>Share: local portal</figcaption>
     </figure>
+
+5. Use **Authentication** if the broker needs credentials, **Share** to invite testers.
 
 ## In detail
 

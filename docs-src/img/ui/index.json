@@ -2128,6 +2128,27 @@
    "light"
   ]
  },
+ "chat-network-sequence-debug": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-network-sequence-stored": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-network-sequence-gateway": {
+  "size": "1500,900",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
  "qs-beginner-4": {
   "size": "1400,900",
   "themes": [
