@@ -22,6 +22,11 @@
 
     <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-data-flow.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-data-flow.mp4" aria-label="Data flow in the Tracer and the chat" style="width:100%;border-radius:8px"></video>
 
+!!! example "Watch: Request and response of every call"
+    Pick a call in the chat sequence to see what it sent and what came back: LLM calls at DEBUG, tool calls stored by the broker, and calls logged by the gateway.
+
+    <video controls playsinline preload="none" poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-request-response.png" src="https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/feat-tracer-request-response.mp4" aria-label="Request and response of every call" style="width:100%;border-radius:8px"></video>
+
 !!! example "Watch: Exploratory sessions"
     Share a broker with testers through A²D, collect ratings and comments, continue in the chat.
 
