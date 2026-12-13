@@ -140,12 +140,13 @@ VIDEO_TITLES = {
     'feat-network-dropdowns': ('Network canvas dropdowns', 'The inspector pickers as the same menus as the broker flow editor.'),
     'feat-chat-live-network': ('Live network and Replay', 'Watch which agent, tool and model runs while the broker answers, then play the last interaction again.'),
     'feat-tracer-data-flow': ('Data flow in the Tracer and the chat', 'The values one task carried on the Tracer graph, and which agent, tool or model got which value.'),
+    'feat-tracer-request-response': ('Request and response of every call', 'Pick a call in the chat sequence to see what it sent and what came back: LLM calls at DEBUG, tool calls stored by the broker, and calls logged by the gateway.'),
     'feat-llm-jwt-bearer': ('OAuth 2.0 JWT bearer for LLMs', 'A version 2 LLM connection that signs a JWT with your key and trades it for an access token: Signing key, Issuer, Mode and the optional claims.'),
 }
 # feature page slug -> the videos shown on it
 FEATURE_VIDEOS = {
     'governance-rulesets-for-brokers-agents-and-mcp-servers': ['governance'],
-    'broker-chat': ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'exploratory'],
+    'broker-chat': ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'feat-tracer-request-response', 'exploratory'],
     'agent-network-tracer': ['chat-traces-tracer', 'feat-tracer-data-flow'],
     'coverage-map': ['coverage-map'],
     'explain-anything': ['explain'],
@@ -191,7 +192,7 @@ def video(name, up, label):
 # the whole gallery on the root page and filtered subsets on the module / tutorial / template pages.
 VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow', 'feat-network-dropdowns', 'feat-llm-jwt-bearer']),
                  ('govern', 'Govern', ['governance', 'coverage-map']), ('deploy', 'Deploy and run', ['sidebar']),
-                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'exploratory']), ('help', 'Help', ['explain'])]
+                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'feat-tracer-request-response', 'exploratory']), ('help', 'Help', ['explain'])]
 TPL_KINDS = [('use-cases', 'Use cases', lambda t: t['category'] == 'usecase' and not t.get('mocked')),
              ('technical', 'Technical use cases', lambda t: t['category'] == 'technical'),
              ('fully-mocked', 'Fully mocked', lambda t: bool(t.get('mocked')))]
