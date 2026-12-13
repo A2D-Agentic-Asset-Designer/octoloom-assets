@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-12T17:29:12.514Z",
+  "refreshed": "2026-12-13T16:46:58.433Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,10 +9,10 @@
   },
   "totals": {
     "active": {
-      "day": 33,
-      "week": 79,
-      "month": 86,
-      "quarter": 86
+      "day": 34,
+      "week": 80,
+      "month": 87,
+      "quarter": 87
     },
     "events": {
       "build": 32,
@@ -110,6 +110,11 @@
       "machines": 2
     },
     {
+      "code": "AR",
+      "name": "Argentina",
+      "machines": 1
+    },
+    {
       "code": "CL",
       "name": "Chile",
       "machines": 1
@@ -160,7 +165,7 @@
     },
     {
       "region": "Latin America",
-      "machines": 5
+      "machines": 6
     },
     {
       "region": "Middle East & Africa",
@@ -170,7 +175,7 @@
   "versions": [
     {
       "version": "0.9.30",
-      "machines": 61
+      "machines": 62
     },
     {
       "version": "0.9.29",
@@ -189,25 +194,25 @@
       },
       {
         "os": "win",
-        "machines": 14
+        "machines": 15
       }
     ]
   },
   "features": [
     {
       "id": "agentNetwork.newProject",
-      "machines": 26,
-      "uses": 46
+      "machines": 27,
+      "uses": 47
     },
     {
       "id": "agentNetwork.connectAnypoint",
-      "machines": 22,
-      "uses": 29
+      "machines": 23,
+      "uses": 30
     },
     {
       "id": "agentNetwork.openVisual",
       "machines": 16,
-      "uses": 39
+      "uses": 40
     },
     {
       "id": "agentNetwork.quickStart",
@@ -235,6 +240,11 @@
       "uses": 12
     },
     {
+      "id": "agentNetwork.connectA2D",
+      "machines": 10,
+      "uses": 10
+    },
+    {
       "id": "agentNetwork.runLocal",
       "machines": 10,
       "uses": 14
@@ -248,11 +258,6 @@
       "id": "agentNetwork.build",
       "machines": 9,
       "uses": 15
-    },
-    {
-      "id": "agentNetwork.connectA2D",
-      "machines": 9,
-      "uses": 9
     },
     {
       "id": "agentNetwork.undeploy",
@@ -338,18 +343,18 @@
   "featureAreas": [
     {
       "area": "Start & projects",
-      "machines": 37,
-      "uses": 118
+      "machines": 38,
+      "uses": 119
     },
     {
       "area": "Connections",
-      "machines": 23,
-      "uses": 54
+      "machines": 24,
+      "uses": 56
     },
     {
       "area": "Design",
       "machines": 22,
-      "uses": 54
+      "uses": 55
     },
     {
       "area": "Publish & deploy",
@@ -473,7 +478,7 @@
     "governance": null
   },
   "connections": {
-    "machines": 86,
+    "machines": 87,
     "anypoint": 34,
     "a2d": 23,
     "p4a": 13,
@@ -496,7 +501,7 @@
     },
     {
       "week": "2026-12-07",
-      "active": 78,
+      "active": 80,
       "build": 15,
       "deploy": 50,
       "create": 32
