@@ -26,6 +26,7 @@ RAW = 'https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-ass
 BLOB = 'https://github.com/A2D-Agentic-Asset-Designer/octoloom-assets/blob/main'
 TREE = 'https://github.com/A2D-Agentic-Asset-Designer/octoloom-assets/tree/main'
 SITE = 'https://a2d-agentic-asset-designer.github.io/octoloom-assets/'
+PUBLIC = 'https://octoloom.a2d-ai.com/'   # the public domain, for link previews (og:url / og:image, octoloom#514)
 MARKET = 'https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom'
 
 README = open(os.path.join(REPO, 'README.md')).read()
@@ -289,7 +290,12 @@ def gallery_html(items, rel, search=False):
 
 
 def gpage(rel, pill, title, lede, items, search=False, groups=None):
-    md = [f'<span class="ol-pill">{pill}</span>', '', f'# {title}', '', f'<p class="lede">{lede}</p>', '']
+    first = (items or [None])[0] if not groups else next((gi[0] for _, gi in groups if gi), None)
+    fm = []
+    if first:   # link preview (octoloom#514): the page's first video poster and its lede
+        img = vsrc(first['name'], PUBLIC, 'png')   # remote: its videos repo; local: PUBLIC + assets/videos/
+        fm = ['---', f'image: "{img}"', 'description: "' + re.sub(r'<[^>]+>', '', lede).replace('"', "'") + '"', '---', '']
+    md = fm + [f'<span class="ol-pill">{pill}</span>', '', f'# {title}', '', f'<p class="lede">{lede}</p>', '']
     if groups:
         for gt, gi in groups:
             if gi: md += [f'## {gt}', '', gallery_html(gi, rel, search=False), '']
@@ -1151,6 +1157,7 @@ def main():
     for rel, tmp in keep.items():
         shutil.move(tmp, os.path.join(DOCS, rel))
     shutil.copy(os.path.join(REPO, 'media', 'octoloom.png'), os.path.join(DOCS, 'assets', 'loomi.png'))
+    shutil.copy(os.path.join(HERE, 'social.png'), os.path.join(DOCS, 'assets', 'social.png'))   # link-preview card (octoloom#514)
     shutil.copy(os.path.join(HERE, 'extra.css'), os.path.join(DOCS, 'assets', 'extra.css'))
     shutil.copy(os.path.join(HERE, 'marketplace.js'), os.path.join(DOCS, 'assets', 'marketplace.js'))
     shutil.copy(os.path.join(HERE, 'usage.js'), os.path.join(DOCS, 'assets', 'usage.js'))
@@ -1242,6 +1249,7 @@ extra:
   version: "{version}"
   installs: "{MK['installs']:,}"
   marketplace: {MARKET}
+  public: {PUBLIC}
   social:
     - icon: material/microsoft-visual-studio-code
       link: {MARKET}

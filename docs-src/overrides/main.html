@@ -4,3 +4,23 @@
 <a href="{{ config.extra.marketplace }}">Install from the VS Code Marketplace</a> ·
 <span class="ol-installs" data-fallback="{{ config.extra.installs }}">{{ config.extra.installs }}</span> installs · <a href="{{ config.site_url }}version/">What&#39;s new</a></div>
 {% endblock %}
+{% block extrahead %}
+{{ super() }}
+{#- Link previews for Slack and social media (octoloom#514): per page `image` / `description` front matter, else the site card -#}
+{%- set ol_pub = config.extra.public -%}
+{%- set ol_title = (page.meta.title if page and page.meta and page.meta.title else (page.title ~ ' - ' ~ config.site_name if page and page.title and page.url != '' else config.site_name)) | striptags -%}
+{%- set ol_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) | striptags -%}
+{%- set ol_img = page.meta.image if page and page.meta and page.meta.image else ol_pub ~ 'assets/social.png' -%}
+{%- set ol_url = ol_pub ~ (page.url if page else '') -%}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.site_name }}">
+<meta property="og:title" content="{{ ol_title }}">
+<meta property="og:description" content="{{ ol_desc }}">
+<meta property="og:url" content="{{ ol_url }}">
+<meta property="og:image" content="{{ ol_img }}">
+<meta property="og:image:alt" content="{{ ol_title }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ol_title }}">
+<meta name="twitter:description" content="{{ ol_desc }}">
+<meta name="twitter:image" content="{{ ol_img }}">
+{% endblock %}
