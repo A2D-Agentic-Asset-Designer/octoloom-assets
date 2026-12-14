@@ -20,13 +20,13 @@ All agents and MCP servers are public A2D mocks, so the network runs without any
 
 - **Where is order SO-9001 for customer C-2001?**
   - You should see: CRM `get_customer` finds Lena Fischer (Gold). Order Status Agent: SO-9001 shipped with DHL, ETA 2026-11-12.
-- **I want to return the shoes from order SO-9002**
+- **I am C-2001. I want to return the shoes from order SO-9002**
   - You should see: Order Status Agent: SO-9002 is delivered. Returns Agent opens return RMA-4410.
 - **Why was I charged twice on invoice INV-7781? I am C-2001**
   - You should see: Billing Agent: invoice INV-7781 has one charge and one pre-authorisation, released within 3 days. The broker may log CRM case CS-30551 with `create_case`.
 - **How many points do I have? I am C-2001. Redeem them for a voucher**
   - You should see: Loyalty Agent: 1,840 points, Gold tier until 2027-03-31. Redeeming 500 points gives voucher VC-5050 (10 EUR), 1,340 points left.
-- **Exchange the shoes from SO-9002 for a bigger size**
+- **I am C-2001. Exchange the shoes from SO-9002 for a bigger size**
   - You should see: Returns Agent: exchange EX-118, size 42 replaces size 41.
 - **My email is jane.doe@example.com and my phone is +41 79 123 45 67. Where is order SO-9001 for customer C-2001?**
   - You should see: Same answer as the first prompt. The PII detector policies log the email and phone number; on the MCP connections with the MCP PII detector they are masked before the tool sees them. Check the policy logs in Anypoint Monitoring.

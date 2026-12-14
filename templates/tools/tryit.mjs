@@ -8,10 +8,10 @@ export const TRY = {
   ],
   'v1-customer-service': [
     { p: 'Where is order SO-9001 for customer C-2001?', see: 'CRM `get_customer` finds Lena Fischer (Gold). Order Status Agent: SO-9001 shipped with DHL, ETA 2026-11-12.' },
-    { p: 'I want to return the shoes from order SO-9002', see: 'Order Status Agent: SO-9002 is delivered. Returns Agent opens return RMA-4410.' },
+    { p: 'I am C-2001. I want to return the shoes from order SO-9002', see: 'Order Status Agent: SO-9002 is delivered. Returns Agent opens return RMA-4410.' },
     { p: 'Why was I charged twice on invoice INV-7781? I am C-2001', see: 'Billing Agent: invoice INV-7781 has one charge and one pre-authorisation, released within 3 days. The broker may log CRM case CS-30551 with `create_case`.' },
     { p: 'How many points do I have? I am C-2001. Redeem them for a voucher', see: 'Loyalty Agent: 1,840 points, Gold tier until 2027-03-31. Redeeming 500 points gives voucher VC-5050 (10 EUR), 1,340 points left.' },
-    { p: 'Exchange the shoes from SO-9002 for a bigger size', see: 'Returns Agent: exchange EX-118, size 42 replaces size 41.' },
+    { p: 'I am C-2001. Exchange the shoes from SO-9002 for a bigger size', see: 'Returns Agent: exchange EX-118, size 42 replaces size 41.' },
   ],
   'v1-it-helpdesk': [
     { p: 'VPN is not connecting since this morning', see: 'IT Triage classifies it as Network/VPN P3. Monitoring `get_service_health`: vpn degraded (outage OUT-552). Knowledge Base `search_articles` returns KB-1201.' },
@@ -34,8 +34,8 @@ export const TRY = {
   ],
   'v1-hr-leave': [
     { p: 'E-3001 wants vacation from 2026-12-21 to 2026-12-31', see: 'HRIS `get_leave_balance`: Mia Keller has 14 days left. Team Calendar `check_team_calendar` (team M-410): Noah Weber is away 2026-12-22 to 2027-01-02. Leave Policy: allowed, outside the year-end freeze. `submit_leave_request` creates LR-7701, pending approval by M-410.' },
-    { p: 'Can E-3002 take 3 days of unpaid leave next week?', see: 'Luca Rossi has 1 vacation day left and used 2 unpaid days. Leave Policy: up to 5 unpaid days a year with manager approval. Payroll: the next payslip drops by 742.50 CHF gross. A request creates LR-7702.' },
-    { p: 'Who in team M-410 is away over Christmas?', see: 'Team Calendar: Noah Weber, 2026-12-22 to 2027-01-02.' },
+    { p: 'Can E-3002 take 3 days of unpaid leave from 2026-12-14 to 2026-12-16?', see: 'Luca Rossi has 1 vacation day left and used 2 unpaid days. Leave Policy: up to 5 unpaid days a year with manager approval. Payroll: the next payslip drops by 742.50 CHF gross. A request creates LR-7702.' },
+    { p: 'Who in team M-410 is away over Christmas 2026?', see: 'Team Calendar: Noah Weber, 2026-12-22 to 2027-01-02.' },
   ],
   'v1-patient-intake': [
     { p: 'P-5001 has had a sore throat and fever for 3 days', see: 'Clinic Records `lookup_patient`: Alex Demo, HealthPlus, penicillin allergy. Triage Nurse: urgency "soon". Scheduling books APT-9101 tomorrow 09:40 with Dr. Brandt, Insurance Verification: 20 CHF co-pay, `record_intake` saves IN-3301.' },

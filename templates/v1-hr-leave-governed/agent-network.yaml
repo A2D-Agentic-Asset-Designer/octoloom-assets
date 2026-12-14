@@ -27,7 +27,7 @@ brokers:
             - leave
           examples:
             - E-3001 wants vacation from 2026-12-21 to 2026-12-31
-            - Can E-3002 take 3 days of unpaid leave next week?
+            - Can E-3002 take 3 days of unpaid leave from 2026-12-14 to 2026-12-16?
     spec:
       llm:
         ref:

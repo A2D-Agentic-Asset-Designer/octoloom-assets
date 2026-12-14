@@ -327,7 +327,7 @@ export const USECASES = [
       'Check the team calendar with check_team_calendar; warn when more than one team member is already away.',
       'Submit the request with submit_leave_request only when the balance is enough and the policy agent agrees.',
       'Ask the Payroll agent about pay impact only for unpaid leave. Finish with the request id and its status.',
-    ], skills: [sk('request-leave', 'Request Leave', 'Check and submit a time-off request.', ['E-3001 wants vacation from 2026-12-21 to 2026-12-31', 'Can E-3002 take 3 days of unpaid leave next week?'], ['hr', 'leave'])] },
+    ], skills: [sk('request-leave', 'Request Leave', 'Check and submit a time-off request.', ['E-3001 wants vacation from 2026-12-21 to 2026-12-31', 'Can E-3002 take 3 days of unpaid leave from 2026-12-14 to 2026-12-16?'], ['hr', 'leave'])] },
     agents: [
       { key: 'leave-policy-agent', name: 'Leave Policy Agent', platform: 'AgentForce', proto: '0.3.0', description: 'Knows the leave policy: notice periods, blackout dates and limits.',
         skills: [sk('check-leave-policy', 'Check Leave Policy', 'Say whether a leave request follows the policy.', ['Is 10 days of vacation in December allowed?'], ['policy'])],
