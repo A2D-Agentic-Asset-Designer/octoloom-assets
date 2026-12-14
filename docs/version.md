@@ -8,7 +8,7 @@
 
 Everyone who suggested or built a change. A change counts for the person who filed the request and for the person who implemented it; a change without a request is credited to its implementer.
 
-[Amir Khan](https://github.com/amirkhan-ak-sf) · [Gabriel Bustos Sölch](https://github.com/gabrielmule) · [George Jeffcock](https://github.com/jeffcock) · [Tommaso Bolis](https://github.com/tommasobolis) · [Burak Tas](https://github.com/burak-tas) · [Aleksandra Zieminska](https://github.com/olazieminska)
+[Amir Khan](https://github.com/amirkhan-ak-sf) · [Gabriel Bustos Sölch](https://github.com/gabrielmule) · [George Jeffcock](https://github.com/jeffcock) · [Tommaso Bolis](https://github.com/tommasobolis) · [Burak Tas](https://github.com/burak-tas) · [Aleksandra Zieminska](https://github.com/olazieminska) · [Bruno R Neves](https://github.com/brunorneves)
 
 ## 0.9.31
 
@@ -298,7 +298,7 @@ Everyone who suggested or built a change. A change counts for the person who fil
 
 - **Chat: working, not stuck**. While a broker works on a message, its bubble says so in plain words (*Sending your message…*, *Got your request. Getting started…*, *Working on it…*) with the seconds so far, and after 10 s *Still working, not stuck* (a broker that sends no step messages is said to answer in one go). v2 brokers (A2A 1.0) stream their status updates (`SendStreamingMessage`), and each one is listed with its time, the state in plain words and the broker's own message. A **Live** button left of Send turns the stream on or off (kept per machine); a broker that doesn't stream falls back to the normal send. v1 brokers (A2A 0.3) can't stream or be asked for their task, so they get the time-based progress.
 
-    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf), [Bruno R Neves](https://github.com/brunorneves)</span>
 
 - **A²D LLM mocks in the Asset Palette**. The A²D tab has an **LLMs** filter with the LLM mocks of your A²D environment (OpenAI, Azure OpenAI, Bedrock OpenAI, Gemini). Dropping one on a broker adds a project LLM (v2 `registry.llms`, v1 `llmProviders`) and a connection to the mock URL with a placeholder key, and switches the broker to the first model of the mock. No Exchange dependency is added, and Problems doesn't ask for one.
 

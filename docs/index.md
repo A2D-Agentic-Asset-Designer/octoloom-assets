@@ -29,7 +29,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 [Features](features/index.md){ .md-button }
 [Agent Networks](networks/index.md){ .md-button }
 
-<div class="ol-hero-video" markdown="0"><a class="ol-vg-card" href="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" data-poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" data-title="Why does your organization need Agent Fabric + Octoloom?" aria-label="Play: Why does your organization need Agent Fabric + Octoloom?"><img src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" alt=""><span class="ol-vg-play" aria-hidden="true"></span><span class="ol-vg-dur">2:41</span></a><div class="ol-hero-video-text"><h2 class="ol-starter">Why does your organization need Agent Fabric + Octoloom?</h2><p>Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.</p><p><a href="video-gallery/">More in the Video Gallery</a></p></div></div>
+<div class="ol-hero-video" markdown="0"><a class="ol-vg-card" href="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.mp4" data-poster="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" data-title="Why does your organization need Agent Fabric + Octoloom?" aria-label="Play: Why does your organization need Agent Fabric + Octoloom?"><img src="https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png" alt=""><span class="ol-vg-play" aria-hidden="true"></span><span class="ol-vg-dur">2:41</span></a><div class="ol-hero-video-text"><h2 class="ol-starter">Why does your organization need Agent Fabric + Octoloom?</h2><p>Agentforce, Copilot Studio and LangChain agents plus FastMCP servers, found by the Agent Scanners and orchestrated in one network.</p><p><a href="video-gallery/">More in the Video Gallery</a> · <a href="video-gallery/office-wars/">Office Wars</a></p></div></div>
 
 </div>
 
@@ -129,6 +129,12 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
     ---
 
     Ready-to-run agent networks: use cases, governed, secured, fully mocked and Informatica IDMC.
+
+-   :material-movie-open: **[Office Wars](video-gallery/office-wars.md)**
+
+    ---
+
+    Shadow AI has taken over the office: a series of 35-second shorts on finding, registering and governing your agents.
 
 -   :material-lifebuoy: **Help: [Tips](networks/v2/tips.md) · [Troubleshooting](networks/v2/troubleshooting.md)**
 

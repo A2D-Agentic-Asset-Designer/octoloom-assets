@@ -98,6 +98,7 @@ nav:
       - "All videos": video-gallery/index.md
       - "Product tour": video-gallery/product-tour.md
       - "What's New": video-gallery/whats-new.md
+      - "Office Wars": video-gallery/office-wars.md
       - "Modules":
           - "All modules": video-gallery/modules.md
           - "Start": video-gallery/module-start.md
