@@ -388,6 +388,72 @@
    "dir": "feat",
    "dur": 309.4,
    "mb": 12.7
+  },
+  "office-wars-coffee-machine": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 6.7
+  },
+  "office-wars-enterprise-governance": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 9.0
+  },
+  "office-wars-governance": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 7.9
+  },
+  "office-wars-governed-agents": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 9.9
+  },
+  "office-wars-hidden-offices": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 7.7
+  },
+  "office-wars-hidden-tools-and-agents": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 10.3
+  },
+  "office-wars-not-enough-munition": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 11.1
+  },
+  "office-wars-operation-octo-control": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 9.2
+  },
+  "office-wars-policy-violation": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 9.1
+  },
+  "office-wars-register-your-agents": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 10.9
+  },
+  "office-wars-trailer": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/tut/",
+   "dir": "ow",
+   "dur": 35.0,
+   "mb": 13.6
   }
  }
 }

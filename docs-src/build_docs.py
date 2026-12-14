@@ -115,6 +115,22 @@ CTL_DESC = {
 }
 
 
+# Office Wars (octoloom#513): a series of 35-second shorts, in its own videos repo (octoloom-office-wars, ow/), trailer first
+OFFICE_WARS = [
+    ('office-wars-trailer', 'Trailer', 'Shadow AI has taken over the office. The Octoloom squad moves in.'),
+    ('office-wars-hidden-offices', 'Hidden Offices', 'Whole floors of agents nobody has registered.'),
+    ('office-wars-hidden-tools-and-agents', 'Hidden Tools and Agents', 'Agents and tools running where no one can see them.'),
+    ('office-wars-register-your-agents', 'Register your agents', 'Find them, register them, bring them into one network.'),
+    ('office-wars-coffee-machine', 'Coffee Machine', 'Even the coffee machine runs an agent now.'),
+    ('office-wars-not-enough-munition', 'Not enough munition', 'Fighting shadow AI one agent at a time does not scale.'),
+    ('office-wars-policy-violation', 'Policy Violation', 'An agent breaks the rules, and the policies catch it.'),
+    ('office-wars-governance', 'Governance', 'Rulesets keep every agent in line.'),
+    ('office-wars-governed-agents', 'Governed Agents', 'Agents with policies, authentication and governance on.'),
+    ('office-wars-enterprise-governance', 'Enterprise Governance', 'One governed agent network for the whole company.'),
+    ('office-wars-operation-octo-control', 'Operation Octo Control', 'The final level: every agent found, governed and traced.'),
+]
+
+
 # Videos (octoloom#396): every video lives in octoloom-videos (tut/ tutorials, feat/ feature videos), listed in remote_videos.json;
 # docs-src/videos is only a fallback for a video not published there yet (<name>.mp4 + <name>.png poster).
 VIDS = os.path.join(HERE, 'videos')
@@ -228,6 +244,9 @@ def gallery_items():
         v = n[len('whats-new-'):]
         items.append(dict(name=n, title=f"What's New in {v}", text=f'The new and changed features of Octoloom {v}, shown live in the UI.',
                           tags=['Product tour', "What's New"], groups=['product', 'whatsnew'], links=[('Version history', 'version.md')]))
+    for n, t, d in OFFICE_WARS:
+        if has_video(n):
+            items.append(dict(name=n, title=f'Office Wars: {t}', text=d, tags=['Office Wars'], groups=['officewars'], links=[]))
     for mid, mt, names in VIDEO_MODULES:
         for n in names:
             if not has_video(n): continue
@@ -292,6 +311,10 @@ def video_gallery():
         nav.append(('Product tour', gpage('video-gallery/product-tour.md', 'Video Gallery', 'Product tour', 'Octoloom in one tour.', sel('product'))))
     if sel('whatsnew'):
         nav.append(("What's New", gpage('video-gallery/whats-new.md', 'Video Gallery', "What's New", 'One narrated video per release: its new and changed features, shown live in Octoloom. Newest first.', sel('whatsnew'))))
+    if sel('officewars'):
+        nav.append(('Office Wars', gpage('video-gallery/office-wars.md', 'Video Gallery', 'Office Wars',
+                    '<strong>Shadow AI has taken over the office.</strong> A series of 35-second shorts: the Octoloom squad finds the hidden agents, '
+                    'registers them and brings them under Agent Fabric governance. Start with the trailer.', sel('officewars'))))
     mods = []
     for mid, mt, _ in VIDEO_MODULES:
         if sel('module:' + mid):
@@ -512,7 +535,7 @@ def home(version):
                 f'data-title="{html.escape(t)}" aria-label="Play: {html.escape(t)}"><img src="{vsrc("starter", "", "png")}" alt="">'
                 f'<span class="ol-vg-play" aria-hidden="true"></span>' + (f'<span class="ol-vg-dur">{du}</span>' if du else '') +
                 f'</a><div class="ol-hero-video-text"><h2 class="ol-starter">{html.escape(t)}</h2><p>{html.escape(d)}</p>'
-                f'<p><a href="video-gallery/">More in the Video Gallery</a></p></div></div>\n\n')
+                f'<p><a href="video-gallery/">More in the Video Gallery</a> · <a href="video-gallery/office-wars/">Office Wars</a></p></div></div>\n\n')
     starter_block = starter_card() if has_video('starter') else ''
     return f'''---
 hide:
@@ -590,6 +613,12 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
     ---
 
     Ready-to-run agent networks: use cases, governed, secured, fully mocked and Informatica IDMC.
+
+-   :material-movie-open: **[Office Wars](video-gallery/office-wars.md)**
+
+    ---
+
+    Shadow AI has taken over the office: a series of 35-second shorts on finding, registering and governing your agents.
 
 -   :material-lifebuoy: **Help: [Tips](networks/v2/tips.md) · [Troubleshooting](networks/v2/troubleshooting.md)**
 

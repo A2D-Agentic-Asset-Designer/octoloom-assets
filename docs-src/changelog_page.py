@@ -7,7 +7,9 @@ import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'contributors.json')
-NAMES = {'amirkhan-ak-sf': 'Amir Khan', 'jeffcock': 'George Jeffcock', 'burak-tas': 'Burak Tas', 'tommasobolis': 'Tommaso Bolis', 'gabrielmule': 'Gabriel Bustos Sölch', 'olazieminska': 'Aleksandra Zieminska'}
+NAMES = {'amirkhan-ak-sf': 'Amir Khan', 'jeffcock': 'George Jeffcock', 'burak-tas': 'Burak Tas', 'tommasobolis': 'Tommaso Bolis', 'gabrielmule': 'Gabriel Bustos Sölch', 'olazieminska': 'Aleksandra Zieminska', 'brunorneves': 'Bruno R Neves'}
+# People credited by name only in released CHANGELOG sections (left as they are): name -> GitHub login
+PLAIN = {'Bruno R Neves': 'brunorneves'}
 EARLY = ['gabrielmule', 'amirkhan-ak-sf']  # every change before 0.7.0
 
 
@@ -60,6 +62,8 @@ def contributors(text, cache):
             if l and l not in BOTS and l not in logins: logins.append(l)
     for l in re.findall(r'https://github\.com/([A-Za-z0-9-]+)\)', text):
         if l in NAMES and l not in logins: logins.append(l)
+    for name, l in PLAIN.items():
+        if name in text and l not in logins: logins.append(l)
     return logins or [DEFAULT]
 
 
