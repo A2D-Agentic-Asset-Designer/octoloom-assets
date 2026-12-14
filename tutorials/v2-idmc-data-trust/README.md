@@ -376,6 +376,7 @@ Run **Validate** from the canvas CLI menu and fix anything in the Problems bar. 
 ## Next
 
 - Previous: [Supply Chain Disruption: secured](../v2-supply-chain-secured/README.md)
+- Next: [Flight Rebooking (fully mocked): governed](../v2-flight-rebooking-governed/README.md)
 - [All tutorials](../README.md)
 
 ---

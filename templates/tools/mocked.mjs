@@ -241,6 +241,138 @@ export const MOCKED_USECASES = [
       ],
     },
   },
+  // ── Release 0.9.31 templates (octoloom#501): they use the release's new capabilities. ──
+  {
+    id: 'v2-flight-rebooking', version: 'v2', mocked: true, variants: ['plain', 'governed'],
+    title: 'Flight Rebooking (fully mocked)',
+    summary: `Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. ${MOCK_NOTE}`,
+    broker: { key: 'rebooking_broker', name: 'Rebooking Broker', skills: [sk('handle-disruption', 'Handle a Disruption', 'Rebook or compensate a disrupted flight booking.', ['My flight BK-7001 was cancelled, please rebook me', 'Is BK-7004 on time?'], ['travel', 'rebooking'])] },
+    agents: [
+      { key: 'rebooking_agent', name: 'Rebooking Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Issues new tickets on a held seat.', skills: [sk('rebook-passenger', 'Rebook Passenger', 'Issue a new ticket on a held seat.', ['Rebook BK-7001 on the held seat'], ['rebooking'])],
+        replies: [['BK-7001', 'New ticket TK-7001-R issued on LX 320 tomorrow 09:40, seat 14C. A hotel voucher for tonight is in your app.'], ['BK-7002', 'New ticket TK-7002-R issued on LX 1612 today 19:05, seat 2A, with lounge access while you wait.']], fallback: 'New ticket issued.' },
+      { key: 'compensation_agent', name: 'Compensation Agent', platform: 'AgentForce', proto: '1.0', description: 'Grants vouchers and compensation for delays.', skills: [sk('compensate-delay', 'Compensate Delay', 'Grant a voucher or compensation for a delay.', ['Compensate the delay of BK-7003'], ['compensation'])],
+        replies: [['BK-7003', 'Meal voucher MV-7003 (15.00 EUR) is in your app. Cash compensation starts at a 3-hour delay.']], fallback: 'Voucher granted.' },
+      { key: 'notify_agent', name: 'Traveller Notification Agent', platform: 'Vertex', proto: '1.0', description: 'Sends the new itinerary by SMS and email.', skills: [sk('send-itinerary', 'Send Itinerary', 'Send the new itinerary to the traveller.', ['Send the itinerary of BK-7001'], ['notify'])],
+        replies: [['BK-7001', 'Itinerary for BK-7001 sent by SMS and email.'], ['BK-7002', 'Itinerary for BK-7002 sent by SMS and email.']], fallback: 'Itinerary sent.' },
+    ],
+    mcps: [
+      { key: 'flight_ops_mcp', name: 'Flight Operations MCP', description: 'Live flight status per booking.', tools: [
+        tool('get_flight_status', 'Get the flight status and the member tier of a booking.', { booking_ref: ['string', 'Booking reference, e.g. BK-7001'] },
+          [['booking_ref', 'BK-7001', { booking_ref: 'BK-7001', flight: 'LX 318', status: 'cancelled', reason: 'crew shortage', tier: 'standard' }],
+           ['booking_ref', 'BK-7002', { booking_ref: 'BK-7002', flight: 'LX 1610', status: 'delayed', delay_minutes: 180, tier: 'gold' }],
+           ['booking_ref', 'BK-7003', { booking_ref: 'BK-7003', flight: 'LX 1072', status: 'delayed', delay_minutes: 95, tier: 'standard' }],
+           ['booking_ref', 'BK-7004', { booking_ref: 'BK-7004', flight: 'LX 2804', status: 'on_time', gate: 'B34', boarding: '16:25', tier: 'silver' }]], { status: 'unknown', reason: 'booking not found' }),
+      ] },
+      { key: 'seats_mcp', name: 'Seat Inventory MCP', description: 'Holds seats on alternative flights.', tools: [
+        tool('hold_alternative', 'Hold a seat on the next alternative flight for a booking.', { booking_ref: ['string', 'Booking reference'], tier: ['string', 'Member tier: gold, silver or standard'] },
+          [['booking_ref', 'BK-7001', { hold: 'HD-7001', flight: 'LX 320', departs: '09:40 tomorrow', seat: '14C' }], ['booking_ref', 'BK-7002', { hold: 'HD-7002', flight: 'LX 1612', departs: '19:05 today', seat: '2A' }]], { hold: 'none', reason: 'no seat available' }, ['booking_ref', 'tier']),
+      ] },
+    ],
+    llm: {
+      hint: 'This fully mocked rebooking desk answers the README prompts: BK-7001 (cancelled), BK-7002 (long delay, Gold), BK-7003 (delay) and BK-7004 (on time).',
+      gen: { field: 'booking_ref', cases: [['BK-7001', { booking_ref: 'BK-7001', request: 'rebook a cancelled flight' }], ['BK-7002', { booking_ref: 'BK-7002', request: 'flight delayed by three hours' }], ['BK-7003', { booking_ref: 'BK-7003', request: 'what do I get for the delay' }], ['BK-7004', { booking_ref: 'BK-7004', request: 'is the flight on time' }]], fallback: { booking_ref: 'UNKNOWN', request: 'unknown' } },
+      gates: [{ field: 'status', action: 'get_flight_status', cases: [
+        ['BK-7001', { booking_ref: 'BK-7001' }, { status: 'cancelled', tier: 'standard', detail: '{{last_tool_output.content.flight}} is cancelled: {{last_tool_output.content.reason}}' }],
+        ['BK-7002', { booking_ref: 'BK-7002' }, { status: 'delayed', tier: 'gold', detail: '{{last_tool_output.content.flight}} is delayed by {{last_tool_output.content.delay_minutes}} minutes' }],
+        ['BK-7003', { booking_ref: 'BK-7003' }, { status: 'delayed', tier: 'standard', detail: '{{last_tool_output.content.flight}} is delayed by {{last_tool_output.content.delay_minutes}} minutes' }],
+        ['BK-7004', { booking_ref: 'BK-7004' }, { status: 'on_time', tier: 'silver', detail: '{{last_tool_output.content.flight}} is on time, gate {{last_tool_output.content.gate}}, boarding {{last_tool_output.content.boarding}}' }],
+      ], fallback: { status: 'on_time', tier: 'standard', detail: 'booking not found' } }],
+      agents: [
+        { action: 'rebooking_agent', cases: [['BK-7001', 'Issue a new ticket for BK-7001 on the held seat'], ['BK-7002', 'Issue a new ticket for BK-7002 on the held seat']] },
+        { action: 'notify_agent', cases: [['BK-7001', 'Send the new itinerary of BK-7001'], ['BK-7002', 'Send the new itinerary of BK-7002']] },
+        { action: 'compensation_agent', cases: [['BK-7003', 'Compensate the delay of BK-7003 (95 minutes)']] },
+      ],
+    },
+  },
+  {
+    id: 'v2-card-dispute', version: 'v2', mocked: true, variants: ['plain', 'secured'],
+    title: 'Card Dispute (fully mocked)',
+    summary: `Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. ${MOCK_NOTE}`,
+    broker: { key: 'dispute_broker', name: 'Dispute Broker', skills: [sk('dispute-payment', 'Dispute a Payment', 'Dispute a card payment.', ["I don't recognise transaction TX-9001", 'My order TX-9004 never arrived'], ['banking', 'dispute'])] },
+    agents: [
+      { key: 'fraud_agent', name: 'Fraud Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Opens fraud cases and orders replacement cards.', skills: [sk('open-fraud-case', 'Open Fraud Case', 'Open a fraud case for an unknown payment.', ['Open a fraud case for TX-9001'], ['fraud'])],
+        replies: [['TX-9001', 'Fraud case FR-9001 opened; a replacement card arrives in 3 working days and the 249.00 EUR are credited while we investigate.']], fallback: 'Fraud case opened.' },
+      { key: 'merchant_agent', name: 'Merchant Disputes Agent', platform: 'AgentForce', proto: '1.0', description: 'Raises disputes with the merchant.', skills: [sk('raise-dispute', 'Raise Dispute', 'Raise a dispute with the merchant.', ['Raise a dispute for TX-9004'], ['merchant'])],
+        replies: [['TX-9004', 'Dispute MD-9004 raised with Nordic Home Store; the merchant answers within 10 days, then the 1,180.00 EUR are credited if the parcel is not delivered.']], fallback: 'Dispute raised with the merchant.' },
+    ],
+    mcps: [
+      { key: 'transactions_mcp', name: 'Card Transactions MCP', description: 'Card payments and customer segment.', tools: [
+        tool('get_transaction', 'Get a card payment by transaction id.', { txn_id: ['string', 'Transaction id, e.g. TX-9001'] },
+          [['txn_id', 'TX-9001', { txn_id: 'TX-9001', merchant: 'GAMESTREAM*ONLINE', amount_eur: 249.0, segment: 'standard', card: 'ending 4421' }],
+           ['txn_id', 'TX-9002', { txn_id: 'TX-9002', merchant: 'Cafe Lumen', amount_eur: 12.4, charged_eur: 24.8, segment: 'standard' }],
+           ['txn_id', 'TX-9003', { txn_id: 'TX-9003', merchant: 'Alpine Rail', amount_eur: 480.0, charged_eur: 960.0, segment: 'premium' }],
+           ['txn_id', 'TX-9004', { txn_id: 'TX-9004', merchant: 'Nordic Home Store', amount_eur: 1180.0, segment: 'standard' }]], { error: 'transaction not found' }),
+      ] },
+      { key: 'cards_mcp', name: 'Card Services MCP', description: 'Blocks cards and books credits.', tools: [
+        tool('block_card', 'Block the card of a transaction and order a replacement.', { txn_id: ['string', 'Transaction id'] }, [['txn_id', 'TX-9001', { blocked: true, card: 'ending 4421', replacement: 'RC-4421' }]], { blocked: false }),
+        tool('issue_credit', 'Book an instant credit for a disputed payment.', { txn_id: ['string', 'Transaction id'], reason: ['string', 'Dispute reason'] }, [['txn_id', 'TX-9002', { credit: 'CR-9002', amount_eur: 12.4 }], ['txn_id', 'TX-9003', { credit: 'CR-9003', amount_eur: 480.0 }]], { credit: 'none' }, ['txn_id', 'reason']),
+      ] },
+    ],
+    llm: {
+      hint: 'This fully mocked dispute desk answers the README prompts: TX-9001 (unknown payment), TX-9002 and TX-9003 (wrong amount) and TX-9004 (not received).',
+      gen: { field: 'txn_id', cases: [['TX-9001', { txn_id: 'TX-9001', reason: 'not_recognised' }], ['TX-9002', { txn_id: 'TX-9002', reason: 'wrong_amount' }], ['TX-9003', { txn_id: 'TX-9003', reason: 'wrong_amount' }], ['TX-9004', { txn_id: 'TX-9004', reason: 'not_received' }]], fallback: { txn_id: 'UNKNOWN', reason: 'not_received' } },
+      gates: [{ field: 'amount_band', action: 'get_transaction', cases: [
+        ['TX-9001', { txn_id: 'TX-9001' }, { amount_band: 'large', segment: 'standard', detail: '{{last_tool_output.content.amount_eur}} EUR at {{last_tool_output.content.merchant}}' }],
+        ['TX-9002', { txn_id: 'TX-9002' }, { amount_band: 'small', segment: 'standard', detail: 'charged {{last_tool_output.content.charged_eur}} EUR instead of {{last_tool_output.content.amount_eur}} EUR at {{last_tool_output.content.merchant}}' }],
+        ['TX-9003', { txn_id: 'TX-9003' }, { amount_band: 'large', segment: 'premium', detail: 'charged {{last_tool_output.content.charged_eur}} EUR instead of {{last_tool_output.content.amount_eur}} EUR at {{last_tool_output.content.merchant}}' }],
+        ['TX-9004', { txn_id: 'TX-9004' }, { amount_band: 'large', segment: 'standard', detail: '{{last_tool_output.content.amount_eur}} EUR at {{last_tool_output.content.merchant}}' }],
+      ], fallback: { amount_band: 'large', segment: 'standard', detail: 'transaction not found' } }],
+      multi: [{ mcp: 'block_card', a2a: 'fraud_agent', cases: [['TX-9001', { txn_id: 'TX-9001' }, 'Open a fraud case for TX-9001: 249.00 EUR at GAMESTREAM*ONLINE, card ending 4421 blocked', 'Card ending 4421 is blocked (replacement RC-4421). Fraud case FR-9001 opened; a replacement card arrives in 3 working days and the 249.00 EUR are credited while we investigate.']] }],
+      agents: [{ action: 'merchant_agent', cases: [['TX-9004', 'Raise a dispute for TX-9004: 1,180.00 EUR at Nordic Home Store, goods not received']] }],
+    },
+  },
+  {
+    id: 'v1-parcel-delivery', version: 'v1', mocked: true, variants: ['plain', 'governed'],
+    title: 'Parcel Delivery (fully mocked)',
+    summary: `A parcel desk tracks parcels, redirects a missed delivery to a pick-up locker and opens claims for damaged parcels: two agents, three tool servers. ${MOCK_NOTE}`,
+    broker: { key: 'parcel-broker', name: 'Parcel Broker', instructions: [
+      'You are the customer desk of a parcel service.',
+      'Always read the parcel first with the tracking tool (for example PX-4100).',
+      'For a missed delivery that should go to a locker, find a locker for the postcode and ask the Redelivery agent to redirect the parcel.',
+      'For a damaged parcel, ask the Claims agent to open a claim with the declared value.',
+      'Answer with the references, places and times.',
+    ], skills: [sk('parcel-request', 'Parcel Request', 'Tracking, redelivery to a locker and damage claims.', ['Where is parcel PX-4100?', 'PX-4300 arrived damaged'], ['parcel'])] },
+    agents: [
+      { key: 'redelivery-agent', name: 'Redelivery Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Redirects parcels to lockers or a new date.',
+        skills: [sk('redirect-parcel', 'Redirect Parcel', 'Redirect a parcel to a pick-up locker.', ['Redirect PX-4200 to locker LK-8004-B'], ['redelivery'])],
+        replies: [['PX-4200', 'PX-4200 is redirected to locker LK-8004-B (Zurich Hardbrucke); pick-up code 552 914, ready tomorrow from 10:00.']], fallback: 'The parcel is redirected.' },
+      { key: 'claims-agent', name: 'Claims Agent', platform: 'Snowflake', proto: '0.3.0', description: 'Opens damage and loss claims.',
+        skills: [sk('open-claim', 'Open Claim', 'Open a claim for a damaged parcel.', ['Open a damage claim for PX-4300'], ['claims'])],
+        // the governed variant's prompt decorator sends its text as the first message part, and the A2D agent mock matches only
+        // that part: the fallback is the same claim, the only one the demo data knows (#501)
+        replies: [['PX-4300', 'Claim CL-4300 opened for 120.00 CHF; upload a photo of the box in the app, the refund follows within 5 working days.']], fallback: 'Claim CL-4300 opened for 120.00 CHF; upload a photo of the box in the app, the refund follows within 5 working days.' },
+    ],
+    mcps: [
+      { key: 'tracking-mcp', name: 'Parcel Tracking MCP', description: 'Parcel status and history.', tools: [
+        tool('track_parcel', 'Get the status of a parcel.', { parcel_id: ['string', 'Parcel id, e.g. PX-4100'] },
+          [['parcel_id', 'PX-4100', { parcel_id: 'PX-4100', status: 'out for delivery', eta: 'today 14:00-16:00', depot: 'Basel' }],
+           ['parcel_id', 'PX-4200', { parcel_id: 'PX-4200', status: 'delivery missed', attempts: 1, postcode: '8004' }],
+           ['parcel_id', 'PX-4300', { parcel_id: 'PX-4300', status: 'delivered', declared_value_chf: 120, delivered: '2026-12-11' }]], { status: 'unknown parcel' }),
+      ] },
+      { key: 'lockers-mcp', name: 'Pick-up Lockers MCP', description: 'Pick-up lockers by postcode.', tools: [
+        tool('find_locker', 'Find a free pick-up locker near a postcode.', { postcode: ['string', 'Swiss postcode, e.g. 8004'] }, [['postcode', '8004', { locker: 'LK-8004-B', place: 'Zurich Hardbrucke station', free_compartments: 7 }]], { locker: 'none' }),
+      ] },
+      { key: 'address-mcp', name: 'Address Book MCP', description: 'Delivery addresses of customers.', tools: [
+        tool('get_address', 'Get the delivery address of a parcel.', { parcel_id: ['string', 'Parcel id'] }, [['parcel_id', 'PX-4200', { name: 'Lena Brunner', street: 'Hardstrasse 201', postcode: '8004', city: 'Zurich' }]], { error: 'no address' }),
+      ] },
+    ],
+    llm: {
+      hint: 'This fully mocked parcel desk answers the README prompts: PX-4100 (tracking), PX-4200 (missed, to a locker) and PX-4300 (damaged).',
+      plans: [
+        { when: ['PX-4200', 'locker'], steps: [
+          { tool: 'track_parcel', args: { parcel_id: 'PX-4200' } },
+          { tool: 'get_address', args: { parcel_id: 'PX-4200' } },
+          { tool: 'find_locker', args: { postcode: '8004' } },
+          { agent: 'Redelivery_Agent', input: 'Redirect PX-4200 to locker LK-8004-B' },
+        ], answer: 'The delivery of PX-4200 was missed at Hardstrasse 201, 8004 Zurich. {{last_tool_output.artifacts.0.parts.0.text}}' },
+        { when: ['PX-4300', 'damaged'], steps: [
+          { tool: 'track_parcel', args: { parcel_id: 'PX-4300' } },
+          { agent: 'Claims_Agent', input: 'Open a damage claim for PX-4300, declared value 120 CHF' },
+        ], answer: 'PX-4300 was delivered on 2026-12-11. {{last_tool_output.artifacts.0.parts.0.text}}' },
+        { when: ['PX-4100'], steps: [{ tool: 'track_parcel', args: { parcel_id: 'PX-4100' } }], answer: 'PX-4100 is out for delivery from the Basel depot and arrives today between 14:00 and 16:00.' },
+      ],
+    },
+  },
 ];
 
 // ─────────────────────────────── v2 flows ───────────────────────────────
@@ -519,6 +651,208 @@ subagent dispatchCrew:
 
 ${echo('crewDispatched', '"New problem at " + @generator.extractOutage.output.address_id + ": a field ticket is open. " + @subagent.dispatchCrew.output')}`,
   },
+  // ── Release 0.9.31 templates (octoloom#501) ──
+  'v2-flight-rebooking': {
+    system: 'You are the disruption desk of an airline. Rebook cancelled flights and long delays of Gold members; compensate the other delays.',
+    actions: { get_flight_status: { mcp: 'flight_ops_mcp', tool: 'get_flight_status' }, hold_alternative: { mcp: 'seats_mcp', tool: 'hold_alternative', inputs: { booking_ref: 'string', tier: 'string' } }, rebooking_agent: { a2a: 'rebooking_agent' }, notify_agent: { a2a: 'notify_agent' }, compensation_agent: { a2a: 'compensation_agent' } },
+    start: '@generator.extractTrip',
+    body: `# Step 1: one LLM call turns the request into a booking reference.
+generator extractTrip:
+  description: "Extracts the booking reference and what the traveller asks for."
+  label: "Extract Trip"
+  system:
+    instructions: |
+      Extract the booking reference (for example BK-7001) and a short request from the message.
+      Use "UNKNOWN" when no booking reference is present.
+  prompt: ->
+    | ${MSG}
+  outputs:
+    properties:
+${strProp('booking_ref', 'Booking reference, e.g. BK-7001, or UNKNOWN')}
+${strProp('request', 'What the traveller asks for')}
+  on_exit: ->
+    transition to @subagent.disruptionGate
+
+# Step 2: a gate. The subagent reads the flight status and the member tier (allowed values).
+subagent disruptionGate:
+  description: "Reads the flight status and the member tier with the Flight Operations MCP."
+  label: "Disruption Gate"
+  system:
+    instructions: |
+      Call the flight status tool for the booking and copy its status and tier.
+      Use only the allowed values.
+  reasoning:
+    instructions: ->
+      | Booking: {!@generator.extractTrip.output.booking_ref}. Request: ${MSG}
+    actions:
+      status: @actions.get_flight_status
+    max_number_of_loops: 3
+    outputs:
+      properties:
+${enumProp('status', 'Flight status from the tool', ['cancelled', 'delayed', 'on_time'], '        ')}
+${enumProp('tier', 'Member tier from the tool', ['gold', 'silver', 'standard'], '        ')}
+${strProp('detail', 'Flight, delay or reason from the tool', '        ')}
+  on_exit: ->
+    transition to @router.disruptionRouter
+
+# Two routes. "and" binds first: cancelled, OR (delayed AND gold) is rebooked.
+router disruptionRouter:
+  description: "Cancelled flights, and delays of Gold members, are rebooked; other delays get compensation; on-time flights get their status."
+  routes:
+    - target: @executor.holdSeat
+      when: @subagent.disruptionGate.output.status == "cancelled" or @subagent.disruptionGate.output.status == "delayed" and @subagent.disruptionGate.output.tier == "gold"
+      label: "Rebook"
+    - target: @subagent.compensate
+      when: @subagent.disruptionGate.output.status == "delayed"
+      label: "Compensate"
+  otherwise:
+    target: @echo.onTime
+
+# Step 3a: no LLM. The seat is held with arguments bound to earlier values.
+executor holdSeat:
+  description: "Holds a seat on the next alternative flight."
+  do: ->
+    run @actions.hold_alternative
+      with booking_ref = @generator.extractTrip.output.booking_ref
+      with tier = @subagent.disruptionGate.output.tier
+  on_exit: ->
+    transition to @subagent.rebook
+
+subagent rebook:
+  description: "Issues the new ticket through the Rebooking agent."
+  label: "Rebook"
+  reasoning:
+    instructions: ->
+      | Issue a new ticket for {!@generator.extractTrip.output.booking_ref} ({!@subagent.disruptionGate.output.tier} member) on the held seat. {!@subagent.disruptionGate.output.detail}. Request: ${MSG}
+    actions:
+      rebook: @actions.rebooking_agent
+  on_exit: ->
+    transition to @subagent.notifyTraveller
+
+subagent notifyTraveller:
+  description: "Sends the new itinerary through the Notification agent."
+  label: "Notify Traveller"
+  reasoning:
+    instructions: ->
+      | Send the new itinerary of {!@generator.extractTrip.output.booking_ref} to the traveller. Request: ${MSG}
+    actions:
+      notify: @actions.notify_agent
+  on_exit: ->
+    transition to @echo.rebooked
+
+${echo('rebooked', '"Rebooked: " + @subagent.disruptionGate.output.detail + ". " + @subagent.rebook.output + " " + @subagent.notifyTraveller.output')}
+# Step 3b: a delay without rebooking. The Compensation agent grants a voucher.
+subagent compensate:
+  description: "Grants a voucher through the Compensation agent."
+  label: "Compensate"
+  reasoning:
+    instructions: ->
+      | Compensate the delay of {!@generator.extractTrip.output.booking_ref}: {!@subagent.disruptionGate.output.detail}. Request: ${MSG}
+    actions:
+      compensate: @actions.compensation_agent
+  on_exit: ->
+    transition to @echo.compensated
+
+${echo('compensated', '"Delayed: " + @subagent.disruptionGate.output.detail + ". " + @subagent.compensate.output')}
+# Step 3c: nothing to do.
+${echo('onTime', '"Booking " + @generator.extractTrip.output.booking_ref + ": " + @subagent.disruptionGate.output.detail + "."')}`,
+  },
+  'v2-card-dispute': {
+    system: 'You are the card dispute desk of a bank. Block the card for unknown payments; credit small or premium wrong amounts at once; send the rest to the merchant.',
+    actions: { get_transaction: { mcp: 'transactions_mcp', tool: 'get_transaction' }, block_card: { mcp: 'cards_mcp', tool: 'block_card' }, issue_credit: { mcp: 'cards_mcp', tool: 'issue_credit', inputs: { txn_id: 'string', reason: 'string' } }, fraud_agent: { a2a: 'fraud_agent' }, merchant_agent: { a2a: 'merchant_agent' } },
+    start: '@generator.extractDispute',
+    body: `# Step 1: one LLM call turns the request into a transaction id and a reason (allowed values).
+generator extractDispute:
+  description: "Extracts the transaction id and the dispute reason."
+  label: "Extract Dispute"
+  system:
+    instructions: |
+      Extract the transaction id (for example TX-9001) and the dispute reason from the message.
+      Use "UNKNOWN" when no transaction id is present.
+  prompt: ->
+    | ${MSG}
+  outputs:
+    properties:
+${strProp('txn_id', 'Transaction id, e.g. TX-9001, or UNKNOWN')}
+${enumProp('reason', 'Why the payment is disputed', ['not_recognised', 'wrong_amount', 'not_received'])}
+  on_exit: ->
+    transition to @subagent.transactionGate
+
+# Step 2: a gate. The subagent reads the payment and classifies amount and customer segment.
+subagent transactionGate:
+  description: "Reads the payment with the Card Transactions MCP."
+  label: "Transaction Gate"
+  system:
+    instructions: |
+      Call the transaction tool. amount_band is "small" below 50 EUR, else "large".
+      Copy the customer segment. Use only the allowed values.
+  reasoning:
+    instructions: ->
+      | Transaction: {!@generator.extractDispute.output.txn_id}. Request: ${MSG}
+    actions:
+      read: @actions.get_transaction
+    max_number_of_loops: 3
+    outputs:
+      properties:
+${enumProp('amount_band', 'small below 50 EUR, else large', ['small', 'large'], '        ')}
+${enumProp('segment', 'Customer segment from the tool', ['premium', 'standard'], '        ')}
+${strProp('detail', 'Amount and merchant from the tool', '        ')}
+  on_exit: ->
+    transition to @router.disputeRouter
+
+# Two routes. "and" binds first: small, OR (premium AND wrong amount) is credited at once.
+router disputeRouter:
+  description: "Unknown payments are treated as fraud; small or premium wrong amounts get an instant credit; the rest goes to the merchant."
+  routes:
+    - target: @subagent.secureCard
+      when: @generator.extractDispute.output.reason == "not_recognised"
+      label: "Fraud"
+    - target: @executor.instantCredit
+      when: @subagent.transactionGate.output.amount_band == "small" or @subagent.transactionGate.output.segment == "premium" and @generator.extractDispute.output.reason == "wrong_amount"
+      label: "Instant credit"
+  otherwise:
+    target: @subagent.contactMerchant
+
+# Step 3a: one subagent with an MCP tool and an agent: block the card, then open the fraud case.
+subagent secureCard:
+  description: "Blocks the card with the Card Services MCP, then opens a fraud case through the Fraud agent."
+  label: "Secure Card"
+  reasoning:
+    instructions: ->
+      | First block the card of {!@generator.extractDispute.output.txn_id}, then open a fraud case for it ({!@subagent.transactionGate.output.detail}). Request: ${MSG}
+    actions:
+      block: @actions.block_card
+      fraud: @actions.fraud_agent
+    max_number_of_loops: 4
+  on_exit: ->
+    transition to @echo.secured
+
+${echo('secured', '"Unknown payment (" + @subagent.transactionGate.output.detail + "). " + @subagent.secureCard.output')}
+# Step 3b: no LLM. The credit is booked with arguments bound to earlier values.
+executor instantCredit:
+  description: "Books an instant credit."
+  do: ->
+    run @actions.issue_credit
+      with txn_id = @generator.extractDispute.output.txn_id
+      with reason = @generator.extractDispute.output.reason
+  on_exit: ->
+    transition to @echo.credited
+
+${echo('credited', '"Instant credit for " + @generator.extractDispute.output.txn_id + " (" + @subagent.transactionGate.output.detail + "): the difference is back on your card within 1 working day."')}
+# Step 3c: the merchant decides. The Merchant Disputes agent raises the dispute.
+subagent contactMerchant:
+  description: "Raises the dispute with the merchant."
+  label: "Contact Merchant"
+  reasoning:
+    instructions: ->
+      | Raise a dispute for {!@generator.extractDispute.output.txn_id} ({!@generator.extractDispute.output.reason}): {!@subagent.transactionGate.output.detail}. Request: ${MSG}
+    actions:
+      dispute: @actions.merchant_agent
+  on_exit: ->
+    transition to @echo.disputed
+
+${echo('disputed', '"Dispute for " + @generator.extractDispute.output.txn_id + " (" + @subagent.transactionGate.output.detail + "). " + @subagent.contactMerchant.output')}`,
+  },
 };
 
 // ─────────────────────────────── Try it ───────────────────────────────
@@ -549,6 +883,23 @@ export const MOCKED_TRY = {
   'v2-utility-outage': [
     { p: 'No power at ADDR-31 since this morning', see: 'Outage Gate: known outage OUT-778, back by 18:30. The Customer Comms Agent enables SMS updates and the Billing Credit Agent applies credit CR-31 (15.00 CHF).' },
     { p: 'The lights flicker at ADDR-44', see: 'Outage Gate: no known outage. Create Ticket runs `create_ticket` without the LLM, and the Crew Dispatch Agent sends crew C-12 (about 45 minutes).' },
+  ],
+  'v2-flight-rebooking': [
+    { p: 'My flight BK-7001 was cancelled, please rebook me', see: 'Disruption Gate: LX 318 cancelled (crew shortage), standard tier: the Rebook route (its first condition). Hold Seat runs `hold_alternative` without the LLM, the Rebooking Agent issues TK-7001-R on LX 320 (seat 14C) and the Notification Agent sends the itinerary. Reply starts with "Rebooked: LX 318 is cancelled".' },
+    { p: 'BK-7002 is delayed by three hours', see: 'Disruption Gate: LX 1610 delayed by 180 minutes, Gold: the Rebook route again (delayed and gold). The Rebooking Agent issues TK-7002-R on LX 1612, seat 2A.' },
+    { p: 'BK-7003 is late, what do I get?', see: 'Disruption Gate: LX 1072 delayed by 95 minutes, standard: the Compensate route. The Compensation Agent (A2A 1.0) grants meal voucher MV-7003 (15.00 EUR).' },
+    { p: 'Is BK-7004 on time?', see: 'Disruption Gate: LX 2804 on time: no route matches, otherwise answers "Booking BK-7004: LX 2804 is on time, gate B34, boarding 16:25."' },
+  ],
+  'v2-card-dispute': [
+    { p: "I don't recognise transaction TX-9001", see: 'Transaction Gate: 249.00 EUR at GAMESTREAM*ONLINE. The Fraud route: Secure Card calls `block_card` (card ending 4421, replacement RC-4421) and then the Fraud Agent (case FR-9001) in one step.' },
+    { p: 'TX-9002 charged me the wrong amount', see: 'Transaction Gate: small amount (24.80 EUR instead of 12.40 EUR at Cafe Lumen): the Instant credit route. Instant Credit runs `issue_credit` without the LLM; reply starts with "Instant credit for TX-9002".' },
+    { p: 'Wrong amount on TX-9003, I paid twice the fare', see: 'Transaction Gate: large amount, premium customer: Instant credit again (premium and wrong amount): charged 960 EUR instead of 480 EUR at Alpine Rail, the difference back within 1 working day.' },
+    { p: 'My order TX-9004 never arrived', see: 'Transaction Gate: 1180 EUR at Nordic Home Store, standard: no route matches, otherwise the Merchant Disputes Agent (A2A 1.0) raises MD-9004.' },
+  ],
+  'v1-parcel-delivery': [
+    { p: 'Where is parcel PX-4100?', see: 'Parcel Tracking MCP `track_parcel`: out for delivery from the Basel depot, arrives today 14:00-16:00.' },
+    { p: 'PX-4200 was missed, send it to a locker', see: 'Four calls in a row: `track_parcel` (delivery missed), Address Book `get_address` (Hardstrasse 201, 8004 Zurich), Pick-up Lockers `find_locker` (LK-8004-B) and the Redelivery Agent (pick-up code 552 914, ready tomorrow from 10:00).' },
+    { p: 'PX-4300 arrived damaged', see: '`track_parcel` (delivered 2026-12-11, declared value 120 CHF), then the Claims Agent opens CL-4300 for 120.00 CHF.' },
   ],
 };
 
@@ -594,11 +945,30 @@ function v2Scenarios(u) {
   const out = [];
   for (const [kw, obj] of gen.cases) out.push({ name: `extract ${kw}`, priority: 10, conditions: [has(gen.field), say(kw)], response: J(obj) });
   out.push({ name: 'extract: other', priority: 11, conditions: [has(gen.field)], response: J(gen.fallback) });
+  // #501: gates with several output fields, answered per prompt from the tool output (no yes/no path).
+  for (const [gi, g] of (u.llm.gates ?? []).entries()) {
+    const G = mcpTool(g.action);
+    for (const [kw, , res] of g.cases) out.push({ name: `gate ${g.field}: answer ${kw}`, priority: 20 + gi, conditions: [has(g.field), lastIs(G), say(kw)], response: J(res) });
+    out.push({ name: `gate ${g.field}: answer other`, priority: 25 + gi, conditions: [has(g.field), lastIs(G)], response: J(g.fallback) });
+    for (const [kw, args] of g.cases) out.push({ name: `gate ${g.field}: call ${kw}`, priority: 30 + gi, conditions: [has(g.field), say(kw)], response: { kind: 'tool_call', name: G, arguments: args } });
+    out.push({ name: `gate ${g.field}: other`, priority: 35 + gi, conditions: [has(g.field)], response: J(g.fallback) });
+  }
+  // #501: one subagent with an MCP tool and an A2A agent: the tool first, then the agent, then the answer.
+  let q = 100;
+  for (const m of u.llm.multi ?? []) {
+    const M = mcpTool(m.mcp), A = `${m.a2a}-client`;
+    for (const [kw, , , answer] of m.cases) out.push({ name: `${m.a2a}+${m.mcp}: answer ${kw}`, priority: q++, conditions: [toolAvail(A), lastIs(A), say(kw)], response: S(answer) });
+    for (const [kw, , message] of m.cases) out.push({ name: `${m.a2a}+${m.mcp}: agent ${kw}`, priority: q++, conditions: [toolAvail(A), lastIs(M), say(kw)], response: { kind: 'tool_call', name: A, arguments: { message } } });
+    for (const [kw, args] of m.cases) out.push({ name: `${m.a2a}+${m.mcp}: tool ${kw}`, priority: q++, conditions: [toolAvail(A), say(kw)], response: { kind: 'tool_call', name: M, arguments: args } });
+    out.push({ name: `${m.a2a}+${m.mcp}: other`, priority: q++, conditions: [toolAvail(A)], response: S(hint) });
+  }
+  if (gate) {
   const T = mcpTool(gate.action);
   out.push({ name: 'gate: yes', priority: 20, conditions: [has(gate.field), lastIs(T), { source: 'last_tool_output', field: gate.yesPath, operator: '===', value: true }], response: J(gate.yes) });
   out.push({ name: 'gate: no', priority: 21, conditions: [has(gate.field), lastIs(T)], response: J(gate.no) });
   for (const [kw, args] of gate.cases) out.push({ name: `gate: call ${kw}`, priority: 30, conditions: [has(gate.field), say(kw)], response: { kind: 'tool_call', name: T, arguments: args } });
   out.push({ name: 'gate: other', priority: 31, conditions: [has(gate.field)], response: J(gate.fallback) });
+  }
   let p = 40;
   for (const a of agents) {
     const t = `${a.action}-client`;

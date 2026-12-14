@@ -19,13 +19,7 @@
         "README.md"
       ],
       "assetId": "employee-onboarding-v1",
-      "prefix": "octo_eo1",
-      "level": "advanced",
-      "industry": "hr",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_eo1"
     },
     {
       "id": "v1-employee-onboarding-governed",
@@ -52,13 +46,7 @@
         "README.md"
       ],
       "assetId": "employee-onboarding-governed-v1",
-      "prefix": "octo_eo1g",
-      "level": "expert",
-      "industry": "hr",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_eo1g"
     },
     {
       "id": "v1-customer-service",
@@ -78,13 +66,7 @@
         "README.md"
       ],
       "assetId": "customer-service-v1",
-      "prefix": "octo_cs1",
-      "level": "advanced",
-      "industry": "customer-service",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_cs1"
     },
     {
       "id": "v1-customer-service-governed",
@@ -110,13 +92,7 @@
         "README.md"
       ],
       "assetId": "customer-service-governed-v1",
-      "prefix": "octo_cs1g",
-      "level": "expert",
-      "industry": "customer-service",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_cs1g"
     },
     {
       "id": "v1-it-helpdesk",
@@ -136,13 +112,7 @@
         "README.md"
       ],
       "assetId": "it-helpdesk-v1",
-      "prefix": "octo_ih1",
-      "level": "advanced",
-      "industry": "it",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ih1"
     },
     {
       "id": "v1-it-helpdesk-governed",
@@ -169,13 +139,7 @@
         "README.md"
       ],
       "assetId": "it-helpdesk-governed-v1",
-      "prefix": "octo_ih1g",
-      "level": "expert",
-      "industry": "it",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ih1g"
     },
     {
       "id": "v1-travel-expense",
@@ -195,13 +159,7 @@
         "README.md"
       ],
       "assetId": "travel-expense-v1",
-      "prefix": "octo_te1",
-      "level": "advanced",
-      "industry": "finance",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_te1"
     },
     {
       "id": "v1-travel-expense-governed",
@@ -228,13 +186,7 @@
         "README.md"
       ],
       "assetId": "travel-expense-governed-v1",
-      "prefix": "octo_te1g",
-      "level": "expert",
-      "industry": "finance",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_te1g"
     },
     {
       "id": "v1-procurement",
@@ -254,13 +206,7 @@
         "README.md"
       ],
       "assetId": "procurement-v1",
-      "prefix": "octo_p1",
-      "level": "advanced",
-      "industry": "retail",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_p1"
     },
     {
       "id": "v1-procurement-governed",
@@ -287,13 +233,7 @@
         "README.md"
       ],
       "assetId": "procurement-governed-v1",
-      "prefix": "octo_p1g",
-      "level": "expert",
-      "industry": "retail",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_p1g"
     },
     {
       "id": "v2-insurance-claims",
@@ -315,13 +255,7 @@
         "README.md"
       ],
       "assetId": "insurance-claims-v2",
-      "prefix": "octo_ic2",
-      "level": "advanced",
-      "industry": "finance",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ic2"
     },
     {
       "id": "v2-insurance-claims-governed",
@@ -349,13 +283,7 @@
         "README.md"
       ],
       "assetId": "insurance-claims-governed-v2",
-      "prefix": "octo_ic2g",
-      "level": "expert",
-      "industry": "finance",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ic2g"
     },
     {
       "id": "v2-retail-returns",
@@ -377,13 +305,7 @@
         "README.md"
       ],
       "assetId": "retail-returns-v2",
-      "prefix": "octo_rr2",
-      "level": "advanced",
-      "industry": "retail",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_rr2"
     },
     {
       "id": "v2-retail-returns-governed",
@@ -411,13 +333,7 @@
         "README.md"
       ],
       "assetId": "retail-returns-governed-v2",
-      "prefix": "octo_rr2g",
-      "level": "expert",
-      "industry": "retail",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_rr2g"
     },
     {
       "id": "v2-loan-origination",
@@ -439,13 +355,7 @@
         "README.md"
       ],
       "assetId": "loan-origination-v2",
-      "prefix": "octo_lo2",
-      "level": "advanced",
-      "industry": "finance",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_lo2"
     },
     {
       "id": "v2-loan-origination-governed",
@@ -474,13 +384,7 @@
         "README.md"
       ],
       "assetId": "loan-origination-governed-v2",
-      "prefix": "octo_lo2g",
-      "level": "expert",
-      "industry": "finance",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_lo2g"
     },
     {
       "id": "v2-field-service",
@@ -502,13 +406,7 @@
         "README.md"
       ],
       "assetId": "field-service-v2",
-      "prefix": "octo_fs2",
-      "level": "advanced",
-      "industry": "field-service",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_fs2"
     },
     {
       "id": "v2-field-service-governed",
@@ -536,13 +434,7 @@
         "README.md"
       ],
       "assetId": "field-service-governed-v2",
-      "prefix": "octo_fs2g",
-      "level": "expert",
-      "industry": "field-service",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_fs2g"
     },
     {
       "id": "v2-campaign-studio",
@@ -564,13 +456,7 @@
         "README.md"
       ],
       "assetId": "campaign-studio-v2",
-      "prefix": "octo_cs2",
-      "level": "advanced",
-      "industry": "marketing",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_cs2"
     },
     {
       "id": "v2-campaign-studio-governed",
@@ -598,13 +484,7 @@
         "README.md"
       ],
       "assetId": "campaign-studio-governed-v2",
-      "prefix": "octo_cs2g",
-      "level": "expert",
-      "industry": "marketing",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_cs2g"
     },
     {
       "id": "v1-hr-leave",
@@ -624,13 +504,7 @@
         "README.md"
       ],
       "assetId": "hr-leave-v1",
-      "prefix": "octo_hl1",
-      "level": "advanced",
-      "industry": "hr",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_hl1"
     },
     {
       "id": "v1-hr-leave-governed",
@@ -657,13 +531,7 @@
         "README.md"
       ],
       "assetId": "hr-leave-governed-v1",
-      "prefix": "octo_hl1g",
-      "level": "expert",
-      "industry": "hr",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_hl1g"
     },
     {
       "id": "v1-hr-leave-secured",
@@ -685,13 +553,7 @@
         "README.md"
       ],
       "assetId": "hr-leave-secured-v1",
-      "prefix": "octo_hl1s",
-      "level": "expert",
-      "industry": "hr",
-      "minutes": 30,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_hl1s"
     },
     {
       "id": "v1-patient-intake",
@@ -711,13 +573,7 @@
         "README.md"
       ],
       "assetId": "patient-intake-v1",
-      "prefix": "octo_pi1",
-      "level": "advanced",
-      "industry": "healthcare",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_pi1"
     },
     {
       "id": "v1-patient-intake-governed",
@@ -743,13 +599,7 @@
         "README.md"
       ],
       "assetId": "patient-intake-governed-v1",
-      "prefix": "octo_pi1g",
-      "level": "expert",
-      "industry": "healthcare",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_pi1g"
     },
     {
       "id": "v1-patient-intake-secured",
@@ -771,13 +621,7 @@
         "README.md"
       ],
       "assetId": "patient-intake-secured-v1",
-      "prefix": "octo_pi1s",
-      "level": "expert",
-      "industry": "healthcare",
-      "minutes": 30,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_pi1s"
     },
     {
       "id": "v2-supply-chain",
@@ -799,13 +643,7 @@
         "README.md"
       ],
       "assetId": "supply-chain-v2",
-      "prefix": "octo_sc2",
-      "level": "advanced",
-      "industry": "retail",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_sc2"
     },
     {
       "id": "v2-supply-chain-governed",
@@ -833,13 +671,7 @@
         "README.md"
       ],
       "assetId": "supply-chain-governed-v2",
-      "prefix": "octo_sc2g",
-      "level": "expert",
-      "industry": "retail",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_sc2g"
     },
     {
       "id": "v2-supply-chain-secured",
@@ -864,13 +696,7 @@
         "README.md"
       ],
       "assetId": "supply-chain-secured-v2",
-      "prefix": "octo_sc2s",
-      "level": "expert",
-      "industry": "retail",
-      "minutes": 30,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_sc2s"
     },
     {
       "id": "v2-kyc-onboarding",
@@ -892,13 +718,7 @@
         "README.md"
       ],
       "assetId": "kyc-onboarding-v2",
-      "prefix": "octo_ko2",
-      "level": "advanced",
-      "industry": "finance",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ko2"
     },
     {
       "id": "v2-kyc-onboarding-governed",
@@ -926,13 +746,7 @@
         "README.md"
       ],
       "assetId": "kyc-onboarding-governed-v2",
-      "prefix": "octo_ko2g",
-      "level": "expert",
-      "industry": "finance",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ko2g"
     },
     {
       "id": "v2-kyc-onboarding-secured",
@@ -957,13 +771,7 @@
         "README.md"
       ],
       "assetId": "kyc-onboarding-secured-v2",
-      "prefix": "octo_ko2s",
-      "level": "expert",
-      "industry": "finance",
-      "minutes": 30,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ko2s"
     },
     {
       "id": "v2-incident-response",
@@ -985,13 +793,7 @@
         "README.md"
       ],
       "assetId": "incident-response-v2",
-      "prefix": "octo_ir2",
-      "level": "advanced",
-      "industry": "it",
-      "minutes": 15,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ir2"
     },
     {
       "id": "v2-incident-response-governed",
@@ -1019,13 +821,7 @@
         "README.md"
       ],
       "assetId": "incident-response-governed-v2",
-      "prefix": "octo_ir2g",
-      "level": "expert",
-      "industry": "it",
-      "minutes": 20,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ir2g"
     },
     {
       "id": "v2-incident-response-secured",
@@ -1050,13 +846,7 @@
         "README.md"
       ],
       "assetId": "incident-response-secured-v2",
-      "prefix": "octo_ir2s",
-      "level": "expert",
-      "industry": "it",
-      "minutes": 30,
-      "needs": [
-        "llm-key"
-      ]
+      "prefix": "octo_ir2s"
     },
     {
       "id": "v1-hotel-concierge",
@@ -1077,11 +867,7 @@
       ],
       "assetId": "hotel-concierge-v1",
       "prefix": "octo_hc1",
-      "mocked": true,
-      "level": "beginner",
-      "industry": "travel",
-      "minutes": 10,
-      "needs": []
+      "mocked": true
     },
     {
       "id": "v1-library-services",
@@ -1102,11 +888,7 @@
       ],
       "assetId": "library-services-v1",
       "prefix": "octo_ls1",
-      "mocked": true,
-      "level": "beginner",
-      "industry": "public-sector",
-      "minutes": 10,
-      "needs": []
+      "mocked": true
     },
     {
       "id": "v1-fleet-maintenance",
@@ -1127,11 +909,7 @@
       ],
       "assetId": "fleet-maintenance-v1",
       "prefix": "octo_fm1",
-      "mocked": true,
-      "level": "beginner",
-      "industry": "field-service",
-      "minutes": 10,
-      "needs": []
+      "mocked": true
     },
     {
       "id": "v2-event-ticketing",
@@ -1154,11 +932,7 @@
       ],
       "assetId": "event-ticketing-v2",
       "prefix": "octo_et2",
-      "mocked": true,
-      "level": "beginner",
-      "industry": "travel",
-      "minutes": 10,
-      "needs": []
+      "mocked": true
     },
     {
       "id": "v2-warranty-repair",
@@ -1181,11 +955,7 @@
       ],
       "assetId": "warranty-repair-v2",
       "prefix": "octo_wr2",
-      "mocked": true,
-      "level": "beginner",
-      "industry": "customer-service",
-      "minutes": 10,
-      "needs": []
+      "mocked": true
     },
     {
       "id": "v2-utility-outage",
@@ -1208,11 +978,158 @@
       ],
       "assetId": "utility-outage-v2",
       "prefix": "octo_uo2",
-      "mocked": true,
-      "level": "beginner",
-      "industry": "field-service",
-      "minutes": 10,
-      "needs": []
+      "mocked": true
+    },
+    {
+      "id": "v2-flight-rebooking",
+      "version": "v2",
+      "category": "usecase",
+      "title": "Flight Rebooking (fully mocked)",
+      "summary": "Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.",
+      "agents": 3,
+      "mcps": 2,
+      "protocols": [
+        "0.3.0",
+        "1.0"
+      ],
+      "policies": [],
+      "files": [
+        "agent-network.yaml",
+        "exchange.json",
+        "brokers/rebooking-broker.agent",
+        "README.md"
+      ],
+      "assetId": "flight-rebooking-v2",
+      "prefix": "octo_fr2",
+      "mocked": true
+    },
+    {
+      "id": "v2-flight-rebooking-governed",
+      "version": "v2",
+      "category": "technical",
+      "title": "Flight Rebooking (fully mocked): governed",
+      "summary": "Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed. Adds built-in policies: a-two-a-pii-detector, header-injection, a2a-v1-pii-detector, mcp-pii-detector, mcp-schema-validation, rate-limiting.",
+      "agents": 3,
+      "mcps": 2,
+      "protocols": [
+        "0.3.0",
+        "1.0"
+      ],
+      "policies": [
+        "a-two-a-pii-detector",
+        "header-injection",
+        "a2a-v1-pii-detector",
+        "mcp-pii-detector",
+        "mcp-schema-validation",
+        "rate-limiting"
+      ],
+      "files": [
+        "agent-network.yaml",
+        "exchange.json",
+        "brokers/rebooking-broker.agent",
+        "README.md"
+      ],
+      "assetId": "flight-rebooking-governed-v2",
+      "prefix": "octo_fr2g",
+      "mocked": true
+    },
+    {
+      "id": "v2-card-dispute",
+      "version": "v2",
+      "category": "usecase",
+      "title": "Card Dispute (fully mocked)",
+      "summary": "Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.",
+      "agents": 2,
+      "mcps": 2,
+      "protocols": [
+        "0.3.0",
+        "1.0"
+      ],
+      "policies": [],
+      "files": [
+        "agent-network.yaml",
+        "exchange.json",
+        "brokers/dispute-broker.agent",
+        "README.md"
+      ],
+      "assetId": "card-dispute-v2",
+      "prefix": "octo_cd2",
+      "mocked": true
+    },
+    {
+      "id": "v2-card-dispute-secured",
+      "version": "v2",
+      "category": "technical",
+      "title": "Card Dispute (fully mocked): secured",
+      "summary": "Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed. Secured: authenticated connections (Basic, Client ID enforcement) with secret variables, the LLM on the A²D LLM mock, outbound message logging.",
+      "agents": 2,
+      "mcps": 2,
+      "protocols": [
+        "0.3.0",
+        "1.0"
+      ],
+      "policies": [
+        "message-logging-outbound",
+        "rate-limiting"
+      ],
+      "files": [
+        "agent-network.yaml",
+        "exchange.json",
+        "brokers/dispute-broker.agent",
+        "README.md"
+      ],
+      "assetId": "card-dispute-secured-v2",
+      "prefix": "octo_cd2s",
+      "mocked": true
+    },
+    {
+      "id": "v1-parcel-delivery",
+      "version": "v1",
+      "category": "usecase",
+      "title": "Parcel Delivery (fully mocked)",
+      "summary": "A parcel desk tracks parcels, redirects a missed delivery to a pick-up locker and opens claims for damaged parcels: two agents, three tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.",
+      "agents": 2,
+      "mcps": 3,
+      "protocols": [
+        "0.3.0"
+      ],
+      "policies": [],
+      "files": [
+        "agent-network.yaml",
+        "exchange.json",
+        "README.md"
+      ],
+      "assetId": "parcel-delivery-v1",
+      "prefix": "octo_pd1",
+      "mocked": true
+    },
+    {
+      "id": "v1-parcel-delivery-governed",
+      "version": "v1",
+      "category": "technical",
+      "title": "Parcel Delivery (fully mocked): governed",
+      "summary": "A parcel desk tracks parcels, redirects a missed delivery to a pick-up locker and opens claims for damaged parcels: two agents, three tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed. Adds built-in policies: rate-limiting, mcp-pii-detector, mcp-schema-validation, header-injection, a-two-a-pii-detector, a-two-a-prompt-decorator.",
+      "agents": 2,
+      "mcps": 3,
+      "protocols": [
+        "0.3.0"
+      ],
+      "policies": [
+        "rate-limiting",
+        "mcp-pii-detector",
+        "mcp-schema-validation",
+        "header-injection",
+        "a-two-a-pii-detector",
+        "a-two-a-prompt-decorator"
+      ],
+      "files": [
+        "agent-network.yaml",
+        "exchange.json",
+        "README.md"
+      ],
+      "assetId": "parcel-delivery-governed-v1",
+      "prefix": "octo_pd1g",
+      "mocked": true
     }
   ]
 }

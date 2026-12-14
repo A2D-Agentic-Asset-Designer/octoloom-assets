@@ -1,0 +1,113 @@
+{
+  "main": "agent-network.yaml",
+  "name": "card-dispute-secured-v2",
+  "classifier": "agentic-network",
+  "descriptorVersion": "1.0.0",
+  "apiVersion": "v1",
+  "tags": [
+    "octoloom-example"
+  ],
+  "metadata": {
+    "variables": {
+      "a2dLlm": {
+        "url": {
+          "description": "A2D LLM mock base URL (OpenAI-compatible)",
+          "default": "https://www.a2d-ai.com/api/platform/8a8bf8f5-5de4-4173-9f1a-d413b35e7758/llm/v1",
+          "secret": false
+        },
+        "apiKey": {
+          "description": "A2D LLM mock key (any value works)",
+          "default": "a2d-mock-key",
+          "secret": true
+        }
+      },
+      "fraudAgent": {
+        "url": {
+          "description": "Fraud Agent (A2D mock, A2A 0.3.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/b7da7192-b7d7-4bd4-82e4-5cb10151f28c/a2a",
+          "secret": false
+        },
+        "username": {
+          "description": "User name for Basic authentication",
+          "default": "octoloom-demo",
+          "secret": false
+        },
+        "password": {
+          "description": "Password (secret, entered at deploy time)",
+          "default": "",
+          "secret": true
+        }
+      },
+      "merchantAgent": {
+        "url": {
+          "description": "Merchant Disputes Agent (A2D mock, A2A 1.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/cfef1d14-64be-4ebe-8335-73716e631fc4/a2a",
+          "secret": false
+        },
+        "clientId": {
+          "description": "Client ID for Client ID Enforcement",
+          "default": "octoloom-demo-client",
+          "secret": false
+        },
+        "clientSecret": {
+          "description": "Client secret (secret, entered at deploy time)",
+          "default": "",
+          "secret": true
+        }
+      },
+      "transactionsMcp": {
+        "url": {
+          "description": "Card Transactions MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/6fe2f4a7-98e9-46e3-9ca7-02ec3e2cb4ae/",
+          "secret": false
+        },
+        "clientId": {
+          "description": "Client ID for Client ID Enforcement",
+          "default": "octoloom-demo-client",
+          "secret": false
+        },
+        "clientSecret": {
+          "description": "Client secret (secret, entered at deploy time)",
+          "default": "",
+          "secret": true
+        }
+      },
+      "cardsMcp": {
+        "url": {
+          "description": "Card Services MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/4bc33520-8bbb-4b30-84d7-aa20ba819682/",
+          "secret": false
+        },
+        "username": {
+          "description": "User name for Basic authentication",
+          "default": "octoloom-demo",
+          "secret": false
+        },
+        "password": {
+          "description": "Password (secret, entered at deploy time)",
+          "default": "",
+          "secret": true
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "message-logging-outbound",
+      "version": "2.1.0"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "rate-limiting",
+      "version": "1.5.1"
+    }
+  ],
+  "groupId": "${organizationId}",
+  "assetId": "card-dispute-secured-v2",
+  "version": "1.0.0"
+}

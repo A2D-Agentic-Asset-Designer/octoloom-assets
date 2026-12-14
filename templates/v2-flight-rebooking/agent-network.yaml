@@ -1,0 +1,217 @@
+agentNetwork: 2.0.0
+info:
+  label: Flight Rebooking (fully mocked)
+  version: v1
+  description: "Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed."
+registry:
+  agents:
+    octo_fr2_rebooking_agent:
+      info:
+        label: Rebooking Agent
+        description: Issues new tickets on a held seat.
+      metadata:
+        platform: MuleSoft
+        interfaces:
+          a2a_v03:
+            card:
+              name: Rebooking Agent
+              description: Issues new tickets on a held seat.
+              version: 1.0.0
+              capabilities:
+                pushNotifications: false
+              defaultInputModes:
+                - application/json
+                - text/plain
+              defaultOutputModes:
+                - application/json
+                - text/plain
+              skills:
+                - id: rebook-passenger
+                  name: Rebook Passenger
+                  description: Issue a new ticket on a held seat.
+                  tags:
+                    - rebooking
+                  examples:
+                    - Rebook BK-7001 on the held seat
+              url: https://www.a2d-ai.com/api/platform/083035e1-e067-4c6b-8eaf-f7843f22b6b4/a2a
+              protocolVersion: 0.3.0
+    octo_fr2_compensation_agent:
+      info:
+        label: Compensation Agent
+        description: Grants vouchers and compensation for delays.
+      metadata:
+        platform: AgentForce
+        interfaces:
+          a2a:
+            card:
+              name: Compensation Agent
+              description: Grants vouchers and compensation for delays.
+              version: 1.0.0
+              capabilities:
+                pushNotifications: false
+              defaultInputModes:
+                - application/json
+                - text/plain
+              defaultOutputModes:
+                - application/json
+                - text/plain
+              skills:
+                - id: compensate-delay
+                  name: Compensate Delay
+                  description: Grant a voucher or compensation for a delay.
+                  tags:
+                    - compensation
+                  examples:
+                    - Compensate the delay of BK-7003
+              supportedInterfaces:
+                - url: https://www.a2d-ai.com/api/platform/fbe79f8e-9247-43b3-9d1c-a6bba72aa787/a2a
+                  protocolBinding: JSONRPC
+                  protocolVersion: "1.0"
+    octo_fr2_notify_agent:
+      info:
+        label: Traveller Notification Agent
+        description: Sends the new itinerary by SMS and email.
+      metadata:
+        platform: Vertex
+        interfaces:
+          a2a:
+            card:
+              name: Traveller Notification Agent
+              description: Sends the new itinerary by SMS and email.
+              version: 1.0.0
+              capabilities:
+                pushNotifications: false
+              defaultInputModes:
+                - application/json
+                - text/plain
+              defaultOutputModes:
+                - application/json
+                - text/plain
+              skills:
+                - id: send-itinerary
+                  name: Send Itinerary
+                  description: Send the new itinerary to the traveller.
+                  tags:
+                    - notify
+                  examples:
+                    - Send the itinerary of BK-7001
+              supportedInterfaces:
+                - url: https://www.a2d-ai.com/api/platform/040d8a4d-b5c2-43a7-ba3e-404c3526faed/a2a
+                  protocolBinding: JSONRPC
+                  protocolVersion: "1.0"
+  mcps:
+    octo_fr2_flight_ops_mcp:
+      info:
+        label: Flight Operations MCP
+        description: Live flight status per booking.
+      metadata:
+        protocolVersion: "2025-06-18"
+        transport:
+          kind: streamableHttp
+          path: /mcp
+        tools:
+          - name: get_flight_status
+            description: Get the flight status and the member tier of a booking.
+            inputSchema:
+              type: object
+              properties:
+                booking_ref:
+                  type: string
+                  description: Booking reference, e.g. BK-7001
+              required:
+                - booking_ref
+    octo_fr2_seats_mcp:
+      info:
+        label: Seat Inventory MCP
+        description: Holds seats on alternative flights.
+      metadata:
+        protocolVersion: "2025-06-18"
+        transport:
+          kind: streamableHttp
+          path: /mcp
+        tools:
+          - name: hold_alternative
+            description: Hold a seat on the next alternative flight for a booking.
+            inputSchema:
+              type: object
+              properties:
+                booking_ref:
+                  type: string
+                  description: Booking reference
+                tier:
+                  type: string
+                  description: "Member tier: gold, silver or standard"
+              required:
+                - booking_ref
+                - tier
+  llms:
+    octo_fr2_a2d_llm:
+      info:
+        label: A2D LLM mock
+        description: OpenAI-compatible A2D LLM mock with scripted answers
+      metadata:
+        platform: OpenAI
+        models:
+          - gpt-5.6-terra
+context:
+  connections:
+    rebooking_agent_connection:
+      kind: a2a
+      ref:
+        name: octo_fr2_rebooking_agent
+      url: ${rebookingAgent.url}
+    compensation_agent_connection:
+      kind: a2a
+      ref:
+        name: octo_fr2_compensation_agent
+      url: ${compensationAgent.url}
+    notify_agent_connection:
+      kind: a2a
+      ref:
+        name: octo_fr2_notify_agent
+      url: ${notifyAgent.url}
+    flight_ops_mcp_connection:
+      kind: mcp
+      ref:
+        name: octo_fr2_flight_ops_mcp
+      url: ${flightOpsMcp.url}
+    seats_mcp_connection:
+      kind: mcp
+      ref:
+        name: octo_fr2_seats_mcp
+      url: ${seatsMcp.url}
+    openai_connection:
+      kind: llm
+      ref:
+        name: octo_fr2_a2d_llm
+      url: ${a2dLlm.url}
+      authentication:
+        kind: apiKey
+        apiKey: ${a2dLlm.apiKey}
+brokers:
+  octo_fr2_rebooking_broker:
+    kind: AgentScript
+    implementation: ./brokers/rebooking-broker.agent
+    interfaces:
+      a2a:
+        card:
+          name: Rebooking Broker
+          description: "Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed."
+          version: 1.0.0
+          capabilities:
+            streaming: true
+            pushNotifications: false
+          defaultInputModes:
+            - text/plain
+          defaultOutputModes:
+            - text/plain
+          skills:
+            - id: handle-disruption
+              name: Handle a Disruption
+              description: Rebook or compensate a disrupted flight booking.
+              tags:
+                - travel
+                - rebooking
+              examples:
+                - My flight BK-7001 was cancelled, please rebook me
+                - Is BK-7004 on time?

@@ -1,0 +1,115 @@
+{
+  "main": "agent-network.yaml",
+  "name": "parcel-delivery-governed-v1",
+  "classifier": "agent-network",
+  "descriptorVersion": "1.0.0",
+  "apiVersion": "v1",
+  "tags": [
+    "octoloom-example"
+  ],
+  "metadata": {
+    "variables": {
+      "ingressgw": {
+        "url": {
+          "description": "Ingress gateway base URL (the broker is served under it)",
+          "default": "",
+          "secret": false
+        }
+      },
+      "a2dLlm": {
+        "url": {
+          "description": "A2D LLM mock base URL (OpenAI-compatible)",
+          "default": "https://www.a2d-ai.com/api/platform/87fce565-5b53-4d82-b258-8f1887d1c63d/llm/v1",
+          "secret": false
+        },
+        "apiKey": {
+          "description": "A2D LLM mock key (any value works)",
+          "default": "a2d-mock-key",
+          "secret": true
+        }
+      },
+      "trackingMcp": {
+        "url": {
+          "description": "Parcel Tracking MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/d68a50bc-2e61-440b-8e93-7e9c5e857740/",
+          "secret": false
+        }
+      },
+      "lockersMcp": {
+        "url": {
+          "description": "Pick-up Lockers MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/b6332438-1b45-4daa-b512-8d9fb46310bd/",
+          "secret": false
+        }
+      },
+      "addressMcp": {
+        "url": {
+          "description": "Address Book MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/076c60d8-c87a-4f50-a8cf-8abd8e95dc48/",
+          "secret": false
+        }
+      },
+      "redeliveryAgent": {
+        "url": {
+          "description": "Redelivery Agent (A2D mock, A2A 0.3.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/59e84466-1772-4413-8e5f-fadc7a95d3df/a2a",
+          "secret": false
+        }
+      },
+      "claimsAgent": {
+        "url": {
+          "description": "Claims Agent (A2D mock, A2A 0.3.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/ea2a0401-9d51-4e4e-91be-a4233f0ca2f2/a2a",
+          "secret": false
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "rate-limiting",
+      "version": "1.5.1"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "mcp-pii-detector",
+      "version": "1.0.1"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "mcp-schema-validation",
+      "version": "1.3.0"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "header-injection",
+      "version": "1.3.3"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "a-two-a-pii-detector",
+      "version": "1.0.2"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "a-two-a-prompt-decorator",
+      "version": "1.0.2"
+    }
+  ],
+  "groupId": "${organizationId}",
+  "assetId": "parcel-delivery-governed-v1",
+  "version": "1.0.0"
+}

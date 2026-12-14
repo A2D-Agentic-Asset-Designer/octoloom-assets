@@ -83,7 +83,7 @@ function v1(u, technical, secured) {
   const rec = ids[u.id];
   const R = (k) => `${u.prefix}_${k}`;
   const b = R(u.broker.key);
-  const vars = { ingressgw: { url: { description: 'Ingress gateway base URL (the broker is served under it)', default: '', secret: false } }, ...(u.mocked ? a2dLlmVars(u) : { openai: { apiKey: { description: 'OpenAI API key (secret, injected at deploy time)', default: '', secret: true } } }), ...(secured ? LLM_GW : {}) };
+  const vars = { ingressgw: { url: { description: 'Ingress gateway base URL (the broker is served under it)', default: '', secret: false } }, ...(u.mocked ? a2dLlmVars(u) : { openai: { apiKey: { description: 'OpenAI API key (secret, injected at deploy time)', default: '', secret: true } } }), ...(secured && !u.mocked ? LLM_GW : {}) };
   const used = [];
   const pol = (p) => (used.push(p), { ref: { name: p.assetId, namespace: AF }, configuration: p.configuration });
   const net = {
@@ -132,7 +132,7 @@ function v2(u, technical, secured) {
   const R = (k) => `${u.prefix}_${k}`;
   const b = R(u.broker.key);
   const file = u.broker.key.replace(/_/g, '-');
-  const vars = { ...(u.mocked ? a2dLlmVars(u) : { openai: { apiKey: { description: 'OpenAI API key (secret, injected at deploy time)', default: '', secret: true } } }), ...(secured ? LLM_GW : {}) };
+  const vars = { ...(u.mocked ? a2dLlmVars(u) : { openai: { apiKey: { description: 'OpenAI API key (secret, injected at deploy time)', default: '', secret: true } } }), ...(secured && !u.mocked ? LLM_GW : {}) };
   const used = [];
   const decl = {};
   const bind = (key, p) => (used.push(p), (decl[key] = { ref: { name: p.assetId, namespace: AF }, configuration: p.configuration }), { ref: { name: key } });
@@ -223,7 +223,7 @@ ${u.summary}
 - Style: ${v1 ? 'Probabilistic (Agent Network 1.0): the LLM broker picks agents and tools from its instructions.' : 'Deterministic (Agent Network 2.0): an AgentScript flow in `brokers/` decides each step.'}
 - Agents: ${u.agents.map((a) => `${a.name} (A2A ${a.proto}, ${a.platform})`).join(', ')}
 - MCP servers: ${u.mcps.map((m) => `${m.name} (${m.tools.map((x) => x.name).join(', ')})`).join('; ')}
-${technical ? `- Policies (Agent Fabric built-ins): ${policies.join(', ')}. They are declared in agent-network.yaml and listed as \`schema\` dependencies in exchange.json.\n` : ''}${secured ? `- Secured: every agent and MCP connection authenticates (Basic or Client ID enforcement, alternating). User names and client ids are variables, passwords and client secrets are secret variables asked for at deploy time. The LLM URL is the variable \`llmGateway.url\` (api.openai.com by default, or your LLM gateway).${v1 ? '' : ' Upstream calls are logged with the outbound Message Logging policy.'} Policies: ${policies.join(', ')}.\n` : ''}
+${technical ? `- Policies (Agent Fabric built-ins): ${policies.join(', ')}. They are declared in agent-network.yaml and listed as \`schema\` dependencies in exchange.json.\n` : ''}${secured ? `- Secured: every agent and MCP connection authenticates (Basic or Client ID enforcement, alternating). User names and client ids are variables, passwords and client secrets are secret variables asked for at deploy time. ${u.mocked ? 'The LLM stays on the A²D LLM mock (`a2dLlm.url`).' : 'The LLM URL is the variable \`llmGateway.url\` (api.openai.com by default, or your LLM gateway).'}${v1 ? '' : ' Upstream calls are logged with the outbound Message Logging policy.'} Policies: ${policies.join(', ')}.\n` : ''}
 ${u.mocked ? 'Fully mocked: the agents, the MCP servers **and the LLM** are public A2D mocks, so the network runs without an OpenAI key or any other system. The LLM mock answers the prompts below with scripted tool calls and replies; any other prompt gets a short hint. No credentials are stored in this template.' : 'All agents and MCP servers are public A2D mocks, so the network runs without any other system. No credentials are stored in this template.'}
 
 ## Deploy in 3 steps
@@ -241,7 +241,7 @@ ${u.mocked ? `\nThe LLM is an A²D LLM mock: it answers the prompts above with t
 
 const index = [];
 for (const u of USECASES) {
-  for (const mode of u.mocked ? ['plain'] : ['plain', 'governed', ...(u.secured ? ['secured'] : [])]) {
+  for (const mode of u.mocked ? (u.variants ?? ['plain']) : ['plain', 'governed', ...(u.secured ? ['secured'] : [])]) {
     const technical = mode === 'governed';
     const secured = mode === 'secured';
     const id = mode === 'plain' ? u.id : `${u.id}-${mode}`;
@@ -259,7 +259,7 @@ for (const u of USECASES) {
     }
     index.push({
       id, version: u.version, category: mode === 'plain' ? 'usecase' : 'technical', title: mode === 'plain' ? u.title : `${u.title}: ${mode}`,
-      summary: technical ? `${u.summary} Adds built-in policies: ${r.policies.join(', ')}.` : secured ? `${u.summary} Secured: authenticated connections (Basic, Client ID enforcement) with secret variables, the LLM behind a gateway URL${u.version === 'v2' ? ', outbound message logging' : ''}.` : u.summary,
+      summary: technical ? `${u.summary} Adds built-in policies: ${r.policies.join(', ')}.` : secured ? `${u.summary} Secured: authenticated connections (Basic, Client ID enforcement) with secret variables, ${u.mocked ? 'the LLM on the A²D LLM mock' : 'the LLM behind a gateway URL'}${u.version === 'v2' ? ', outbound message logging' : ''}.` : u.summary,
       agents: u.agents.length, mcps: u.mcps.length, protocols: [...new Set(u.agents.map((a) => a.proto))], policies: r.policies,
       files: Object.keys(r.files).concat('README.md'), assetId: t.slug, prefix, ...(u.mocked ? { mocked: true } : {}),
     });

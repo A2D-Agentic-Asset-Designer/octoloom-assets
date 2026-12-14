@@ -1,0 +1,207 @@
+# @dialect: AGENTFABRIC=1.0
+# Card Dispute (fully mocked): Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
+# Upstreams and the LLM are A2D mocks; see README.md for test prompts.
+
+system:
+  instructions: "You are the card dispute desk of a bank. Block the card for unknown payments; credit small or premium wrong amounts at once; send the rest to the merchant."
+
+config:
+  agent_name: "dispute-broker"
+  default_llm: @llm.default
+
+llm:
+  default:
+    target: "llm://openai_connection"
+    kind: "OpenAI"
+    model: "gpt-5.6-terra"
+    reasoning_effort: "LOW"
+
+actions:
+  get_transaction:
+    target: "mcp://transactions_mcp_connection"
+    kind: "mcp:tool"
+    tool_name: "get_transaction"
+  block_card:
+    target: "mcp://cards_mcp_connection"
+    kind: "mcp:tool"
+    tool_name: "block_card"
+  issue_credit:
+    target: "mcp://cards_mcp_connection"
+    kind: "mcp:tool"
+    tool_name: "issue_credit"
+    inputs:
+      txn_id: string
+      reason: string
+  fraud_agent:
+    target: "a2a://fraud_agent_connection"
+    kind: "a2a:send_message"
+  merchant_agent:
+    target: "a2a://merchant_agent_connection"
+    kind: "a2a:send_message"
+
+trigger disputeBrokerTrigger:
+  kind: "a2a"
+  target: "brokers://octo_cd2_dispute_broker/a2a"
+  on_message: ->
+    transition to @echo.progressExtractDispute
+
+# Step 1: one LLM call turns the request into a transaction id and a reason (allowed values).
+generator extractDispute:
+  description: "Extracts the transaction id and the dispute reason."
+  label: "Extract Dispute"
+  system:
+    instructions: |
+      Extract the transaction id (for example TX-9001) and the dispute reason from the message.
+      Use "UNKNOWN" when no transaction id is present.
+  prompt: ->
+    | {!@request.payload.message.parts[0].text}
+  outputs:
+    properties:
+      txn_id:
+        type: "string"
+        description: "Transaction id, e.g. TX-9001, or UNKNOWN"
+      reason:
+        type: "string"
+        description: "Why the payment is disputed"
+        enum:
+          - "not_recognised"
+          - "wrong_amount"
+          - "not_received"
+  on_exit: ->
+    transition to @echo.progressTransactionGate
+
+# Step 2: a gate. The subagent reads the payment and classifies amount and customer segment.
+subagent transactionGate:
+  description: "Reads the payment with the Card Transactions MCP."
+  label: "Transaction Gate"
+  system:
+    instructions: |
+      Call the transaction tool. amount_band is "small" below 50 EUR, else "large".
+      Copy the customer segment. Use only the allowed values.
+  reasoning:
+    instructions: ->
+      | Transaction: {!@generator.extractDispute.output.txn_id}. Request: {!@request.payload.message.parts[0].text}
+    actions:
+      read: @actions.get_transaction
+    max_number_of_loops: 3
+    outputs:
+      properties:
+        amount_band:
+          type: "string"
+          description: "small below 50 EUR, else large"
+          enum:
+            - "small"
+            - "large"
+        segment:
+          type: "string"
+          description: "Customer segment from the tool"
+          enum:
+            - "premium"
+            - "standard"
+        detail:
+          type: "string"
+          description: "Amount and merchant from the tool"
+  on_exit: ->
+    transition to @router.disputeRouter
+
+# Two routes. "and" binds first: small, OR (premium AND wrong amount) is credited at once.
+router disputeRouter:
+  description: "Unknown payments are treated as fraud; small or premium wrong amounts get an instant credit; the rest goes to the merchant."
+  routes:
+    - target: @echo.progressSecureCard
+      when: @generator.extractDispute.output.reason == "not_recognised"
+      label: "Fraud"
+    - target: @echo.progressInstantCredit
+      when: @subagent.transactionGate.output.amount_band == "small" or @subagent.transactionGate.output.segment == "premium" and @generator.extractDispute.output.reason == "wrong_amount"
+      label: "Instant credit"
+  otherwise:
+    target: @echo.progressContactMerchant
+
+# Step 3a: one subagent with an MCP tool and an agent: block the card, then open the fraud case.
+subagent secureCard:
+  description: "Blocks the card with the Card Services MCP, then opens a fraud case through the Fraud agent."
+  label: "Secure Card"
+  reasoning:
+    instructions: ->
+      | First block the card of {!@generator.extractDispute.output.txn_id}, then open a fraud case for it ({!@subagent.transactionGate.output.detail}). Request: {!@request.payload.message.parts[0].text}
+    actions:
+      block: @actions.block_card
+      fraud: @actions.fraud_agent
+    max_number_of_loops: 4
+  on_exit: ->
+    transition to @echo.secured
+
+echo secured:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_COMPLETED"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Unknown payment (" + @subagent.transactionGate.output.detail + "). " + @subagent.secureCard.output)]})
+
+# Step 3b: no LLM. The credit is booked with arguments bound to earlier values.
+executor instantCredit:
+  description: "Books an instant credit."
+  do: ->
+    run @actions.issue_credit
+      with txn_id = @generator.extractDispute.output.txn_id
+      with reason = @generator.extractDispute.output.reason
+  on_exit: ->
+    transition to @echo.credited
+
+echo credited:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_COMPLETED"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Instant credit for " + @generator.extractDispute.output.txn_id + " (" + @subagent.transactionGate.output.detail + "): the difference is back on your card within 1 working day.")]})
+
+# Step 3c: the merchant decides. The Merchant Disputes agent raises the dispute.
+subagent contactMerchant:
+  description: "Raises the dispute with the merchant."
+  label: "Contact Merchant"
+  reasoning:
+    instructions: ->
+      | Raise a dispute for {!@generator.extractDispute.output.txn_id} ({!@generator.extractDispute.output.reason}): {!@subagent.transactionGate.output.detail}. Request: {!@request.payload.message.parts[0].text}
+    actions:
+      dispute: @actions.merchant_agent
+  on_exit: ->
+    transition to @echo.disputed
+
+echo disputed:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_COMPLETED"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Dispute for " + @generator.extractDispute.output.txn_id + " (" + @subagent.transactionGate.output.detail + "). " + @subagent.contactMerchant.output)]})
+
+# Progress updates (octoloom#302): each one tells the caller what the broker does next, then
+# moves on to that step. With Live on, the chat shows them while the broker works. No LLM call.
+
+echo progressExtractDispute:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Extracting the transaction id and the dispute reason...")]})
+  on_exit: ->
+    transition to @generator.extractDispute
+
+echo progressTransactionGate:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Reading the payment with the Card Transactions MCP...")]})
+  on_exit: ->
+    transition to @subagent.transactionGate
+
+echo progressSecureCard:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Blocking the card with the Card Services MCP, then opens a fraud case through the Fraud agent...")]})
+  on_exit: ->
+    transition to @subagent.secureCard
+
+echo progressInstantCredit:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Booking an instant credit...")]})
+  on_exit: ->
+    transition to @executor.instantCredit
+
+echo progressContactMerchant:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Raising the dispute with the merchant...")]})
+  on_exit: ->
+    transition to @subagent.contactMerchant

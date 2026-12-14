@@ -1,0 +1,256 @@
+agentNetwork: 2.0.0
+info:
+  label: Card Dispute (fully mocked) (secured)
+  version: v1
+  description: "Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed."
+registry:
+  agents:
+    octo_cd2s_fraud_agent:
+      info:
+        label: Fraud Agent
+        description: Opens fraud cases and orders replacement cards.
+      metadata:
+        platform: MuleSoft
+        interfaces:
+          a2a_v03:
+            card:
+              name: Fraud Agent
+              description: Opens fraud cases and orders replacement cards.
+              version: 1.0.0
+              capabilities:
+                pushNotifications: false
+              defaultInputModes:
+                - application/json
+                - text/plain
+              defaultOutputModes:
+                - application/json
+                - text/plain
+              skills:
+                - id: open-fraud-case
+                  name: Open Fraud Case
+                  description: Open a fraud case for an unknown payment.
+                  tags:
+                    - fraud
+                  examples:
+                    - Open a fraud case for TX-9001
+              url: https://www.a2d-ai.com/api/platform/b7da7192-b7d7-4bd4-82e4-5cb10151f28c/a2a
+              protocolVersion: 0.3.0
+    octo_cd2s_merchant_agent:
+      info:
+        label: Merchant Disputes Agent
+        description: Raises disputes with the merchant.
+      metadata:
+        platform: AgentForce
+        interfaces:
+          a2a:
+            card:
+              name: Merchant Disputes Agent
+              description: Raises disputes with the merchant.
+              version: 1.0.0
+              capabilities:
+                pushNotifications: false
+              defaultInputModes:
+                - application/json
+                - text/plain
+              defaultOutputModes:
+                - application/json
+                - text/plain
+              skills:
+                - id: raise-dispute
+                  name: Raise Dispute
+                  description: Raise a dispute with the merchant.
+                  tags:
+                    - merchant
+                  examples:
+                    - Raise a dispute for TX-9004
+              supportedInterfaces:
+                - url: https://www.a2d-ai.com/api/platform/cfef1d14-64be-4ebe-8335-73716e631fc4/a2a
+                  protocolBinding: JSONRPC
+                  protocolVersion: "1.0"
+  mcps:
+    octo_cd2s_transactions_mcp:
+      info:
+        label: Card Transactions MCP
+        description: Card payments and customer segment.
+      metadata:
+        protocolVersion: "2025-06-18"
+        transport:
+          kind: streamableHttp
+          path: /mcp
+        tools:
+          - name: get_transaction
+            description: Get a card payment by transaction id.
+            inputSchema:
+              type: object
+              properties:
+                txn_id:
+                  type: string
+                  description: Transaction id, e.g. TX-9001
+              required:
+                - txn_id
+    octo_cd2s_cards_mcp:
+      info:
+        label: Card Services MCP
+        description: Blocks cards and books credits.
+      metadata:
+        protocolVersion: "2025-06-18"
+        transport:
+          kind: streamableHttp
+          path: /mcp
+        tools:
+          - name: block_card
+            description: Block the card of a transaction and order a replacement.
+            inputSchema:
+              type: object
+              properties:
+                txn_id:
+                  type: string
+                  description: Transaction id
+              required:
+                - txn_id
+          - name: issue_credit
+            description: Book an instant credit for a disputed payment.
+            inputSchema:
+              type: object
+              properties:
+                txn_id:
+                  type: string
+                  description: Transaction id
+                reason:
+                  type: string
+                  description: Dispute reason
+              required:
+                - txn_id
+                - reason
+  llms:
+    octo_cd2s_a2d_llm:
+      info:
+        label: A2D LLM mock
+        description: OpenAI-compatible A2D LLM mock with scripted answers
+      metadata:
+        platform: OpenAI
+        models:
+          - gpt-5.6-terra
+context:
+  connections:
+    fraud_agent_connection:
+      kind: a2a
+      ref:
+        name: octo_cd2s_fraud_agent
+      url: ${fraudAgent.url}
+      authentication:
+        kind: basic
+        username: ${fraudAgent.username}
+        password: ${fraudAgent.password}
+      policies:
+        outbound:
+          - ref:
+              name: log_upstream
+    merchant_agent_connection:
+      kind: a2a
+      ref:
+        name: octo_cd2s_merchant_agent
+      url: ${merchantAgent.url}
+      authentication:
+        kind: apikey-client-credentials
+        clientId:
+          value: ${merchantAgent.clientId}
+          name: client_id
+        clientSecret:
+          value: ${merchantAgent.clientSecret}
+          name: client_secret
+      policies:
+        outbound:
+          - ref:
+              name: log_upstream
+    transactions_mcp_connection:
+      kind: mcp
+      ref:
+        name: octo_cd2s_transactions_mcp
+      url: ${transactionsMcp.url}
+      authentication:
+        kind: apikey-client-credentials
+        clientId:
+          value: ${transactionsMcp.clientId}
+          name: client_id
+        clientSecret:
+          value: ${transactionsMcp.clientSecret}
+          name: client_secret
+      policies:
+        outbound:
+          - ref:
+              name: log_upstream
+    cards_mcp_connection:
+      kind: mcp
+      ref:
+        name: octo_cd2s_cards_mcp
+      url: ${cardsMcp.url}
+      authentication:
+        kind: basic
+        username: ${cardsMcp.username}
+        password: ${cardsMcp.password}
+      policies:
+        outbound:
+          - ref:
+              name: log_upstream
+    openai_connection:
+      kind: llm
+      ref:
+        name: octo_cd2s_a2d_llm
+      url: ${a2dLlm.url}
+      authentication:
+        kind: apiKey
+        apiKey: ${a2dLlm.apiKey}
+  policies:
+    log_upstream:
+      ref:
+        name: message-logging-outbound
+        namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+      configuration:
+        loggingConfiguration:
+          - itemName: Upstream calls
+            itemData:
+              message: '#[attributes.method ++ " " ++ attributes.requestPath]'
+              level: INFO
+              firstSection: true
+              secondSection: false
+    rate_limit:
+      ref:
+        name: rate-limiting
+        namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+      configuration:
+        rateLimits:
+          - maximumRequests: 30
+            timePeriodInMilliseconds: 60000
+        exposeHeaders: true
+brokers:
+  octo_cd2s_dispute_broker:
+    kind: AgentScript
+    implementation: ./brokers/dispute-broker.agent
+    interfaces:
+      a2a:
+        card:
+          name: Dispute Broker
+          description: "Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed."
+          version: 1.0.0
+          capabilities:
+            streaming: true
+            pushNotifications: false
+          defaultInputModes:
+            - text/plain
+          defaultOutputModes:
+            - text/plain
+          skills:
+            - id: dispute-payment
+              name: Dispute a Payment
+              description: Dispute a card payment.
+              tags:
+                - banking
+                - dispute
+              examples:
+                - I don't recognise transaction TX-9001
+                - My order TX-9004 never arrived
+        policies:
+          inbound:
+            - ref:
+                name: rate_limit

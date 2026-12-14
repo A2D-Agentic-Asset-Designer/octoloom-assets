@@ -24,6 +24,7 @@ An LLM broker reads its instructions and picks agents and MCP tools.
 | [Fleet Maintenance (fully mocked)](v1-fleet-maintenance/README.md) | Fully mocked | 2 | 4 | 0 |
 | [Hotel Concierge (fully mocked)](v1-hotel-concierge/README.md) | Fully mocked | 2 | 1 | 0 |
 | [Library Services (fully mocked)](v1-library-services/README.md) | Fully mocked | 2 | 3 | 0 |
+| [Parcel Delivery (fully mocked)](v1-parcel-delivery/README.md) | Fully mocked | 2 | 3 | 0 |
 | [Customer Service Broker: governed](v1-customer-service-governed/README.md) | Governed | 4 | 1 | 5 |
 | [Employee Onboarding: governed](v1-employee-onboarding-governed/README.md) | Governed | 3 | 2 | 6 |
 | [HR Leave Requests: governed](v1-hr-leave-governed/README.md) | Governed | 2 | 2 | 6 |
@@ -34,6 +35,7 @@ An LLM broker reads its instructions and picks agents and MCP tools.
 | [HR Leave Requests: secured](v1-hr-leave-secured/README.md) | Secured | 2 | 2 | 1 |
 | [Patient Intake (demo data): secured](v1-patient-intake-secured/README.md) | Secured | 3 | 1 | 1 |
 | [IDMC Customer Data Steward (needs Informatica IDMC)](v1-idmc-customer-steward/README.md) | IDMC | 0 | 4 | 0 |
+| [Parcel Delivery (fully mocked): governed](v1-parcel-delivery-governed/README.md) | Fully mocked | 2 | 3 | 6 |
 
 ## Deterministic networks (Agent Network 2.0, AgentScript)
 
@@ -49,7 +51,9 @@ AgentScript flows decide every step: routers, gates, executors.
 | [Marketing Campaign Studio](v2-campaign-studio/README.md) | Use case | 2 | 4 | 0 |
 | [Retail Returns](v2-retail-returns/README.md) | Use case | 2 | 1 | 0 |
 | [Supply Chain Disruption](v2-supply-chain/README.md) | Use case | 4 | 3 | 0 |
+| [Card Dispute (fully mocked)](v2-card-dispute/README.md) | Fully mocked | 2 | 2 | 0 |
 | [Event Ticketing (fully mocked)](v2-event-ticketing/README.md) | Fully mocked | 2 | 2 | 0 |
+| [Flight Rebooking (fully mocked)](v2-flight-rebooking/README.md) | Fully mocked | 3 | 2 | 0 |
 | [Utility Outage (fully mocked)](v2-utility-outage/README.md) | Fully mocked | 3 | 2 | 0 |
 | [Warranty Repair (fully mocked)](v2-warranty-repair/README.md) | Fully mocked | 3 | 1 | 0 |
 | [Field Service Dispatch: governed](v2-field-service-governed/README.md) | Governed | 3 | 4 | 5 |
@@ -64,6 +68,8 @@ AgentScript flows decide every step: routers, gates, executors.
 | [KYC / AML Onboarding: secured](v2-kyc-onboarding-secured/README.md) | Secured | 2 | 3 | 2 |
 | [Supply Chain Disruption: secured](v2-supply-chain-secured/README.md) | Secured | 4 | 3 | 2 |
 | [IDMC Data Trust (needs Informatica IDMC)](v2-idmc-data-trust/README.md) | IDMC | 0 | 4 | 0 |
+| [Flight Rebooking (fully mocked): governed](v2-flight-rebooking-governed/README.md) | Fully mocked | 3 | 2 | 6 |
+| [Card Dispute (fully mocked): secured](v2-card-dispute-secured/README.md) | Fully mocked | 2 | 2 | 2 |
 
 ---
 The tutorials are generated from the bundled templates with `tutorials/tools/build.py` and updated when the templates change. Screenshots use fake data.

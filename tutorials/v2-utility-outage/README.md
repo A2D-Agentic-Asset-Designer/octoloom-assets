@@ -158,7 +158,7 @@ This template needs no OpenAI key: its LLM is an **A²D LLM mock** with scripted
 
 - the project LLM `a2d_octoloom_utility_outage_llm` (`registry.llms`) and its connection `a2d_octoloom_utility_outage_llm_connection` to the mock URL (no Exchange dependency);
 - the variables `a2dOctoloomUtilityOutageLlm.url` (the mock URL) and `a2dOctoloomUtilityOutageLlm.apiKey` (the placeholder key `a2d-mock-key`, any value works) in `exchange.json`;
-- the broker LLM: the flow's `default` model now targets `llm://a2d_octoloom_utility_outage_llm_connection` with the model `gpt-5-mini`.
+- the broker LLM: the flow's `default` model now targets `llm://a2d_octoloom_utility_outage_llm_connection` with the model `gpt-5.6-terra`.
 
 Keep these names: the rest of this tutorial uses them. Then remove the starter OpenAI LLM: select its card (**openai**, below the broker) and click **Remove from network** (trash icon) in the inspector. It removes the OpenAI connection and its `exchange.json` dependency. The Problems bar then shows **Variable openai.apiKey is declared in exchange.json but not used**: click **Remove it**.
 
@@ -408,7 +408,7 @@ Run **Validate** from the canvas CLI menu and fix anything in the Problems bar. 
 
 ## Next
 
-- Previous: [Event Ticketing (fully mocked)](../v2-event-ticketing/README.md)
+- Previous: [Flight Rebooking (fully mocked)](../v2-flight-rebooking/README.md)
 - Next: [Warranty Repair (fully mocked)](../v2-warranty-repair/README.md)
 - [All tutorials](../README.md)
 

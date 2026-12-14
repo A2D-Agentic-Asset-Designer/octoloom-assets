@@ -1,0 +1,299 @@
+schemaVersion: 1.0.0
+label: Parcel Delivery (fully mocked) (governed)
+brokers:
+  octo_pd1g_parcel-broker:
+    card:
+      protocolVersion: 0.3.0
+      name: octo_pd1g_parcel-broker
+      description: "A parcel desk tracks parcels, redirects a missed delivery to a pick-up locker and opens claims for damaged parcels: two agents, three tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed."
+      url: ${ingressgw.url}/octo_pd1g_parcel-broker
+      version: 1.0.0
+      capabilities:
+        streaming: false
+        pushNotifications: false
+        stateTransitionHistory: false
+      defaultInputModes:
+        - application/json
+        - text/plain
+      defaultOutputModes:
+        - application/json
+        - text/plain
+      skills:
+        - id: parcel-request
+          name: Parcel Request
+          description: Tracking, redelivery to a locker and damage claims.
+          tags:
+            - parcel
+          examples:
+            - Where is parcel PX-4100?
+            - PX-4300 arrived damaged
+    spec:
+      llm:
+        ref:
+          name: octo_pd1g_openai
+        configuration:
+          model: gpt-5.6-terra
+          openAI:
+            reasoningEffort: LOW
+      instructions:
+        - You are the customer desk of a parcel service.
+        - Always read the parcel first with the tracking tool (for example PX-4100).
+        - For a missed delivery that should go to a locker, find a locker for the postcode and ask the Redelivery agent to redirect the parcel.
+        - For a damaged parcel, ask the Claims agent to open a claim with the declared value.
+        - Answer with the references, places and times.
+      links:
+        - agent:
+            ref:
+              name: octo_pd1g_redelivery-agent
+        - agent:
+            ref:
+              name: octo_pd1g_claims-agent
+      tools:
+        - mcp:
+            ref:
+              name: octo_pd1g_tracking-mcp
+            allowed:
+              - track_parcel
+        - mcp:
+            ref:
+              name: octo_pd1g_lockers-mcp
+            allowed:
+              - find_locker
+        - mcp:
+            ref:
+              name: octo_pd1g_address-mcp
+            allowed:
+              - get_address
+      maxNumberOfLoops: 25
+      maxConsecutiveErrors: 3
+      taskTimeoutSecs: 90
+      policies:
+        - ref:
+            name: rate-limiting
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            rateLimits:
+              - maximumRequests: 60
+                timePeriodInMilliseconds: 60000
+            exposeHeaders: true
+llmProviders:
+  octo_pd1g_openai:
+    label: A2D LLM mock
+    description: OpenAI-compatible A2D LLM mock with scripted answers
+    metadata:
+      platform: OpenAI
+      models:
+        - gpt-5.6-terra
+connections:
+  openai-connection:
+    kind: llm
+    ref:
+      name: octo_pd1g_openai
+    spec:
+      url: ${a2dLlm.url}/
+      configuration:
+        apiKey: ${a2dLlm.apiKey}
+        timeout: 600000
+  tracking-mcp-connection:
+    kind: mcp
+    ref:
+      name: octo_pd1g_tracking-mcp
+    spec:
+      url: ${trackingMcp.url}
+      policies:
+        - ref:
+            name: mcp-pii-detector
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            entities:
+              - Email
+              - US SSN
+              - Credit Card
+              - Phone Number
+            action: Log and mask
+  lockers-mcp-connection:
+    kind: mcp
+    ref:
+      name: octo_pd1g_lockers-mcp
+    spec:
+      url: ${lockersMcp.url}
+      policies:
+        - ref:
+            name: mcp-schema-validation
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            validateToolSchema: true
+        - ref:
+            name: header-injection
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            inboundHeaders:
+              - key: x-octoloom-source
+                value: parcel-delivery-governed-v1
+  address-mcp-connection:
+    kind: mcp
+    ref:
+      name: octo_pd1g_address-mcp
+    spec:
+      url: ${addressMcp.url}
+      policies:
+        - ref:
+            name: mcp-pii-detector
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            entities:
+              - Email
+              - US SSN
+              - Credit Card
+              - Phone Number
+            action: Log and mask
+  redelivery-agent-connection:
+    kind: agent
+    ref:
+      name: octo_pd1g_redelivery-agent
+    spec:
+      url: ${redeliveryAgent.url}
+      policies:
+        - ref:
+            name: a-two-a-pii-detector
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            entities:
+              - Email
+              - US SSN
+              - Credit Card
+            action: Log
+  claims-agent-connection:
+    kind: agent
+    ref:
+      name: octo_pd1g_claims-agent
+    spec:
+      url: ${claimsAgent.url}
+      policies:
+        - ref:
+            name: header-injection
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            inboundHeaders:
+              - key: x-correlation-source
+                value: octo_pd1g_parcel-broker
+        - ref:
+            name: a-two-a-prompt-decorator
+            namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+          configuration:
+            textDecorators:
+              - text: "#['Answer concisely and never include personal data.']"
+mcpServers:
+  octo_pd1g_tracking-mcp:
+    label: Parcel Tracking MCP
+    description: Parcel status and history.
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: track_parcel
+          description: Get the status of a parcel.
+          inputSchema:
+            type: object
+            properties:
+              parcel_id:
+                type: string
+                description: Parcel id, e.g. PX-4100
+            required:
+              - parcel_id
+  octo_pd1g_lockers-mcp:
+    label: Pick-up Lockers MCP
+    description: Pick-up lockers by postcode.
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: find_locker
+          description: Find a free pick-up locker near a postcode.
+          inputSchema:
+            type: object
+            properties:
+              postcode:
+                type: string
+                description: Swiss postcode, e.g. 8004
+            required:
+              - postcode
+  octo_pd1g_address-mcp:
+    label: Address Book MCP
+    description: Delivery addresses of customers.
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get_address
+          description: Get the delivery address of a parcel.
+          inputSchema:
+            type: object
+            properties:
+              parcel_id:
+                type: string
+                description: Parcel id
+            required:
+              - parcel_id
+agents:
+  octo_pd1g_redelivery-agent:
+    label: Redelivery Agent
+    description: Redirects parcels to lockers or a new date.
+    metadata:
+      platform: MuleSoft
+      protocol: a2a
+    card:
+      name: Redelivery Agent
+      description: Redirects parcels to lockers or a new date.
+      url: ${redeliveryAgent.url}
+      protocolVersion: 0.3.0
+      version: 1.0.0
+      capabilities:
+        streaming: false
+        pushNotifications: false
+      defaultInputModes:
+        - application/json
+        - text/plain
+      defaultOutputModes:
+        - application/json
+        - text/plain
+      skills:
+        - id: redirect-parcel
+          name: Redirect Parcel
+          description: Redirect a parcel to a pick-up locker.
+          tags:
+            - redelivery
+          examples:
+            - Redirect PX-4200 to locker LK-8004-B
+  octo_pd1g_claims-agent:
+    label: Claims Agent
+    description: Opens damage and loss claims.
+    metadata:
+      platform: Snowflake
+      protocol: a2a
+    card:
+      name: Claims Agent
+      description: Opens damage and loss claims.
+      url: ${claimsAgent.url}
+      protocolVersion: 0.3.0
+      version: 1.0.0
+      capabilities:
+        streaming: false
+        pushNotifications: false
+      defaultInputModes:
+        - application/json
+        - text/plain
+      defaultOutputModes:
+        - application/json
+        - text/plain
+      skills:
+        - id: open-claim
+          name: Open Claim
+          description: Open a claim for a damaged parcel.
+          tags:
+            - claims
+          examples:
+            - Open a damage claim for PX-4300

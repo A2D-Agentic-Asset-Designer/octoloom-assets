@@ -110,7 +110,7 @@ def as_dropped(t, y, ex, flow):
     if v == 'v1':
         (ok, old), = y['llmProviders'].items()
         oc = next(k for k, c in y['connections'].items() if c.get('kind') == 'llm')
-        y['llmProviders'] = {key: {'label': f'{name} (A²D mock)', 'description': f'Scripted OpenAI-compatible LLM for the Octoloom {t["assetId"].rsplit("-", 1)[0]} template (fully mocked).', 'metadata': {'platform': 'OpenAI', 'models': ['gpt-5-mini']}}}
+        y['llmProviders'] = {key: {'label': f'{name} (A²D mock)', 'description': f'Scripted OpenAI-compatible LLM for the Octoloom {t["assetId"].rsplit("-", 1)[0]} template (fully mocked).', 'metadata': {'platform': 'OpenAI', 'models': ['gpt-5.6-terra']}}}
         cs = {}
         for k, c in y['connections'].items():
             if k == oc: cs[conn] = {'kind': 'llm', 'ref': {'name': key}, 'spec': {'url': '${%s.url}' % grp, 'configuration': {'apiKey': '${%s.apiKey}' % grp}}}
@@ -119,7 +119,7 @@ def as_dropped(t, y, ex, flow):
         for b in y['brokers'].values(): b['spec']['llm']['ref'] = {'name': key}
     else:
         reg = y['registry']; (ok, old), = reg['llms'].items()
-        reg['llms'] = {key: {'info': {'label': f'{name} (A²D mock)', 'description': f'Scripted OpenAI-compatible LLM for the Octoloom {t["assetId"].rsplit("-", 1)[0]} template (fully mocked).'}, 'metadata': {'platform': 'OpenAI', 'models': ['gpt-5-mini']}}}
+        reg['llms'] = {key: {'info': {'label': f'{name} (A²D mock)', 'description': f'Scripted OpenAI-compatible LLM for the Octoloom {t["assetId"].rsplit("-", 1)[0]} template (fully mocked).'}, 'metadata': {'platform': 'OpenAI', 'models': ['gpt-5.6-terra']}}}
         cc = y['context']['connections']
         oc = next(k for k, c in cc.items() if c.get('kind') == 'llm')
         y['context']['connections'] = {**{k: c for k, c in cc.items() if k != oc}, conn: {'kind': 'llm', 'ref': {'name': key}, 'url': '${%s.url}' % grp, 'authentication': {'kind': 'apiKey', 'apiKey': '${%s.apiKey}' % grp}}}
@@ -159,7 +159,7 @@ llm:
   default:
     target: "llm://openai_connection"
     kind: "OpenAI"
-    model: "gpt-5-mini"
+    model: "gpt-5.6-terra"
 
 actions:
 
@@ -194,7 +194,7 @@ def stage(y, v, upto):
     if v == 'v1':
         if n < order.index('links'):
             b['spec'].update({'instructions': ['You are a helpful broker. Route each request to the best agent or tool.'], 'links': [], 'tools': [], 'taskTimeoutSecs': 60})
-            b['spec']['llm']['configuration'] = {'model': 'gpt-5-mini'}
+            b['spec']['llm']['configuration'] = {'model': 'gpt-5.6-terra'}
             b['spec'].pop('policies', None)
         if n < order.index('agents'): s.pop('agents', None)
         if n < order.index('mcps'): s.pop('mcpServers', None)
@@ -312,7 +312,7 @@ def path3(t, m, img, n0=1):
         L += ["This template needs no OpenAI key: its LLM is an **A²D LLM mock** with scripted answers. Open the **Asset Palette** (Octoloom side bar), pick the **A²D** tab and the **LLMs** filter, then drag **" + mock_name(t) + "** onto the broker card. The drop writes everything the LLM needs:", '',
               f"- the project LLM `{lk}` " + ('(`llmProviders`)' if v == 'v1' else '(`registry.llms`)') + f" and its connection `{lc}` to the mock URL (no Exchange dependency);",
               f"- the variables `{lg}.url` (the mock URL) and `{lg}.apiKey` (the placeholder key `a2d-mock-key`, any value works) in `exchange.json`;",
-              ('- the broker LLM: the broker now uses the mock with its model `gpt-5-mini`.' if v == 'v1' else f"- the broker LLM: the flow's `default` model now targets `llm://{lc}` with the model `gpt-5-mini`."), '',
+              ('- the broker LLM: the broker now uses the mock with its model `gpt-5.6-terra`.' if v == 'v1' else f"- the broker LLM: the flow's `default` model now targets `llm://{lc}` with the model `gpt-5.6-terra`."), '',
               "Keep these names: the rest of this tutorial uses them. Then remove the starter OpenAI LLM: select its card (**" + ('OpenAI' if v == 'v1' else 'openai') + "**, below the broker) and click **Remove from network** (trash icon) in the inspector. It removes the OpenAI connection" + (' and its `exchange.json` dependency' if v == 'v2' else '') + ". The Problems bar then shows **Variable openai.apiKey is declared in exchange.json but not used**: click **Remove it**.", '',
               img('scratch-llm', 'The A²D LLM mock on the broker after the drop'), '']
 

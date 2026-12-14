@@ -1,0 +1,220 @@
+# @dialect: AGENTFABRIC=1.0
+# Flight Rebooking (fully mocked): Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
+# Upstreams and the LLM are A2D mocks; see README.md for test prompts.
+
+system:
+  instructions: "You are the disruption desk of an airline. Rebook cancelled flights and long delays of Gold members; compensate the other delays."
+
+config:
+  agent_name: "rebooking-broker"
+  default_llm: @llm.default
+
+llm:
+  default:
+    target: "llm://openai_connection"
+    kind: "OpenAI"
+    model: "gpt-5.6-terra"
+    reasoning_effort: "LOW"
+
+actions:
+  get_flight_status:
+    target: "mcp://flight_ops_mcp_connection"
+    kind: "mcp:tool"
+    tool_name: "get_flight_status"
+  hold_alternative:
+    target: "mcp://seats_mcp_connection"
+    kind: "mcp:tool"
+    tool_name: "hold_alternative"
+    inputs:
+      booking_ref: string
+      tier: string
+  rebooking_agent:
+    target: "a2a://rebooking_agent_connection"
+    kind: "a2a:send_message"
+  notify_agent:
+    target: "a2a://notify_agent_connection"
+    kind: "a2a:send_message"
+  compensation_agent:
+    target: "a2a://compensation_agent_connection"
+    kind: "a2a:send_message"
+
+trigger rebookingBrokerTrigger:
+  kind: "a2a"
+  target: "brokers://octo_fr2_rebooking_broker/a2a"
+  on_message: ->
+    transition to @echo.progressExtractTrip
+
+# Step 1: one LLM call turns the request into a booking reference.
+generator extractTrip:
+  description: "Extracts the booking reference and what the traveller asks for."
+  label: "Extract Trip"
+  system:
+    instructions: |
+      Extract the booking reference (for example BK-7001) and a short request from the message.
+      Use "UNKNOWN" when no booking reference is present.
+  prompt: ->
+    | {!@request.payload.message.parts[0].text}
+  outputs:
+    properties:
+      booking_ref:
+        type: "string"
+        description: "Booking reference, e.g. BK-7001, or UNKNOWN"
+      request:
+        type: "string"
+        description: "What the traveller asks for"
+  on_exit: ->
+    transition to @echo.progressDisruptionGate
+
+# Step 2: a gate. The subagent reads the flight status and the member tier (allowed values).
+subagent disruptionGate:
+  description: "Reads the flight status and the member tier with the Flight Operations MCP."
+  label: "Disruption Gate"
+  system:
+    instructions: |
+      Call the flight status tool for the booking and copy its status and tier.
+      Use only the allowed values.
+  reasoning:
+    instructions: ->
+      | Booking: {!@generator.extractTrip.output.booking_ref}. Request: {!@request.payload.message.parts[0].text}
+    actions:
+      status: @actions.get_flight_status
+    max_number_of_loops: 3
+    outputs:
+      properties:
+        status:
+          type: "string"
+          description: "Flight status from the tool"
+          enum:
+            - "cancelled"
+            - "delayed"
+            - "on_time"
+        tier:
+          type: "string"
+          description: "Member tier from the tool"
+          enum:
+            - "gold"
+            - "silver"
+            - "standard"
+        detail:
+          type: "string"
+          description: "Flight, delay or reason from the tool"
+  on_exit: ->
+    transition to @router.disruptionRouter
+
+# Two routes. "and" binds first: cancelled, OR (delayed AND gold) is rebooked.
+router disruptionRouter:
+  description: "Cancelled flights, and delays of Gold members, are rebooked; other delays get compensation; on-time flights get their status."
+  routes:
+    - target: @echo.progressHoldSeat
+      when: @subagent.disruptionGate.output.status == "cancelled" or @subagent.disruptionGate.output.status == "delayed" and @subagent.disruptionGate.output.tier == "gold"
+      label: "Rebook"
+    - target: @echo.progressCompensate
+      when: @subagent.disruptionGate.output.status == "delayed"
+      label: "Compensate"
+  otherwise:
+    target: @echo.onTime
+
+# Step 3a: no LLM. The seat is held with arguments bound to earlier values.
+executor holdSeat:
+  description: "Holds a seat on the next alternative flight."
+  do: ->
+    run @actions.hold_alternative
+      with booking_ref = @generator.extractTrip.output.booking_ref
+      with tier = @subagent.disruptionGate.output.tier
+  on_exit: ->
+    transition to @echo.progressRebook
+
+subagent rebook:
+  description: "Issues the new ticket through the Rebooking agent."
+  label: "Rebook"
+  reasoning:
+    instructions: ->
+      | Issue a new ticket for {!@generator.extractTrip.output.booking_ref} ({!@subagent.disruptionGate.output.tier} member) on the held seat. {!@subagent.disruptionGate.output.detail}. Request: {!@request.payload.message.parts[0].text}
+    actions:
+      rebook: @actions.rebooking_agent
+  on_exit: ->
+    transition to @echo.progressNotifyTraveller
+
+subagent notifyTraveller:
+  description: "Sends the new itinerary through the Notification agent."
+  label: "Notify Traveller"
+  reasoning:
+    instructions: ->
+      | Send the new itinerary of {!@generator.extractTrip.output.booking_ref} to the traveller. Request: {!@request.payload.message.parts[0].text}
+    actions:
+      notify: @actions.notify_agent
+  on_exit: ->
+    transition to @echo.rebooked
+
+echo rebooked:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_COMPLETED"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Rebooked: " + @subagent.disruptionGate.output.detail + ". " + @subagent.rebook.output + " " + @subagent.notifyTraveller.output)]})
+
+# Step 3b: a delay without rebooking. The Compensation agent grants a voucher.
+subagent compensate:
+  description: "Grants a voucher through the Compensation agent."
+  label: "Compensate"
+  reasoning:
+    instructions: ->
+      | Compensate the delay of {!@generator.extractTrip.output.booking_ref}: {!@subagent.disruptionGate.output.detail}. Request: {!@request.payload.message.parts[0].text}
+    actions:
+      compensate: @actions.compensation_agent
+  on_exit: ->
+    transition to @echo.compensated
+
+echo compensated:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_COMPLETED"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Delayed: " + @subagent.disruptionGate.output.detail + ". " + @subagent.compensate.output)]})
+
+# Step 3c: nothing to do.
+echo onTime:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_COMPLETED"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Booking " + @generator.extractTrip.output.booking_ref + ": " + @subagent.disruptionGate.output.detail + ".")]})
+
+# Progress updates (octoloom#302): each one tells the caller what the broker does next, then
+# moves on to that step. With Live on, the chat shows them while the broker works. No LLM call.
+
+echo progressExtractTrip:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Extracting the booking reference and what the traveller asks for...")]})
+  on_exit: ->
+    transition to @generator.extractTrip
+
+echo progressDisruptionGate:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Reading the flight status and the member tier with the Flight Operations MCP...")]})
+  on_exit: ->
+    transition to @subagent.disruptionGate
+
+echo progressHoldSeat:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Holding a seat on the next alternative flight...")]})
+  on_exit: ->
+    transition to @executor.holdSeat
+
+echo progressRebook:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Issuing the new ticket through the Rebooking agent...")]})
+  on_exit: ->
+    transition to @subagent.rebook
+
+echo progressNotifyTraveller:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Sending the new itinerary through the Notification agent...")]})
+  on_exit: ->
+    transition to @subagent.notifyTraveller
+
+echo progressCompensate:
+  kind: "a2a:status_update_event"
+  state: "TASK_STATE_WORKING"
+  message: a2a.message({messageId: uuid(), parts: [a2a.textPart("Granting a voucher through the Compensation agent...")]})
+  on_exit: ->
+    transition to @subagent.compensate

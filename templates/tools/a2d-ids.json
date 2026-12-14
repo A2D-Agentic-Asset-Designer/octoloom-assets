@@ -267,5 +267,43 @@
       "field_ticket_mcp": "6195b27b-2993-4800-98ce-c789473c1bf2"
     },
     "llm": "95a3d68c-3353-453d-9d4b-1d6ebec98e49"
+  },
+  "v2-flight-rebooking": {
+    "project": null,
+    "agents": {
+      "rebooking_agent": "083035e1-e067-4c6b-8eaf-f7843f22b6b4",
+      "compensation_agent": "fbe79f8e-9247-43b3-9d1c-a6bba72aa787",
+      "notify_agent": "040d8a4d-b5c2-43a7-ba3e-404c3526faed"
+    },
+    "mcps": {
+      "flight_ops_mcp": "b511a16c-7818-4a47-a150-38b2e13ae618",
+      "seats_mcp": "9e4a05e0-fbf1-4770-b6e4-7651b30a07a0"
+    },
+    "llm": "0b80c67c-774b-444b-8324-e40298d13b33"
+  },
+  "v2-card-dispute": {
+    "project": null,
+    "agents": {
+      "fraud_agent": "b7da7192-b7d7-4bd4-82e4-5cb10151f28c",
+      "merchant_agent": "cfef1d14-64be-4ebe-8335-73716e631fc4"
+    },
+    "mcps": {
+      "transactions_mcp": "6fe2f4a7-98e9-46e3-9ca7-02ec3e2cb4ae",
+      "cards_mcp": "4bc33520-8bbb-4b30-84d7-aa20ba819682"
+    },
+    "llm": "8a8bf8f5-5de4-4173-9f1a-d413b35e7758"
+  },
+  "v1-parcel-delivery": {
+    "project": null,
+    "agents": {
+      "redelivery-agent": "59e84466-1772-4413-8e5f-fadc7a95d3df",
+      "claims-agent": "ea2a0401-9d51-4e4e-91be-a4233f0ca2f2"
+    },
+    "mcps": {
+      "tracking-mcp": "d68a50bc-2e61-440b-8e93-7e9c5e857740",
+      "lockers-mcp": "b6332438-1b45-4daa-b512-8d9fb46310bd",
+      "address-mcp": "076c60d8-c87a-4f50-a8cf-8abd8e95dc48"
+    },
+    "llm": "87fce565-5b53-4d82-b258-8f1887d1c63d"
   }
 }

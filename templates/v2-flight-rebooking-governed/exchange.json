@@ -1,0 +1,108 @@
+{
+  "main": "agent-network.yaml",
+  "name": "flight-rebooking-governed-v2",
+  "classifier": "agentic-network",
+  "descriptorVersion": "1.0.0",
+  "apiVersion": "v1",
+  "tags": [
+    "octoloom-example"
+  ],
+  "metadata": {
+    "variables": {
+      "a2dLlm": {
+        "url": {
+          "description": "A2D LLM mock base URL (OpenAI-compatible)",
+          "default": "https://www.a2d-ai.com/api/platform/0b80c67c-774b-444b-8324-e40298d13b33/llm/v1",
+          "secret": false
+        },
+        "apiKey": {
+          "description": "A2D LLM mock key (any value works)",
+          "default": "a2d-mock-key",
+          "secret": true
+        }
+      },
+      "rebookingAgent": {
+        "url": {
+          "description": "Rebooking Agent (A2D mock, A2A 0.3.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/083035e1-e067-4c6b-8eaf-f7843f22b6b4/a2a",
+          "secret": false
+        }
+      },
+      "compensationAgent": {
+        "url": {
+          "description": "Compensation Agent (A2D mock, A2A 1.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/fbe79f8e-9247-43b3-9d1c-a6bba72aa787/a2a",
+          "secret": false
+        }
+      },
+      "notifyAgent": {
+        "url": {
+          "description": "Traveller Notification Agent (A2D mock, A2A 1.0) URL",
+          "default": "https://www.a2d-ai.com/api/platform/040d8a4d-b5c2-43a7-ba3e-404c3526faed/a2a",
+          "secret": false
+        }
+      },
+      "flightOpsMcp": {
+        "url": {
+          "description": "Flight Operations MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/b511a16c-7818-4a47-a150-38b2e13ae618/",
+          "secret": false
+        }
+      },
+      "seatsMcp": {
+        "url": {
+          "description": "Seat Inventory MCP (A2D mock) base URL",
+          "default": "https://www.a2d-ai.com/api/platform/9e4a05e0-fbf1-4770-b6e4-7651b30a07a0/",
+          "secret": false
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "a-two-a-pii-detector",
+      "version": "1.0.2"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "header-injection",
+      "version": "1.3.3"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "a2a-v1-pii-detector",
+      "version": "1.0.0"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "mcp-pii-detector",
+      "version": "1.0.1"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "mcp-schema-validation",
+      "version": "1.3.0"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+      "assetId": "rate-limiting",
+      "version": "1.5.1"
+    }
+  ],
+  "groupId": "${organizationId}",
+  "assetId": "flight-rebooking-governed-v2",
+  "version": "1.0.0"
+}
