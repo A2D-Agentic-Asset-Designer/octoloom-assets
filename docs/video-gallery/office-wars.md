@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-office-wars/ow/office-wars-trailer.png"
+description: "Shadow AI has taken over the office. A series of 35-second shorts: the Octoloom squad finds the hidden agents, registers them and brings them under Agent Fabric governance. Start with the trailer."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # Office Wars

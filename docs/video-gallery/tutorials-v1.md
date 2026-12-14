@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-employee-onboarding.png"
+description: "The walkthroughs of the probabilistic tutorials."
+---
+
 <span class="ol-pill">Video Gallery · Tutorials</span>
 
 # Probabilistic tutorial videos

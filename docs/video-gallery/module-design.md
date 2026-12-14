@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/prob-vs-det.png"
+description: "The videos of the Design module."
+---
+
 <span class="ol-pill">Video Gallery · Modules</span>
 
 # Design

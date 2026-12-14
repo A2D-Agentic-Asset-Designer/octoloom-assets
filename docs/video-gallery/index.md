@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png"
+description: "Every Octoloom video in one place. Short feature videos, three to five minutes each, and one walkthrough per tutorial. Click a card to play it; search or pick a filter to narrow the list."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # Video Gallery

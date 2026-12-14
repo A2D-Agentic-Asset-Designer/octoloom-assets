@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-employee-onboarding.png"
+description: "The videos of the use cases templates."
+---
+
 <span class="ol-pill">Video Gallery · Templates</span>
 
 # Use cases

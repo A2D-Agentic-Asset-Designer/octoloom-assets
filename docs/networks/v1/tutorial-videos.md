@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-employee-onboarding.png"
+description: "Every probabilistic tutorial on video: build it from scratch, then deploy and chat."
+---
+
 <span class="ol-pill">Agent Networks · Probabilistic</span>
 
 # Probabilistic tutorial videos

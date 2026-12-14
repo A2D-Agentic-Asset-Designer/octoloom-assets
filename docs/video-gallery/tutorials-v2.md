@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-insurance-claims.png"
+description: "The walkthroughs of the deterministic tutorials."
+---
+
 <span class="ol-pill">Video Gallery · Tutorials</span>
 
 # Deterministic tutorial videos

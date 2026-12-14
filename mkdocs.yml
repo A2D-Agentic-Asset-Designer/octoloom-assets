@@ -52,6 +52,7 @@ extra:
   version: "0.9.31"
   installs: "214"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
+  public: https://octoloom.a2d-ai.com/
   social:
     - icon: material/microsoft-visual-studio-code
       link: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom

@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-hotel-concierge.png"
+description: "The videos of the fully mocked templates."
+---
+
 <span class="ol-pill">Video Gallery · Templates</span>
 
 # Fully mocked

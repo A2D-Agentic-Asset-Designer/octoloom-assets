@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-insurance-claims.png"
+description: "Every deterministic tutorial on video: build it from scratch, then deploy and chat."
+---
+
 <span class="ol-pill">Agent Networks · Deterministic</span>
 
 # Deterministic tutorial videos

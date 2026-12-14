@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-employee-onboarding.png"
+description: "One walkthrough per tutorial: build the network from scratch, then deploy and chat."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # Tutorial videos

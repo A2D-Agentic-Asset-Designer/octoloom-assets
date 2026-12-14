@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/templates.png"
+description: "The videos of the Start module."
+---
+
 <span class="ol-pill">Video Gallery · Modules</span>
 
 # Start

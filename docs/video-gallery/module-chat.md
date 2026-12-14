@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/chat-traces-tracer.png"
+description: "The videos of the Chat and observe module."
+---
+
 <span class="ol-pill">Video Gallery · Modules</span>
 
 # Chat and observe

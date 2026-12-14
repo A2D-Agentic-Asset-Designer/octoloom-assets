@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v2-insurance-claims.png"
+description: "Every deterministic template on video, by kind."
+---
+
 <span class="ol-pill">Agent Networks · Deterministic</span>
 
 # Deterministic template videos

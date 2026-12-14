@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/starter.png"
+description: "Octoloom in one tour."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # Product tour

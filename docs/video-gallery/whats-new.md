@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/feat/whats-new-0.9.31.png"
+description: "One narrated video per release: its new and changed features, shown live in Octoloom. Newest first."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # What's New

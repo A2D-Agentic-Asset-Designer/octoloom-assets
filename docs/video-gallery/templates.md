@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/tut/tut-v1-employee-onboarding.png"
+description: "Every template, built from scratch on video, by kind."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # Template videos

@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/templates.png"
+description: "Every feature video, by module."
+---
+
 <span class="ol-pill">Video Gallery</span>
 
 # Modules

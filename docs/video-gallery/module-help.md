@@ -1,3 +1,8 @@
+---
+image: "https://a2d-agentic-asset-designer.github.io/octoloom-videos/feat/explain.png"
+description: "The videos of the Help module."
+---
+
 <span class="ol-pill">Video Gallery · Modules</span>
 
 # Help
