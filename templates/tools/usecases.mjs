@@ -1,6 +1,9 @@
 // Use-case definitions for the Octoloom example templates. Every agent and MCP server here is a
 // fresh A2D mock (see generate.mjs). No credentials: the LLM key is a deploy-time secret variable.
 //
+// A²D agent mocks match only the FIRST text part of the A2A message. Governed v1 templates put an
+// a-two-a-prompt-decorator text first, so the keyword replies never match there and the default answers:
+// for agents behind a decorator, the fallback must carry every scripted reply with its case (#502).
 // Agent:  { key, name, description, platform, proto: '0.3.0' | '1.0', skills: [...], replies: [[keyword, text], ...], fallback }
 // MCP:    { key, name, description, tools: [{ name, description, input: {prop: [type, description]}, required, cases: [[prop, value, json]], fallback }] }
 
@@ -29,7 +32,7 @@ export const USECASES = [
       { key: 'it-provisioning-agent', name: 'IT Provisioning Agent', platform: 'Azure', proto: '0.3.0', description: 'Orders laptops and provisions email, SSO and collaboration accounts.',
         skills: [sk('provision-it', 'Provision IT', 'Order equipment and create the accounts a role needs.', ['Order a laptop for E-1001', 'Create email and SSO accounts for E-1001'], ['it', 'provisioning'])],
         replies: [['laptop', 'Laptop order LT-5531 (14" developer profile) placed for E-1001, delivery 2026-11-14.'], ['account', 'Email jane.rivera@example.com, SSO and chat accounts created for E-1001. Temporary credentials go to the manager.']],
-        fallback: 'IT Provisioning: equipment and accounts are ready.' },
+        fallback: 'IT Provisioning. For a laptop: Laptop order LT-5531 (14" developer profile) placed for E-1001, delivery 2026-11-14. For accounts: Email jane.rivera@example.com, SSO and chat accounts created for E-1001. Temporary credentials go to the manager.' },
       { key: 'facilities-agent', name: 'Facilities Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Assigns desks, parking and building badges.',
         skills: [sk('assign-workspace', 'Assign Workspace', 'Book a desk and issue a building badge for a new hire.', ['Assign a desk for E-1001 in Lausanne', 'Issue a badge for E-1002'], ['facilities'])],
         replies: [['desk', 'Desk LS-3-14 (Lausanne, 3rd floor) assigned to E-1001 from 2026-11-16.'], ['badge', 'Badge B-77812 for E-1001 is ready for pickup at reception on day one.']],
@@ -69,13 +72,13 @@ export const USECASES = [
         replies: [['SO-9001', 'Order SO-9001 shipped on 2026-11-09 with carrier DHL (tracking 00340434). Estimated delivery 2026-11-12.'], ['SO-9002', 'Order SO-9002 was delivered on 2026-11-05.']], fallback: 'The order is being prepared and ships within 2 business days.' },
       { key: 'returns-agent', name: 'Returns Agent', platform: 'AgentForce', proto: '0.3.0', description: 'Handles returns, exchanges and return labels.',
         skills: [sk('start-return', 'Start Return', 'Check return eligibility and create a return label.', ['Return the shoes from order SO-9002'], ['returns'])],
-        replies: [['return', 'Return RMA-4410 created for order SO-9002. A prepaid label was emailed; refund is issued after inspection.'], ['exchange', 'Exchange EX-118 created: size 42 replaces size 41, ships once the original is scanned.']], fallback: 'Items can be returned within 30 days of delivery.' },
+        replies: [['return', 'Return RMA-4410 created for order SO-9002. A prepaid label was emailed; refund is issued after inspection.'], ['exchange', 'Exchange EX-118 created: size 42 replaces size 41, ships once the original is scanned.']], fallback: 'Returns desk. For a return: Return RMA-4410 created for order SO-9002. A prepaid label was emailed; refund is issued after inspection. For an exchange: Exchange EX-118 created: size 42 replaces size 41, ships once the original is scanned. For anything else: items can be returned within 30 days of delivery.' },
       { key: 'billing-agent', name: 'Billing Agent', platform: 'Bedrock', proto: '0.3.0', description: 'Explains invoices, payments and refunds.',
         skills: [sk('billing-question', 'Billing Question', 'Explain invoices and payment status.', ['Why was I charged twice on invoice INV-7781?'], ['billing'])],
         replies: [['twice', 'Invoice INV-7781 shows one charge and one pre-authorisation. The pre-authorisation is released within 3 days.'], ['refund', 'Refund RF-2203 of 89.90 EUR was issued on 2026-11-08 to the original card.']], fallback: 'All invoices for this customer are paid.' },
       { key: 'loyalty-agent', name: 'Loyalty Agent', platform: 'Vertex', proto: '0.3.0', description: 'Manages loyalty points, tiers and rewards.',
         skills: [sk('loyalty-balance', 'Loyalty Balance', 'Report points and redeem rewards.', ['How many points do I have?', 'Redeem 500 points'], ['loyalty'])],
-        replies: [['redeem', 'Redeemed 500 points for voucher VC-5050 (10 EUR). Remaining balance: 1,340 points.'], ['points', 'Customer C-2001 has 1,840 points, Gold tier until 2027-03-31.']], fallback: 'The customer is Silver tier with 320 points.' },
+        replies: [['redeem', 'Redeemed 500 points for voucher VC-5050 (10 EUR). Remaining balance: 1,340 points.'], ['points', 'Customer C-2001 has 1,840 points, Gold tier until 2027-03-31.']], fallback: 'Loyalty desk. Points balance: Customer C-2001 has 1,840 points, Gold tier until 2027-03-31. For a redemption: Redeemed 500 points for voucher VC-5050 (10 EUR). Remaining balance: 1,340 points.' },
     ],
     mcps: [
       { key: 'crm-mcp', name: 'CRM MCP', description: 'Customer records and support cases.', tools: [
@@ -106,7 +109,7 @@ export const USECASES = [
         replies: [['vpn', 'Category: Network/VPN, priority P3. First step: reconnect using the "EU-Primary" gateway and update the client to 6.2.'], ['email', 'Category: Messaging, priority P2. First step: check the mailbox quota.']], fallback: 'Category: General, priority P4.' },
       { key: 'access-request-agent', name: 'Access Request Agent', platform: 'ServiceNow', proto: '0.3.0', description: 'Grants and revokes application access and group membership with approvals.',
         skills: [sk('request-access', 'Request Access', 'Request access to an application or group.', ['I need access to the finance SharePoint'], ['access', 'iam'])],
-        replies: [['sharepoint', 'Access request AR-7781 for "Finance SharePoint" sent to approver M-204. Typical approval time: 4 hours.'], ['revoke', 'Access AR-7702 revoked.']], fallback: 'Access request AR-7790 created and waiting for approval.' },
+        replies: [['sharepoint', 'Access request AR-7781 for "Finance SharePoint" sent to approver M-204. Typical approval time: 4 hours.'], ['revoke', 'Access AR-7702 revoked.']], fallback: 'Access requests. For Finance SharePoint: Access request AR-7781 for "Finance SharePoint" sent to approver M-204. Typical approval time: 4 hours. To revoke access: Access AR-7702 revoked. For any other access: Access request AR-7790 created and waiting for approval.' },
       { key: 'device-support-agent', name: 'Device Support Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Diagnoses laptops and peripherals and arranges repairs or swaps.',
         skills: [sk('device-repair', 'Device Repair', 'Diagnose a device and arrange a repair or swap.', ['My laptop screen flickers'], ['hardware'])],
         replies: [['screen', 'Display driver update pushed to the laptop; if it still flickers, swap SW-3310 is booked for tomorrow 10:00.'], ['battery', 'Battery replacement BR-221 ordered.']], fallback: 'Device diagnostics passed; no hardware fault found.' },
@@ -144,11 +147,11 @@ export const USECASES = [
       { key: 'travel-booking-agent', name: 'Travel Booking Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Books flights, hotels and rail.', skills: [sk('book-travel', 'Book Travel', 'Book a flight or hotel.', ['Book flight LX318'], ['booking'])],
         replies: [['flight', 'Booked flight LX318 ZRH→LHR on 2026-12-02 07:20, PNR K7Q2ZP.'], ['hotel', 'Booked Hotel Thames Bridge, 2 nights, confirmation H-55120.']], fallback: 'Booking confirmed.' },
       { key: 'policy-advisor-agent', name: 'Policy Advisor Agent', platform: 'AgentForce', proto: '0.3.0', description: 'Explains the corporate travel policy.', skills: [sk('travel-policy', 'Travel Policy', 'Check a trip against policy.', ['Can I fly business class to London?'], ['policy'])],
-        replies: [['business', 'Business class is allowed only for flights over 6 hours. Zurich→London must be economy.'], ['hotel', 'Hotel limit for London is 220 GBP per night.']], fallback: 'The trip complies with the travel policy.' },
+        replies: [['business', 'Business class is allowed only for flights over 6 hours. Zurich→London must be economy.'], ['hotel', 'Hotel limit for London is 220 GBP per night.']], fallback: 'Travel policy. Business class is allowed only for flights over 6 hours. Zurich→London must be economy. Hotel limit for London is 220 GBP per night. Otherwise the trip complies with the travel policy.' },
       { key: 'visa-agent', name: 'Visa Agent', platform: 'Bedrock', proto: '0.3.0', description: 'Visa and entry requirements.', skills: [sk('visa-check', 'Visa Check', 'Check visa requirements.', ['Do I need a visa for India?'], ['visa'])],
         replies: [['india', 'Swiss citizens need an e-Business visa for India; apply at least 4 days ahead.'], ['uk', 'No visa is needed for the UK for stays under 6 months; an ETA is required.']], fallback: 'No visa is required.' },
       { key: 'expense-audit-agent', name: 'Expense Audit Agent', platform: 'OpenAI', proto: '0.3.0', description: 'Audits expenses against policy.', skills: [sk('audit-expense', 'Audit Expense', 'Check an expense line against policy.', ['Audit hotel bill 420 GBP'], ['audit'])],
-        replies: [['hotel', 'Hotel bill approved: 2 nights at 210 GBP is within the 220 GBP limit.'], ['taxi', 'Taxi approved; receipt required above 50 CHF.']], fallback: 'Expense approved.' },
+        replies: [['hotel', 'Hotel bill approved: 2 nights at 210 GBP is within the 220 GBP limit.'], ['taxi', 'Taxi approved; receipt required above 50 CHF.']], fallback: 'Expense audit. Hotel bill approved: 2 nights at 210 GBP is within the 220 GBP limit. Taxi approved; receipt required above 50 CHF. Other expenses: approved.' },
       { key: 'reimbursement-agent', name: 'Reimbursement Agent', platform: 'Snowflake', proto: '0.3.0', description: 'Pays out approved expenses.', skills: [sk('reimburse', 'Reimburse', 'Pay out an approved expense.', ['Reimburse 482.30 CHF'], ['payments'])],
         replies: [['reimburse', 'Reimbursement RB-8812 scheduled with the next payroll run on 2026-11-25.']], fallback: 'Reimbursement scheduled.' },
     ],
@@ -179,7 +182,7 @@ export const USECASES = [
       { key: 'supplier-risk-agent', name: 'Supplier Risk Agent', platform: 'Databricks', proto: '0.3.0', description: 'Assesses supplier financial, ESG and sanctions risk.', skills: [sk('assess-supplier', 'Assess Supplier', 'Score a supplier risk.', ['Assess supplier SUP-88'], ['risk'])],
         replies: [['SUP-88', 'Supplier SUP-88 risk score 23/100 (low). No sanctions hits; ESG rating B.'], ['SUP-91', 'Supplier SUP-91 risk score 71/100 (high): late filings. Do not onboard without review.']], fallback: 'Supplier risk is medium; request a review.' },
       { key: 'sourcing-agent', name: 'Sourcing Agent', platform: 'LangChain', proto: '0.3.0', description: 'Finds alternative items and suppliers.', skills: [sk('find-alternatives', 'Find Alternatives', 'Suggest alternative items or suppliers.', ['Alternatives for a 27" monitor'], ['sourcing'])],
-        replies: [['monitor', 'Alternative: 27" QHD monitor MON-27B from SUP-88 at 219 CHF (contract FC-2026-04).']], fallback: 'No alternatives found.' },
+        replies: [['monitor', 'Alternative: 27" QHD monitor MON-27B from SUP-88 at 219 CHF (contract FC-2026-04).']], fallback: 'Sourcing. For a monitor: Alternative: 27" QHD monitor MON-27B from SUP-88 at 219 CHF (contract FC-2026-04). For other items: no alternatives found.' },
     ],
     mcps: [
       { key: 'catalog-mcp', name: 'Catalog MCP', description: 'Product catalog.', tools: [tool('search_catalog', 'Search the catalog.', { query: ['string', 'Item description'] }, [['query', 'monitor', { items: [{ sku: 'MON-27A', name: '27" 4K monitor', price_chf: 349, supplier: 'SUP-88' }] }]], { items: [] })] },
@@ -333,7 +336,7 @@ export const USECASES = [
       { key: 'payroll-agent', name: 'Payroll Agent', platform: 'Azure', proto: '0.3.0', description: 'Explains the pay impact of unpaid leave.',
         skills: [sk('pay-impact', 'Pay Impact', 'Calculate the salary deduction for unpaid leave.', ['What does 3 days of unpaid leave cost E-3002?'], ['payroll'])],
         replies: [['unpaid', '3 days of unpaid leave reduce the next payslip of E-3002 by 742.50 CHF gross (3/22 of the monthly salary).']],
-        fallback: 'Paid leave has no pay impact.' },
+        fallback: 'Payroll. For unpaid leave: 3 days of unpaid leave reduce the next payslip of E-3002 by 742.50 CHF gross (3/22 of the monthly salary). For paid leave: paid leave has no pay impact.' },
     ],
     mcps: [
       { key: 'hris-mcp', name: 'HRIS MCP', description: 'HR information system: leave balances and requests.', tools: [
@@ -373,7 +376,7 @@ export const USECASES = [
       { key: 'scheduling-agent', name: 'Scheduling Agent', platform: 'MuleSoft', proto: '0.3.0', description: 'Books clinic appointments by urgency.',
         skills: [sk('book-appointment', 'Book Appointment', 'Find and book the first matching slot.', ['Book a slot within 24 hours for P-5001'], ['scheduling'])],
         replies: [['24 hours', 'Booked APT-9101 for P-5001 tomorrow 2026-11-13 09:40 with Dr. Brandt, room 2.'], ['routine', 'Booked APT-9102 for P-5002 on 2026-11-27 14:00 with Dr. Okafor.']],
-        fallback: 'Booked the next free slot: APT-9100 on 2026-11-20 10:00.' },
+        fallback: 'Scheduling. Urgent (within 24 hours): Booked APT-9101 for P-5001 tomorrow 2026-11-13 09:40 with Dr. Brandt, room 2. Routine: Booked APT-9102 for P-5002 on 2026-11-27 14:00 with Dr. Okafor. Otherwise: booked the next free slot, APT-9100 on 2026-11-20 10:00.' },
       { key: 'insurance-verification-agent', name: 'Insurance Verification Agent', platform: 'Bedrock', proto: '0.3.0', description: 'Checks whether a visit is covered by the patient insurance.',
         skills: [sk('verify-coverage', 'Verify Coverage', 'Check coverage and co-pay for a visit.', ['Is a GP visit covered for HealthPlus?'], ['insurance'])],
         replies: [['HealthPlus', 'Covered by HealthPlus Basic: GP visit with 20 CHF co-pay. Bring the insurance card.'], ['CareOne', 'Covered by CareOne Premium: no co-pay.']],
