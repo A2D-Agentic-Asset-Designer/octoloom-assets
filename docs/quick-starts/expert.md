@@ -181,7 +181,9 @@ The Expert tab lists these templates; click one to create the project right in t
 
 | Template | Style | Agents | MCP | Tutorial |
 |---|---|---|---|---|
+| [Card Dispute (fully mocked): secured](../catalog/v2-card-dispute-secured.md) | Deterministic | 2 | 2 | [Tutorial](../tutorials/v2-card-dispute-secured.md) |
 | [Field Service Dispatch: governed](../catalog/v2-field-service-governed.md) | Deterministic | 3 | 4 | [Tutorial](../tutorials/v2-field-service-governed.md) |
+| [Flight Rebooking (fully mocked): governed](../catalog/v2-flight-rebooking-governed.md) | Deterministic | 3 | 2 | [Tutorial](../tutorials/v2-flight-rebooking-governed.md) |
 | [IDMC Data Trust (needs Informatica IDMC)](../catalog/v2-idmc-data-trust.md) | Deterministic | 0 | 4 | [Tutorial](../tutorials/v2-idmc-data-trust.md) |
 | [IT Incident Response: governed](../catalog/v2-incident-response-governed.md) | Deterministic | 5 | 2 | [Tutorial](../tutorials/v2-incident-response-governed.md) |
 | [IT Incident Response: secured](../catalog/v2-incident-response-secured.md) | Deterministic | 5 | 2 | [Tutorial](../tutorials/v2-incident-response-secured.md) |
@@ -199,6 +201,7 @@ The Expert tab lists these templates; click one to create the project right in t
 | [HR Leave Requests: secured](../catalog/v1-hr-leave-secured.md) | Probabilistic | 2 | 2 | [Tutorial](../tutorials/v1-hr-leave-secured.md) |
 | [IDMC Customer Data Steward (needs Informatica IDMC)](../catalog/v1-idmc-customer-steward.md) | Probabilistic | 0 | 4 | [Tutorial](../tutorials/v1-idmc-customer-steward.md) |
 | [IT Helpdesk: governed](../catalog/v1-it-helpdesk-governed.md) | Probabilistic | 3 | 3 | [Tutorial](../tutorials/v1-it-helpdesk-governed.md) |
+| [Parcel Delivery (fully mocked): governed](../catalog/v1-parcel-delivery-governed.md) | Probabilistic | 2 | 3 | [Tutorial](../tutorials/v1-parcel-delivery-governed.md) |
 | [Patient Intake (demo data): governed](../catalog/v1-patient-intake-governed.md) | Probabilistic | 3 | 1 | [Tutorial](../tutorials/v1-patient-intake-governed.md) |
 | [Patient Intake (demo data): secured](../catalog/v1-patient-intake-secured.md) | Probabilistic | 3 | 1 | [Tutorial](../tutorials/v1-patient-intake-secured.md) |
 | [Procurement Assistant: governed](../catalog/v1-procurement-governed.md) | Probabilistic | 2 | 5 | [Tutorial](../tutorials/v1-procurement-governed.md) |

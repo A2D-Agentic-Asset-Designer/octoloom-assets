@@ -2,7 +2,7 @@
 
 # Probabilistic templates
 
-<p class="lede">The 20 ready-to-run probabilistic templates (Probabilistic (Agent Network 1.0)). Open one with **New Project**; every upstream is a public A²D mock. You need an Anypoint organization with Agent Fabric, a gateway and a connected app: see [Before you start](../../start/index.md).</p>
+<p class="lede">The 22 ready-to-run probabilistic templates (Probabilistic (Agent Network 1.0)). Open one with **New Project**; every upstream is a public A²D mock. You need an Anypoint organization with Agent Fabric, a gateway and a connected app: see [Before you start](../../start/index.md).</p>
 
 <div class="grid cards" markdown>
 
@@ -158,6 +158,22 @@
 
     A fleet broker checks telematics, orders parts, books the workshop and finds a replacement truck: two agents, four tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
 
+-   **[Parcel Delivery (fully mocked)](../../catalog/v1-parcel-delivery.md)**
+
+    ![Parcel Delivery (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-parcel-delivery/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · 2 agents · 3 MCP · 0 policies</small>
+
+    A parcel desk tracks parcels, redirects a missed delivery to a pick-up locker and opens claims for damaged parcels: two agents, three tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
+
+-   **[Parcel Delivery (fully mocked): governed](../../catalog/v1-parcel-delivery-governed.md)**
+
+    ![Parcel Delivery (fully mocked): governed](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-parcel-delivery-governed/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · 2 agents · 3 MCP · 6 policies</small>
+
+    A parcel desk tracks parcels, redirects a missed delivery to a pick-up locker and opens claims for damaged parcels: two agents, three tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed. Adds built-in policies: rate-limiting, mcp-pii-detector, mcp-schema-validation, header-injection, a-two-a-pii-detector, a-two-a-prompt-decorator.
+
 -   **[IDMC Customer Data Steward (needs Informatica IDMC)](../../catalog/v1-idmc-customer-steward.md)**
 
     ![IDMC Customer Data Steward (needs Informatica IDMC)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-idmc-customer-steward/img/canvas.png){ loading=lazy }
@@ -189,6 +205,8 @@
 | [Hotel Concierge (fully mocked)](../../catalog/v1-hotel-concierge.md) | Fully mocked | 2 | 1 | 0 | [Tutorial](../../tutorials/v1-hotel-concierge.md) |
 | [Library Services (fully mocked)](../../catalog/v1-library-services.md) | Fully mocked | 2 | 3 | 0 | [Tutorial](../../tutorials/v1-library-services.md) |
 | [Fleet Maintenance (fully mocked)](../../catalog/v1-fleet-maintenance.md) | Fully mocked | 2 | 4 | 0 | [Tutorial](../../tutorials/v1-fleet-maintenance.md) |
+| [Parcel Delivery (fully mocked)](../../catalog/v1-parcel-delivery.md) | Fully mocked | 2 | 3 | 0 | [Tutorial](../../tutorials/v1-parcel-delivery.md) |
+| [Parcel Delivery (fully mocked): governed](../../catalog/v1-parcel-delivery-governed.md) | Fully mocked | 2 | 3 | 6 | [Tutorial](../../tutorials/v1-parcel-delivery-governed.md) |
 | [IDMC Customer Data Steward (needs Informatica IDMC)](../../catalog/v1-idmc-customer-steward.md) | Informatica IDMC | 0 | 4 | 0 | [Tutorial](../../tutorials/v1-idmc-customer-steward.md) |
 
 ---

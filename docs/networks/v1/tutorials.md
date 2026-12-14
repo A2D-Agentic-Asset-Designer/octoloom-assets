@@ -120,6 +120,18 @@
 
     <small>Fully mocked · [template](../../catalog/v1-fleet-maintenance.md)</small>
 
+-   **[Parcel Delivery (fully mocked)](../../tutorials/v1-parcel-delivery.md)**
+
+    ![Parcel Delivery (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-parcel-delivery/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · [template](../../catalog/v1-parcel-delivery.md)</small>
+
+-   **[Parcel Delivery (fully mocked): governed](../../tutorials/v1-parcel-delivery-governed.md)**
+
+    ![Parcel Delivery (fully mocked): governed](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-parcel-delivery-governed/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · [template](../../catalog/v1-parcel-delivery-governed.md)</small>
+
 -   **[IDMC Customer Data Steward (needs Informatica IDMC)](../../tutorials/v1-idmc-customer-steward.md)**
 
     ![IDMC Customer Data Steward (needs Informatica IDMC)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-idmc-customer-steward/img/canvas.png){ loading=lazy }

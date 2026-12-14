@@ -2,7 +2,7 @@
 
 # Deterministic templates
 
-<p class="lede">The 23 ready-to-run deterministic templates (Deterministic (Agent Network 2.0, AgentScript)). Open one with **New Project**; every upstream is a public A²D mock. You need an Anypoint organization with Agent Fabric, a gateway and a connected app: see [Before you start](../../start/index.md).</p>
+<p class="lede">The 27 ready-to-run deterministic templates (Deterministic (Agent Network 2.0, AgentScript)). Open one with **New Project**; every upstream is a public A²D mock. You need an Anypoint organization with Agent Fabric, a gateway and a connected app: see [Before you start](../../start/index.md).</p>
 
 <div class="grid cards" markdown>
 
@@ -182,6 +182,38 @@
 
     A known outage gets status updates and a bill credit; an unknown one gets a ticket and a field crew. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
 
+-   **[Flight Rebooking (fully mocked)](../../catalog/v2-flight-rebooking.md)**
+
+    ![Flight Rebooking (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-flight-rebooking/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · 3 agents · 2 MCP · 0 policies</small>
+
+    Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
+
+-   **[Flight Rebooking (fully mocked): governed](../../catalog/v2-flight-rebooking-governed.md)**
+
+    ![Flight Rebooking (fully mocked): governed](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-flight-rebooking-governed/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · 3 agents · 2 MCP · 6 policies</small>
+
+    Check a disrupted booking: cancelled flights, and long delays for Gold members, are rebooked on a held seat; other delays get compensation. A router with two routes and a mixed and/or condition, an executor with bound arguments. Three agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed. Adds built-in policies: a-two-a-pii-detector, header-injection, a2a-v1-pii-detector, mcp-pii-detector, mcp-schema-validation, rate-limiting.
+
+-   **[Card Dispute (fully mocked)](../../catalog/v2-card-dispute.md)**
+
+    ![Card Dispute (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-card-dispute/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · 2 agents · 2 MCP · 0 policies</small>
+
+    Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed.
+
+-   **[Card Dispute (fully mocked): secured](../../catalog/v2-card-dispute-secured.md)**
+
+    ![Card Dispute (fully mocked): secured](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-card-dispute-secured/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · 2 agents · 2 MCP · 2 policies</small>
+
+    Dispute a card payment: unknown payments block the card and open a fraud case in one step (an MCP tool and an agent), small or premium wrong-amount payments get an instant credit without the LLM, the others go to the merchant. Two agents, two tool servers. Fully mocked: the LLM is an A²D LLM mock too, so no OpenAI key is needed. Secured: authenticated connections (Basic, Client ID enforcement) with secret variables, the LLM on the A²D LLM mock, outbound message logging.
+
 -   **[IDMC Data Trust (needs Informatica IDMC)](../../catalog/v2-idmc-data-trust.md)**
 
     ![IDMC Data Trust (needs Informatica IDMC)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-idmc-data-trust/img/canvas.png){ loading=lazy }
@@ -216,6 +248,10 @@
 | [Event Ticketing (fully mocked)](../../catalog/v2-event-ticketing.md) | Fully mocked | 2 | 2 | 0 | [Tutorial](../../tutorials/v2-event-ticketing.md) |
 | [Warranty Repair (fully mocked)](../../catalog/v2-warranty-repair.md) | Fully mocked | 3 | 1 | 0 | [Tutorial](../../tutorials/v2-warranty-repair.md) |
 | [Utility Outage (fully mocked)](../../catalog/v2-utility-outage.md) | Fully mocked | 3 | 2 | 0 | [Tutorial](../../tutorials/v2-utility-outage.md) |
+| [Flight Rebooking (fully mocked)](../../catalog/v2-flight-rebooking.md) | Fully mocked | 3 | 2 | 0 | [Tutorial](../../tutorials/v2-flight-rebooking.md) |
+| [Flight Rebooking (fully mocked): governed](../../catalog/v2-flight-rebooking-governed.md) | Fully mocked | 3 | 2 | 6 | [Tutorial](../../tutorials/v2-flight-rebooking-governed.md) |
+| [Card Dispute (fully mocked)](../../catalog/v2-card-dispute.md) | Fully mocked | 2 | 2 | 0 | [Tutorial](../../tutorials/v2-card-dispute.md) |
+| [Card Dispute (fully mocked): secured](../../catalog/v2-card-dispute-secured.md) | Fully mocked | 2 | 2 | 2 | [Tutorial](../../tutorials/v2-card-dispute-secured.md) |
 | [IDMC Data Trust (needs Informatica IDMC)](../../catalog/v2-idmc-data-trust.md) | Informatica IDMC | 0 | 4 | 0 | [Tutorial](../../tutorials/v2-idmc-data-trust.md) |
 
 ---

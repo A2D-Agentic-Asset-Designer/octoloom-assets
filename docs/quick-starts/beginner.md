@@ -184,12 +184,18 @@ The Beginner tab lists these templates; click one to create the project right in
 
 | Template | Style | Agents | MCP | Tutorial |
 |---|---|---|---|---|
+| [Card Dispute (fully mocked)](../catalog/v2-card-dispute.md) | Deterministic | 2 | 2 | [Tutorial](../tutorials/v2-card-dispute.md) |
+| [Card Dispute (fully mocked): secured](../catalog/v2-card-dispute-secured.md) | Deterministic | 2 | 2 | [Tutorial](../tutorials/v2-card-dispute-secured.md) |
 | [Event Ticketing (fully mocked)](../catalog/v2-event-ticketing.md) | Deterministic | 2 | 2 | [Tutorial](../tutorials/v2-event-ticketing.md) |
+| [Flight Rebooking (fully mocked)](../catalog/v2-flight-rebooking.md) | Deterministic | 3 | 2 | [Tutorial](../tutorials/v2-flight-rebooking.md) |
+| [Flight Rebooking (fully mocked): governed](../catalog/v2-flight-rebooking-governed.md) | Deterministic | 3 | 2 | [Tutorial](../tutorials/v2-flight-rebooking-governed.md) |
 | [Utility Outage (fully mocked)](../catalog/v2-utility-outage.md) | Deterministic | 3 | 2 | [Tutorial](../tutorials/v2-utility-outage.md) |
 | [Warranty Repair (fully mocked)](../catalog/v2-warranty-repair.md) | Deterministic | 3 | 1 | [Tutorial](../tutorials/v2-warranty-repair.md) |
 | [Fleet Maintenance (fully mocked)](../catalog/v1-fleet-maintenance.md) | Probabilistic | 2 | 4 | [Tutorial](../tutorials/v1-fleet-maintenance.md) |
 | [Hotel Concierge (fully mocked)](../catalog/v1-hotel-concierge.md) | Probabilistic | 2 | 1 | [Tutorial](../tutorials/v1-hotel-concierge.md) |
 | [Library Services (fully mocked)](../catalog/v1-library-services.md) | Probabilistic | 2 | 3 | [Tutorial](../tutorials/v1-library-services.md) |
+| [Parcel Delivery (fully mocked)](../catalog/v1-parcel-delivery.md) | Probabilistic | 2 | 3 | [Tutorial](../tutorials/v1-parcel-delivery.md) |
+| [Parcel Delivery (fully mocked): governed](../catalog/v1-parcel-delivery-governed.md) | Probabilistic | 2 | 3 | [Tutorial](../tutorials/v1-parcel-delivery-governed.md) |
 
 ---
 

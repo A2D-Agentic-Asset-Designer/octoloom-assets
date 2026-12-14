@@ -162,8 +162,10 @@ The Advanced tab lists these templates; click one to create the project right in
 
 | Template | Style | Agents | MCP | Tutorial |
 |---|---|---|---|---|
+| [Card Dispute (fully mocked)](../catalog/v2-card-dispute.md) | Deterministic | 2 | 2 | [Tutorial](../tutorials/v2-card-dispute.md) |
 | [Event Ticketing (fully mocked)](../catalog/v2-event-ticketing.md) | Deterministic | 2 | 2 | [Tutorial](../tutorials/v2-event-ticketing.md) |
 | [Field Service Dispatch](../catalog/v2-field-service.md) | Deterministic | 3 | 4 | [Tutorial](../tutorials/v2-field-service.md) |
+| [Flight Rebooking (fully mocked)](../catalog/v2-flight-rebooking.md) | Deterministic | 3 | 2 | [Tutorial](../tutorials/v2-flight-rebooking.md) |
 | [IT Incident Response](../catalog/v2-incident-response.md) | Deterministic | 5 | 2 | [Tutorial](../tutorials/v2-incident-response.md) |
 | [Insurance Claims (FNOL to Payout)](../catalog/v2-insurance-claims.md) | Deterministic | 4 | 2 | [Tutorial](../tutorials/v2-insurance-claims.md) |
 | [KYC / AML Onboarding](../catalog/v2-kyc-onboarding.md) | Deterministic | 2 | 3 | [Tutorial](../tutorials/v2-kyc-onboarding.md) |
@@ -180,6 +182,7 @@ The Advanced tab lists these templates; click one to create the project right in
 | [Hotel Concierge (fully mocked)](../catalog/v1-hotel-concierge.md) | Probabilistic | 2 | 1 | [Tutorial](../tutorials/v1-hotel-concierge.md) |
 | [IT Helpdesk](../catalog/v1-it-helpdesk.md) | Probabilistic | 3 | 3 | [Tutorial](../tutorials/v1-it-helpdesk.md) |
 | [Library Services (fully mocked)](../catalog/v1-library-services.md) | Probabilistic | 2 | 3 | [Tutorial](../tutorials/v1-library-services.md) |
+| [Parcel Delivery (fully mocked)](../catalog/v1-parcel-delivery.md) | Probabilistic | 2 | 3 | [Tutorial](../tutorials/v1-parcel-delivery.md) |
 | [Patient Intake (demo data)](../catalog/v1-patient-intake.md) | Probabilistic | 3 | 1 | [Tutorial](../tutorials/v1-patient-intake.md) |
 | [Procurement Assistant](../catalog/v1-procurement.md) | Probabilistic | 2 | 5 | [Tutorial](../tutorials/v1-procurement.md) |
 | [Travel & Expense](../catalog/v1-travel-expense.md) | Probabilistic | 5 | 4 | [Tutorial](../tutorials/v1-travel-expense.md) |

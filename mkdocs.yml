@@ -169,6 +169,8 @@ nav:
               - "Hotel Concierge (fully mocked)": catalog/v1-hotel-concierge.md
               - "Library Services (fully mocked)": catalog/v1-library-services.md
               - "Fleet Maintenance (fully mocked)": catalog/v1-fleet-maintenance.md
+              - "Parcel Delivery (fully mocked)": catalog/v1-parcel-delivery.md
+              - "Parcel Delivery (fully mocked): governed": catalog/v1-parcel-delivery-governed.md
               - "IDMC Customer Data Steward (needs Informatica IDMC)": catalog/v1-idmc-customer-steward.md
           - "Tutorials":
               - "All probabilistic tutorials": networks/v1/tutorials.md
@@ -192,6 +194,8 @@ nav:
               - "Hotel Concierge (fully mocked)": tutorials/v1-hotel-concierge.md
               - "Library Services (fully mocked)": tutorials/v1-library-services.md
               - "Fleet Maintenance (fully mocked)": tutorials/v1-fleet-maintenance.md
+              - "Parcel Delivery (fully mocked)": tutorials/v1-parcel-delivery.md
+              - "Parcel Delivery (fully mocked): governed": tutorials/v1-parcel-delivery-governed.md
               - "IDMC Customer Data Steward (needs Informatica IDMC)": tutorials/v1-idmc-customer-steward.md
           - "Tips": networks/v1/tips.md
           - "Troubleshooting": networks/v1/troubleshooting.md
@@ -222,6 +226,10 @@ nav:
               - "Event Ticketing (fully mocked)": catalog/v2-event-ticketing.md
               - "Warranty Repair (fully mocked)": catalog/v2-warranty-repair.md
               - "Utility Outage (fully mocked)": catalog/v2-utility-outage.md
+              - "Flight Rebooking (fully mocked)": catalog/v2-flight-rebooking.md
+              - "Flight Rebooking (fully mocked): governed": catalog/v2-flight-rebooking-governed.md
+              - "Card Dispute (fully mocked)": catalog/v2-card-dispute.md
+              - "Card Dispute (fully mocked): secured": catalog/v2-card-dispute-secured.md
               - "IDMC Data Trust (needs Informatica IDMC)": catalog/v2-idmc-data-trust.md
           - "Tutorials":
               - "All deterministic tutorials": networks/v2/tutorials.md
@@ -248,6 +256,10 @@ nav:
               - "Event Ticketing (fully mocked)": tutorials/v2-event-ticketing.md
               - "Warranty Repair (fully mocked)": tutorials/v2-warranty-repair.md
               - "Utility Outage (fully mocked)": tutorials/v2-utility-outage.md
+              - "Flight Rebooking (fully mocked)": tutorials/v2-flight-rebooking.md
+              - "Flight Rebooking (fully mocked): governed": tutorials/v2-flight-rebooking-governed.md
+              - "Card Dispute (fully mocked)": tutorials/v2-card-dispute.md
+              - "Card Dispute (fully mocked): secured": tutorials/v2-card-dispute-secured.md
               - "IDMC Data Trust (needs Informatica IDMC)": tutorials/v2-idmc-data-trust.md
           - "Tips": networks/v2/tips.md
           - "Troubleshooting": networks/v2/troubleshooting.md

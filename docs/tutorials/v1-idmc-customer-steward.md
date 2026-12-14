@@ -249,6 +249,7 @@ Run **Validate** from the canvas CLI menu and fix anything in the Problems bar. 
 ## Next
 
 - Previous: [Patient Intake (demo data): secured](v1-patient-intake-secured.md)
+- Next: [Parcel Delivery (fully mocked): governed](v1-parcel-delivery-governed.md)
 - [All tutorials](index.md)
 
 ---

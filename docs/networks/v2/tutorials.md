@@ -138,6 +138,30 @@
 
     <small>Fully mocked · [template](../../catalog/v2-utility-outage.md)</small>
 
+-   **[Flight Rebooking (fully mocked)](../../tutorials/v2-flight-rebooking.md)**
+
+    ![Flight Rebooking (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-flight-rebooking/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · [template](../../catalog/v2-flight-rebooking.md)</small>
+
+-   **[Flight Rebooking (fully mocked): governed](../../tutorials/v2-flight-rebooking-governed.md)**
+
+    ![Flight Rebooking (fully mocked): governed](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-flight-rebooking-governed/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · [template](../../catalog/v2-flight-rebooking-governed.md)</small>
+
+-   **[Card Dispute (fully mocked)](../../tutorials/v2-card-dispute.md)**
+
+    ![Card Dispute (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-card-dispute/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · [template](../../catalog/v2-card-dispute.md)</small>
+
+-   **[Card Dispute (fully mocked): secured](../../tutorials/v2-card-dispute-secured.md)**
+
+    ![Card Dispute (fully mocked): secured](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-card-dispute-secured/img/canvas.png){ loading=lazy }
+
+    <small>Fully mocked · [template](../../catalog/v2-card-dispute-secured.md)</small>
+
 -   **[IDMC Data Trust (needs Informatica IDMC)](../../tutorials/v2-idmc-data-trust.md)**
 
     ![IDMC Data Trust (needs Informatica IDMC)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-idmc-data-trust/img/canvas.png){ loading=lazy }

@@ -423,7 +423,7 @@ Run **Validate** from the canvas CLI menu and fix anything in the Problems bar. 
 ## Next
 
 - Previous: [Retail Returns](v2-retail-returns.md)
-- Next: [Event Ticketing (fully mocked)](v2-event-ticketing.md)
+- Next: [Card Dispute (fully mocked)](v2-card-dispute.md)
 - Same use case, governed variant: [Supply Chain Disruption: governed](v2-supply-chain-governed.md)
 - Same use case, secured variant: [Supply Chain Disruption: secured](v2-supply-chain-secured.md)
 - [All tutorials](index.md)

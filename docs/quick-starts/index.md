@@ -40,9 +40,9 @@
 
 | Journey | Time | Needs | Steps | Templates |
 |---|---|---|---|---|
-| [Beginner](beginner.md) | ~30 min | Anypoint | 9 | 6 |
-| [Advanced](advanced.md) | ~45 min | Anypoint and A²D | 9 | 21 |
-| [Expert](expert.md) | ~60 min | Anypoint, A²D and P4A | 10 | 22 |
+| [Beginner](beginner.md) | ~30 min | Anypoint | 9 | 12 |
+| [Advanced](advanced.md) | ~45 min | Anypoint and A²D | 9 | 24 |
+| [Expert](expert.md) | ~60 min | Anypoint, A²D and P4A | 10 | 25 |
 
 ## How the Quick Start tab works
 

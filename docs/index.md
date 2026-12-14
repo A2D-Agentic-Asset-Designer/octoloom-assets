@@ -20,8 +20,8 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 <a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom"><b class="ol-installs" data-fallback="213">213</b><span>Marketplace installs</span></a>
 <a class="ol-stat" href="https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom&ssr=false#review-details"><b><span class="ol-rating">5.0</span> ★</b><span><span class="ol-ratings">6</span> ratings</span></a>
 <div class="ol-stat"><b class="ol-version">0.9.30</b><span>Latest version</span></div>
-<a class="ol-stat" href="networks/"><b>43</b><span>Templates (20 v1 · 23 v2)</span></a>
-<a class="ol-stat" href="networks/"><b>43</b><span>Tutorials</span></a>
+<a class="ol-stat" href="networks/"><b>49</b><span>Templates (22 v1 · 27 v2)</span></a>
+<a class="ol-stat" href="networks/"><b>49</b><span>Tutorials</span></a>
 </div>
 
 [Install from the Marketplace](https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom){ .md-button .md-button--primary }
@@ -44,7 +44,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 
     ![Start from a template](assets/ui/new-project-light.webp){ loading=lazy }
 
-    43 ready-to-run networks, every upstream mocked.
+    49 ready-to-run networks, every upstream mocked.
 
 -   **[Design on the canvas](features/network-canvas-agent-network-yaml.md)**
 
@@ -173,7 +173,7 @@ deploys them with the Anypoint CLI and lets you chat with the deployed broker an
 
     ---
 
-    **New Project** opens a dialog. Start blank or from 43 ready-to-run examples: business use cases, each with a governed variant that has built-in Agent Fabric policies, five secured variants, two Informatica IDMC networks and six **fully mocked** use cases (three v1, three v2) whose LLM is an A²D LLM mock too, so they run without an OpenAI key. All other upstreams are public A²D mocks.
+    **New Project** opens a dialog. Start blank or from 49 ready-to-run examples: business use cases, each with a governed variant that has built-in Agent Fabric policies, six secured variants, two Informatica IDMC networks and nine **fully mocked** use cases (four v1, five v2) whose LLM is an A²D LLM mock too, so they run without an OpenAI key; three of them also have a governed or secured variant that stays fully mocked. All other upstreams are public A²D mocks.
 -   **Tutorials**
 
     ---

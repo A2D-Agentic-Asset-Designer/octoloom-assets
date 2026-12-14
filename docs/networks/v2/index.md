@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| [Templates](templates.md) | 23 ready-to-run deterministic networks, also on [video](template-videos.md) |
-| [Tutorials](tutorials.md) | 23 tutorials, one per template, also on [video](tutorial-videos.md) |
+| [Templates](templates.md) | 27 ready-to-run deterministic networks, also on [video](template-videos.md) |
+| [Tutorials](tutorials.md) | 27 tutorials, one per template, also on [video](tutorial-videos.md) |
 | [Tips](tips.md) | Good practices: Problems bar, tooling, connectivity, business groups and environments, deployment |
 | [Troubleshooting](troubleshooting.md) | Every error we met: what it means and how to solve it |
 

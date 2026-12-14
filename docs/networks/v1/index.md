@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| [Templates](templates.md) | 20 ready-to-run probabilistic networks, also on [video](template-videos.md) |
-| [Tutorials](tutorials.md) | 20 tutorials, one per template, also on [video](tutorial-videos.md) |
+| [Templates](templates.md) | 22 ready-to-run probabilistic networks, also on [video](template-videos.md) |
+| [Tutorials](tutorials.md) | 22 tutorials, one per template, also on [video](tutorial-videos.md) |
 | [Tips](tips.md) | Good practices: Problems bar, tooling, connectivity, business groups and environments, deployment |
 | [Troubleshooting](troubleshooting.md) | Every error we met: what it means and how to solve it |
 

@@ -302,7 +302,7 @@ Run **Validate** from the canvas CLI menu and fix anything in the Problems bar. 
 
 ## Next
 
-- Previous: [Library Services (fully mocked)](v1-library-services.md)
+- Previous: [Parcel Delivery (fully mocked)](v1-parcel-delivery.md)
 - Next: [Employee Onboarding: governed](v1-employee-onboarding-governed.md)
 - Same use case, plain variant: [Customer Service Broker](v1-customer-service.md)
 - [All tutorials](index.md)

@@ -26,6 +26,7 @@ An LLM broker reads its instructions and picks agents and MCP tools.
 | [Fleet Maintenance (fully mocked)](v1-fleet-maintenance.md) | Fully mocked | 2 | 4 | 0 |
 | [Hotel Concierge (fully mocked)](v1-hotel-concierge.md) | Fully mocked | 2 | 1 | 0 |
 | [Library Services (fully mocked)](v1-library-services.md) | Fully mocked | 2 | 3 | 0 |
+| [Parcel Delivery (fully mocked)](v1-parcel-delivery.md) | Fully mocked | 2 | 3 | 0 |
 | [Customer Service Broker: governed](v1-customer-service-governed.md) | Governed | 4 | 1 | 5 |
 | [Employee Onboarding: governed](v1-employee-onboarding-governed.md) | Governed | 3 | 2 | 6 |
 | [HR Leave Requests: governed](v1-hr-leave-governed.md) | Governed | 2 | 2 | 6 |
@@ -36,6 +37,7 @@ An LLM broker reads its instructions and picks agents and MCP tools.
 | [HR Leave Requests: secured](v1-hr-leave-secured.md) | Secured | 2 | 2 | 1 |
 | [Patient Intake (demo data): secured](v1-patient-intake-secured.md) | Secured | 3 | 1 | 1 |
 | [IDMC Customer Data Steward (needs Informatica IDMC)](v1-idmc-customer-steward.md) | IDMC | 0 | 4 | 0 |
+| [Parcel Delivery (fully mocked): governed](v1-parcel-delivery-governed.md) | Fully mocked | 2 | 3 | 6 |
 
 ## Deterministic networks (Agent Network 2.0, AgentScript)
 
@@ -51,7 +53,9 @@ AgentScript flows decide every step: routers, gates, executors.
 | [Marketing Campaign Studio](v2-campaign-studio.md) | Use case | 2 | 4 | 0 |
 | [Retail Returns](v2-retail-returns.md) | Use case | 2 | 1 | 0 |
 | [Supply Chain Disruption](v2-supply-chain.md) | Use case | 4 | 3 | 0 |
+| [Card Dispute (fully mocked)](v2-card-dispute.md) | Fully mocked | 2 | 2 | 0 |
 | [Event Ticketing (fully mocked)](v2-event-ticketing.md) | Fully mocked | 2 | 2 | 0 |
+| [Flight Rebooking (fully mocked)](v2-flight-rebooking.md) | Fully mocked | 3 | 2 | 0 |
 | [Utility Outage (fully mocked)](v2-utility-outage.md) | Fully mocked | 3 | 2 | 0 |
 | [Warranty Repair (fully mocked)](v2-warranty-repair.md) | Fully mocked | 3 | 1 | 0 |
 | [Field Service Dispatch: governed](v2-field-service-governed.md) | Governed | 3 | 4 | 5 |
@@ -66,6 +70,8 @@ AgentScript flows decide every step: routers, gates, executors.
 | [KYC / AML Onboarding: secured](v2-kyc-onboarding-secured.md) | Secured | 2 | 3 | 2 |
 | [Supply Chain Disruption: secured](v2-supply-chain-secured.md) | Secured | 4 | 3 | 2 |
 | [IDMC Data Trust (needs Informatica IDMC)](v2-idmc-data-trust.md) | IDMC | 0 | 4 | 0 |
+| [Flight Rebooking (fully mocked): governed](v2-flight-rebooking-governed.md) | Fully mocked | 3 | 2 | 6 |
+| [Card Dispute (fully mocked): secured](v2-card-dispute-secured.md) | Fully mocked | 2 | 2 | 2 |
 
 ---
 The tutorials are generated from the bundled templates with `tutorials/tools/build.py` and updated when the templates change. Screenshots use fake data.
@@ -319,6 +325,42 @@ The tutorials are generated from the bundled templates with `tutorials/tools/bui
     ![Utility Outage (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-utility-outage/img/canvas.png){ loading=lazy }
 
     <small>Deterministic (v2) · Fully mocked</small>
+
+-   **[Flight Rebooking (fully mocked)](v2-flight-rebooking.md)**
+
+    ![Flight Rebooking (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-flight-rebooking/img/canvas.png){ loading=lazy }
+
+    <small>Deterministic (v2) · Fully mocked</small>
+
+-   **[Flight Rebooking (fully mocked): governed](v2-flight-rebooking-governed.md)**
+
+    ![Flight Rebooking (fully mocked): governed](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-flight-rebooking-governed/img/canvas.png){ loading=lazy }
+
+    <small>Deterministic (v2) · Fully mocked</small>
+
+-   **[Card Dispute (fully mocked)](v2-card-dispute.md)**
+
+    ![Card Dispute (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-card-dispute/img/canvas.png){ loading=lazy }
+
+    <small>Deterministic (v2) · Fully mocked</small>
+
+-   **[Card Dispute (fully mocked): secured](v2-card-dispute-secured.md)**
+
+    ![Card Dispute (fully mocked): secured](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v2-card-dispute-secured/img/canvas.png){ loading=lazy }
+
+    <small>Deterministic (v2) · Fully mocked</small>
+
+-   **[Parcel Delivery (fully mocked)](v1-parcel-delivery.md)**
+
+    ![Parcel Delivery (fully mocked)](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-parcel-delivery/img/canvas.png){ loading=lazy }
+
+    <small>Probabilistic (v1) · Fully mocked</small>
+
+-   **[Parcel Delivery (fully mocked): governed](v1-parcel-delivery-governed.md)**
+
+    ![Parcel Delivery (fully mocked): governed](https://raw.githubusercontent.com/A2D-Agentic-Asset-Designer/octoloom-assets/main/tutorials/v1-parcel-delivery-governed/img/canvas.png){ loading=lazy }
+
+    <small>Probabilistic (v1) · Fully mocked</small>
 
 -   **[IDMC Customer Data Steward (needs Informatica IDMC)](v1-idmc-customer-steward.md)**
 

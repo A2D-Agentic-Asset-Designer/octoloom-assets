@@ -156,7 +156,7 @@ This template needs no OpenAI key: its LLM is an **A²D LLM mock** with scripted
 
 - the project LLM `a2d_octoloom_warranty_repair_llm` (`registry.llms`) and its connection `a2d_octoloom_warranty_repair_llm_connection` to the mock URL (no Exchange dependency);
 - the variables `a2dOctoloomWarrantyRepairLlm.url` (the mock URL) and `a2dOctoloomWarrantyRepairLlm.apiKey` (the placeholder key `a2d-mock-key`, any value works) in `exchange.json`;
-- the broker LLM: the flow's `default` model now targets `llm://a2d_octoloom_warranty_repair_llm_connection` with the model `gpt-5-mini`.
+- the broker LLM: the flow's `default` model now targets `llm://a2d_octoloom_warranty_repair_llm_connection` with the model `gpt-5.6-terra`.
 
 Keep these names: the rest of this tutorial uses them. Then remove the starter OpenAI LLM: select its card (**openai**, below the broker) and click **Remove from network** (trash icon) in the inspector. It removes the OpenAI connection and its `exchange.json` dependency. The Problems bar then shows **Variable openai.apiKey is declared in exchange.json but not used**: click **Remove it**.
 
