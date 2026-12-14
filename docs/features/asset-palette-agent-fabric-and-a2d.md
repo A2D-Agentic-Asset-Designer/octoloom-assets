@@ -84,6 +84,7 @@
   - **A²D** assets have no Exchange asset yet, so Octoloom declares them in the network (agent card or MCP tools) with their connection and URL variable.
   - **A²D LLM mocks** (OpenAI, Azure OpenAI, Bedrock OpenAI, Gemini) are declared as a project LLM (v2 `registry.llms`, v1 `llmProviders`) with a connection to the mock URL, a URL variable and a placeholder `apiKey` (`a2d-mock-key`), without an Exchange dependency. Dropped on a broker, the broker switches to the mock's first model. The fully mocked templates are built this way.
 - Each card shows an origin tag (**A²D** or **Agent Fabric**) and its framework logo.
+- **Retired OpenAI models:** OpenAI shut down gpt-5, gpt-5-mini, gpt-5-nano and o3, and current models reject the reasoning effort MINIMAL. Problems warns on a broker that still uses them, and its **Fix** switches to gpt-5.6-terra and LOW. The templates and the *Add model* defaults use gpt-5.6-terra.
 - New Deterministic (v2) projects and the v2 templates reference MuleSoft `openai` instead of declaring their own LLM. For a v2 project that declares an OpenAI LLM in `registry.llms`, Problems offers a Fix that switches it to MuleSoft `openai`.
 
 <br clear="right"/>

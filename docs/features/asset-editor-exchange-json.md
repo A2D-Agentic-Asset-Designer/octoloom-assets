@@ -46,7 +46,7 @@
 
 ## In detail
 
-A form for the Exchange descriptor: asset identity, version, variables and their defaults (secrets are masked), and dependencies.
+A form for the Exchange descriptor: asset identity, version, variables and their defaults (secrets are masked), and dependencies. A variable that references a **shared secret** (`secretRef`, Agent Fabric plugin 1.6.0) is read-only here and in the Deploy form, is never passed on deploy and is sent as a secret on Run locally.
 
 ## Buttons and components
 

@@ -288,71 +288,91 @@
    },
    {
     "n": 3,
+    "title": "Fully mocked use cases: no LLM key needed",
+    "text": "Beginner 2"
+   },
+   {
+    "n": 4,
     "title": "Governed, secured and IDMC networks",
     "text": "Expert 12"
    },
    {
-    "n": 4,
+    "n": 5,
     "title": "",
     "text": "Data management 1"
    },
    {
-    "n": 5,
+    "n": 6,
     "title": "",
     "text": "Field service & utilities 1"
    },
    {
-    "n": 6,
-    "title": "",
-    "text": "Finance & insurance 4"
-   },
-   {
     "n": 7,
     "title": "",
-    "text": "IT 2"
+    "text": "Finance & insurance 5"
    },
    {
     "n": 8,
     "title": "",
-    "text": "Marketing 1"
+    "text": "IT 2"
    },
    {
     "n": 9,
     "title": "",
-    "text": "Retail & supply chain 3"
+    "text": "Marketing 1"
    },
    {
     "n": 10,
+    "title": "",
+    "text": "Retail & supply chain 3"
+   },
+   {
+    "n": 11,
+    "title": "",
+    "text": "Travel & hospitality 1"
+   },
+   {
+    "n": 12,
+    "title": "Only an Anypoint org: agents, MCP servers and the LLM are A²D mocks",
+    "text": "Nothing else 2"
+   },
+   {
+    "n": 13,
     "title": "An OpenAI API key (or an OpenAI-compatible LLM gateway)",
     "text": "LLM key 12"
    },
    {
-    "n": 11,
+    "n": 14,
     "title": "An Informatica IDMC org",
     "text": "Informatica IDMC 1"
    },
    {
-    "n": 12,
+    "n": 15,
+    "title": "",
+    "text": "≤ 10 min 2"
+   },
+   {
+    "n": 16,
     "title": "",
     "text": "≤ 20 min 8"
    },
    {
-    "n": 13,
+    "n": 17,
     "title": "",
     "text": "30 min + 4"
    },
    {
-    "n": 14,
+    "n": 18,
     "title": "",
     "text": "Cancel"
    },
    {
-    "n": 15,
+    "n": 19,
     "title": "",
     "text": "Create from template"
    },
    {
-    "n": 16,
+    "n": 20,
     "title": "Explain anything: click, then click any object (the guided tour starts from here too). Drag to move; double-click to reset its place",
     "text": ""
    }

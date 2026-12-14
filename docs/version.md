@@ -2,13 +2,104 @@
 
 # Version history
 
-<p class="lede">Every Octoloom release from the very first, newest first: what changed, in plain words, and who made it happen. <b>61 versions</b>, <b>247 changes</b>.</p>
+<p class="lede">Every Octoloom release from the very first, newest first: what changed, in plain words, and who made it happen. <b>62 versions</b>, <b>268 changes</b>.</p>
 
 ## Contributors
 
 Everyone who suggested or built a change. A change counts for the person who filed the request and for the person who implemented it; a change without a request is credited to its implementer.
 
 [Amir Khan](https://github.com/amirkhan-ak-sf) · [Gabriel Bustos Sölch](https://github.com/gabrielmule) · [George Jeffcock](https://github.com/jeffcock) · [Tommaso Bolis](https://github.com/tommasobolis) · [Burak Tas](https://github.com/burak-tas) · [Aleksandra Zieminska](https://github.com/olazieminska)
+
+## 0.9.31
+
+<span class="ol-ver-meta">2026-12-14 · released</span>
+
+:material-play-circle-outline: [What's New in 0.9.31](video-gallery/whats-new.md): the release on video.
+
+- **Broker flow editor: values from earlier steps, no code**. The **Insert value** icon (instructions, prompts, reply text and action arguments), or typing `{` or `@`, lists only what the selected step can use: the request, the outputs of the steps before it (type, description, allowed values) and the variables; a value that only some branches set is marked *may be empty here*. A picked value shows as a pill (*Extract Device › serial*) and the `.agent` file keeps the plain `{!@reference}` text. After a chat, each value shows what the last run saw. The **When builder** builds a router condition from rows of value, operator and what to compare to, joined by *and* / *or*; **Edit as expression** switches to the text.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Broker flow editor: guide step for values, hint for mixed conditions**. The guided tour shows where to insert values, and the When builder says how a condition that mixes *and* and *or* is read (*and* first).
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Broker flow canvas: Data flow and Traceability**. The data icon in the canvas tools draws a dotted line from each step to every step that uses one of its values, with a chip naming the field; an amber line marks a value that can be empty there. Every step's inspector gets a **Traceability** section (*Uses values from*, *Values used by*, unused output fields). View only: the `.agent` file never changes.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Chat and Tracer: Data flow**. On the chat's Network tab, dotted lines run from the broker to each agent, MCP server and LLM its steps call, with the values sent. On the Agent Network Tracer graph, the chips carry the task's values when the broker stored the task (secrets scrubbed). View only.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Chat: live network and Replay**. While an AgentScript broker answers (Live on), the card of each step it runs lights up on the Network tab and a dot runs to the LLM, agent or MCP server it calls. **Replay** plays the last interaction again at 1×, 2× or 4×, read from its trace.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Network canvas: dropdown menus in the inspector**. Setting types, platforms, protocols and other choices in the v1 and v2 network inspector open the same menu as the broker flow editor, with the current choice checked.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **v2 LLM connections: OAuth 2.0 JWT bearer**. `oauth2-jwt-bearer` on a v2 LLM connection is no longer flagged as an unknown authentication kind; the connection form offers it (Agent Fabric plugin 1.6.0).
+
+    <span class="ol-by">:material-account-heart-outline: [George Jeffcock](https://github.com/jeffcock)</span>
+
+- **Shared secrets (`secretRef` variables)**. Variables that reference a shared secret (Agent Fabric plugin 1.6.0) are never passed on deploy, are sent as secrets on Run locally, and show read-only in the Deploy form and the exchange.json form.
+
+    <span class="ol-by">:material-account-heart-outline: [George Jeffcock](https://github.com/jeffcock), [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **OpenAI retired gpt-5-mini: templates and defaults use gpt-5.6-terra**. OpenAI shut down gpt-5, gpt-5-mini, gpt-5-nano and o3, and current models reject the reasoning effort MINIMAL. All templates, the *Add model* defaults and the suggestions now use gpt-5.6-terra with LOW.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Chat no longer stays on Working; Problems warns on retired models**. A v2 reply whose stream ends without a final state now shows as a failed reply instead of *Working* forever. Problems warns on a retired OpenAI model or MINIMAL effort, and its **Fix** switches to gpt-5.6-terra and LOW.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Tracer: Request and Response of each call**. With the broker log level DEBUG (Deploy form › Deployment properties), the Tracer fills the request and response of LLM calls and the replies of agents and MCP tools. Without a log line, the executor's stored record fills them; with a Message Logging policy on a connection, the bodies its gateway logged are shown too (*logged by the gateway*). Explain says how to turn each on.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf), [George Jeffcock](https://github.com/jeffcock)</span>
+
+- **Tracer: DEBUG logs keep node names and routes**. At DEBUG every node is read once (no doubled *not reached* nodes), the router's routes are found and no false drift note shows.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Tracer: v1 brokers show their trace again**. Current v1 runtimes no longer send the broker span the trace lookup searched for; it now also finds the broker's root span.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Tracer: Story for EU organizations**. The Story tab reads the Object Store of the connection's own control plane, so EU organizations get their Story instead of *No Object Store found*.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Chat network: Minimize all no longer crashes**, and data lines to cards above the broker leave its top border with pills that never overlap.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Six new fully mocked templates**. v1 Parcel delivery (plain and governed), v1 Hotel concierge, v2 Card dispute, v2 Utility outage and v2 Flight rebooking governed answer every Try it prompt from A²D mocks, with a tutorial and a from-scratch video each on the docs site.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Network editor: skill examples with `?` no longer stop the broker**. Editing a skill list written as a flow sequence (`[...]`) keeps it readable by the Agent Fabric runtime, which reads YAML 1.1: text such as `on time?` is quoted, so the broker starts.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Templates: Try it prompts that get an answer**. The customer-service and hr-leave Try it prompts carry the customer id and the exact dates, so v1 brokers answer instead of asking back; the A²D mocks of the governed v1 templates answer the scripted facts behind the prompt decorator.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Connected app setup names the real scopes**: Runtime Manager › View Servers for the Omni Gateways list.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Docs: README Feature tour and Usage map**. The README tours the new features; the public Usage map shows countries from one machine, other groups from three. Nothing changes in the extension.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
+- **Contributing: videos, feature media and standards**. Recording videos is part of the repo for every contributor; every visible feature ships its docs, feature video and What's New item; the standards check has 14 categories with a human video review before a release; after a merge, other open pull requests get told how to resolve conflicts; a credit was corrected. Nothing changes in the extension.
+
+    <span class="ol-by">:material-account-heart-outline: [Amir Khan](https://github.com/amirkhan-ak-sf)</span>
+
 
 ## 0.9.30
 
