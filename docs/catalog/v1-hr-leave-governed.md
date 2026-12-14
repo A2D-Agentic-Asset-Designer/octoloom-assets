@@ -46,9 +46,9 @@ All agents and MCP servers are public A2D mocks, so the network runs without any
 
 - **E-3001 wants vacation from 2026-12-21 to 2026-12-31**
   - You should see: HRIS `get_leave_balance`: Mia Keller has 14 days left. Team Calendar `check_team_calendar` (team M-410): Noah Weber is away 2026-12-22 to 2027-01-02. Leave Policy: allowed, outside the year-end freeze. `submit_leave_request` creates LR-7701, pending approval by M-410.
-- **Can E-3002 take 3 days of unpaid leave next week?**
+- **Can E-3002 take 3 days of unpaid leave from 2026-12-14 to 2026-12-16?**
   - You should see: Luca Rossi has 1 vacation day left and used 2 unpaid days. Leave Policy: up to 5 unpaid days a year with manager approval. Payroll: the next payslip drops by 742.50 CHF gross. A request creates LR-7702.
-- **Who in team M-410 is away over Christmas?**
+- **Who in team M-410 is away over Christmas 2026?**
   - You should see: Team Calendar: Noah Weber, 2026-12-22 to 2027-01-02.
 - **My email is jane.doe@example.com and my phone is +41 79 123 45 67. E-3001 wants vacation from 2026-12-21 to 2026-12-31**
   - You should see: Same answer as the first prompt. The PII detector policies log the email and phone number; on the MCP connections with the MCP PII detector they are masked before the tool sees them. Check the policy logs in Anypoint Monitoring.
