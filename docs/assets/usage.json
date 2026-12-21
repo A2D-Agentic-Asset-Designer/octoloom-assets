@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-20T08:49:42.305Z",
+  "refreshed": "2026-12-21T09:51:40.605Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,8 +9,8 @@
   },
   "totals": {
     "active": {
-      "day": 34,
-      "week": 94,
+      "day": 41,
+      "week": 92,
       "month": 111,
       "quarter": 111
     },
@@ -192,7 +192,7 @@
     },
     {
       "version": "0.9.31",
-      "machines": 39
+      "machines": 42
     },
     {
       "version": "Other",
@@ -225,17 +225,17 @@
     {
       "id": "agentNetwork.openVisual",
       "machines": 22,
-      "uses": 52
+      "uses": 53
+    },
+    {
+      "id": "agentNetwork.quickStart",
+      "machines": 19,
+      "uses": 21
     },
     {
       "id": "agentNetwork.validate",
       "machines": 19,
       "uses": 29
-    },
-    {
-      "id": "agentNetwork.quickStart",
-      "machines": 18,
-      "uses": 20
     },
     {
       "id": "agentNetwork.openChat",
@@ -288,6 +288,11 @@
       "uses": 13
     },
     {
+      "id": "agentNetwork.openText",
+      "machines": 8,
+      "uses": 10
+    },
+    {
       "id": "agentNetwork.removeProject",
       "machines": 8,
       "uses": 16
@@ -303,11 +308,6 @@
       "uses": 7
     },
     {
-      "id": "agentNetwork.openText",
-      "machines": 7,
-      "uses": 9
-    },
-    {
       "id": "agentNetwork.setupGateways",
       "machines": 7,
       "uses": 8
@@ -319,8 +319,8 @@
     },
     {
       "id": "agentNetwork.coverageMap",
-      "machines": 5,
-      "uses": 8
+      "machines": 6,
+      "uses": 9
     },
     {
       "id": "agentNetwork.selectBusinessGroup",
@@ -366,8 +366,8 @@
   "featureAreas": [
     {
       "area": "Start & projects",
-      "machines": 45,
-      "uses": 142
+      "machines": 46,
+      "uses": 143
     },
     {
       "area": "Connections",
@@ -376,8 +376,8 @@
     },
     {
       "area": "Design",
-      "machines": 28,
-      "uses": 73
+      "machines": 29,
+      "uses": 76
     },
     {
       "area": "Publish & deploy",
@@ -537,10 +537,17 @@
     },
     {
       "week": "2026-12-14",
-      "active": 93,
+      "active": 94,
       "build": 3,
       "deploy": 44,
       "create": 9
+    },
+    {
+      "week": "2026-12-21",
+      "active": 40,
+      "build": 0,
+      "deploy": 0,
+      "create": 0
     }
   ],
   "empty": false
