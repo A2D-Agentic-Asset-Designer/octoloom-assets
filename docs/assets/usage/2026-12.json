@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-21T09:51:40.605Z",
+  "refreshed": "2026-12-22T09:40:03.249Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,10 +9,10 @@
   },
   "totals": {
     "active": {
-      "day": 41,
-      "week": 92,
-      "month": 111,
-      "quarter": 111
+      "day": 47,
+      "week": 88,
+      "month": 112,
+      "quarter": 112
     },
     "events": {
       "build": 36,
@@ -27,7 +27,7 @@
     {
       "code": "US",
       "name": "United States",
-      "machines": 51
+      "machines": 52
     },
     {
       "code": "ES",
@@ -100,6 +100,11 @@
       "machines": 2
     },
     {
+      "code": "KR",
+      "name": "South Korea",
+      "machines": 2
+    },
+    {
       "code": "NO",
       "name": "Norway",
       "machines": 2
@@ -135,11 +140,6 @@
       "machines": 1
     },
     {
-      "code": "KR",
-      "name": "South Korea",
-      "machines": 1
-    },
-    {
       "code": "MY",
       "name": "Malaysia",
       "machines": 1
@@ -162,7 +162,7 @@
   "regions": [
     {
       "region": "North America",
-      "machines": 57
+      "machines": 58
     },
     {
       "region": "Europe",
@@ -170,7 +170,7 @@
     },
     {
       "region": "Asia-Pacific",
-      "machines": 12
+      "machines": 13
     },
     {
       "region": "Latin America",
@@ -192,7 +192,7 @@
     },
     {
       "version": "0.9.31",
-      "machines": 42
+      "machines": 44
     },
     {
       "version": "Other",
@@ -203,7 +203,7 @@
     "os": [
       {
         "os": "mac",
-        "machines": 89
+        "machines": 90
       },
       {
         "os": "win",
@@ -225,12 +225,12 @@
     {
       "id": "agentNetwork.openVisual",
       "machines": 22,
-      "uses": 53
+      "uses": 54
     },
     {
       "id": "agentNetwork.quickStart",
-      "machines": 19,
-      "uses": 21
+      "machines": 20,
+      "uses": 22
     },
     {
       "id": "agentNetwork.validate",
@@ -240,7 +240,7 @@
     {
       "id": "agentNetwork.openChat",
       "machines": 15,
-      "uses": 52
+      "uses": 54
     },
     {
       "id": "agentNetwork.install",
@@ -366,8 +366,8 @@
   "featureAreas": [
     {
       "area": "Start & projects",
-      "machines": 46,
-      "uses": 143
+      "machines": 47,
+      "uses": 144
     },
     {
       "area": "Connections",
@@ -377,7 +377,7 @@
     {
       "area": "Design",
       "machines": 29,
-      "uses": 76
+      "uses": 77
     },
     {
       "area": "Publish & deploy",
@@ -392,7 +392,7 @@
     {
       "area": "Run & chat",
       "machines": 19,
-      "uses": 85
+      "uses": 87
     },
     {
       "area": "Governance",
@@ -507,7 +507,7 @@
     "governance": null
   },
   "connections": {
-    "machines": 111,
+    "machines": 112,
     "anypoint": 40,
     "a2d": 27,
     "p4a": 14,
@@ -544,7 +544,7 @@
     },
     {
       "week": "2026-12-21",
-      "active": 40,
+      "active": 57,
       "build": 0,
       "deploy": 0,
       "create": 0
