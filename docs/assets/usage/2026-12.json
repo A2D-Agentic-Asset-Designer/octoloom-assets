@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-24T09:35:44.306Z",
+  "refreshed": "2026-12-25T09:38:51.824Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,25 +9,25 @@
   },
   "totals": {
     "active": {
-      "day": 39,
-      "week": 84,
-      "month": 118,
-      "quarter": 118
+      "day": 33,
+      "week": 77,
+      "month": 119,
+      "quarter": 119
     },
     "events": {
       "build": 36,
       "validate": 85,
       "publish": 32,
-      "deploy": 159,
-      "governance": 7,
-      "create": 91
+      "deploy": 152,
+      "governance": 5,
+      "create": 86
     }
   },
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "machines": 53
+      "machines": 54
     },
     {
       "code": "ES",
@@ -167,7 +167,7 @@
   "regions": [
     {
       "region": "North America",
-      "machines": 59
+      "machines": 60
     },
     {
       "region": "Europe",
@@ -197,7 +197,7 @@
     },
     {
       "version": "0.9.31",
-      "machines": 51
+      "machines": 52
     },
     {
       "version": "Other",
@@ -208,7 +208,7 @@
     "os": [
       {
         "os": "mac",
-        "machines": 94
+        "machines": 95
       },
       {
         "os": "win",
@@ -225,7 +225,7 @@
     {
       "id": "agentNetwork.connectAnypoint",
       "machines": 29,
-      "uses": 38
+      "uses": 36
     },
     {
       "id": "agentNetwork.openVisual",
@@ -249,18 +249,18 @@
     },
     {
       "id": "agentNetwork.openChat",
-      "machines": 15,
+      "machines": 16,
       "uses": 55
+    },
+    {
+      "id": "agentNetwork.runLocal",
+      "machines": 14,
+      "uses": 22
     },
     {
       "id": "agentNetwork.deploy",
       "machines": 13,
       "uses": 37
-    },
-    {
-      "id": "agentNetwork.runLocal",
-      "machines": 13,
-      "uses": 22
     },
     {
       "id": "agentNetwork.status",
@@ -290,7 +290,7 @@
     {
       "id": "agentNetwork.openFromExchange",
       "machines": 9,
-      "uses": 24
+      "uses": 22
     },
     {
       "id": "agentNetwork.removeProject",
@@ -298,29 +298,24 @@
       "uses": 18
     },
     {
+      "id": "agentNetwork.stopLocal",
+      "machines": 9,
+      "uses": 15
+    },
+    {
       "id": "agentNetwork.openText",
       "machines": 8,
       "uses": 10
     },
     {
-      "id": "agentNetwork.stopLocal",
+      "id": "agentNetwork.welcome",
       "machines": 8,
-      "uses": 15
+      "uses": 12
     },
     {
       "id": "agentNetwork.connectIDMC",
       "machines": 7,
       "uses": 7
-    },
-    {
-      "id": "agentNetwork.setupGateways",
-      "machines": 7,
-      "uses": 8
-    },
-    {
-      "id": "agentNetwork.welcome",
-      "machines": 7,
-      "uses": 10
     },
     {
       "id": "agentNetwork.checkGateway",
@@ -330,7 +325,12 @@
     {
       "id": "agentNetwork.coverageMap",
       "machines": 6,
-      "uses": 9
+      "uses": 10
+    },
+    {
+      "id": "agentNetwork.setupGateways",
+      "machines": 6,
+      "uses": 7
     },
     {
       "id": "agentNetwork.selectBusinessGroup",
@@ -345,7 +345,7 @@
     {
       "id": "agentNetwork.governance",
       "machines": 4,
-      "uses": 7
+      "uses": 6
     },
     {
       "id": "agentNetwork.refreshAssets",
@@ -360,12 +360,12 @@
     {
       "id": "agentNetwork.disconnectAnypoint",
       "machines": 3,
-      "uses": 10
+      "uses": 8
     },
     {
       "id": "Other",
       "machines": 9,
-      "uses": 16
+      "uses": 15
     }
   ],
   "featureAreas": [
@@ -377,21 +377,21 @@
     {
       "area": "Connections",
       "machines": 30,
-      "uses": 72
+      "uses": 68
     },
     {
       "area": "Design",
       "machines": 30,
-      "uses": 81
+      "uses": 82
     },
     {
       "area": "Publish & deploy",
       "machines": 27,
-      "uses": 110
+      "uses": 109
     },
     {
       "area": "Run & chat",
-      "machines": 20,
+      "machines": 21,
       "uses": 92
     },
     {
@@ -402,7 +402,7 @@
     {
       "area": "Governance",
       "machines": 5,
-      "uses": 11
+      "uses": 9
     }
   ],
   "templates": [
@@ -414,15 +414,15 @@
     },
     {
       "style": "v2",
-      "template": "v2-warranty-repair",
+      "template": "v2-retail-returns",
       "machines": 7,
-      "uses": 9
+      "uses": 7
     },
     {
       "style": "v2",
-      "template": "v2-retail-returns",
-      "machines": 6,
-      "uses": 7
+      "template": "v2-warranty-repair",
+      "machines": 7,
+      "uses": 8
     },
     {
       "style": "v2",
@@ -434,26 +434,20 @@
       "style": "v2",
       "template": "v2-event-ticketing",
       "machines": 4,
-      "uses": 8
-    },
-    {
-      "style": "v2",
-      "template": "v2-incident-response",
-      "machines": 3,
-      "uses": 3
+      "uses": 7
     },
     {
       "style": "other",
       "template": "Other",
-      "machines": 21,
+      "machines": 23,
       "uses": 35
     }
   ],
   "templateKinds": [
     {
       "kind": "usecase",
-      "machines": 13,
-      "uses": 29
+      "machines": 14,
+      "uses": 27
     },
     {
       "kind": "blank",
@@ -463,7 +457,7 @@
     {
       "kind": "mocked",
       "machines": 9,
-      "uses": 36
+      "uses": 33
     },
     {
       "kind": "governed",
@@ -483,11 +477,11 @@
     },
     "create": {
       "v1": {
-        "uses": 15,
+        "uses": 14,
         "machines": 7
       },
       "v2": {
-        "uses": 76,
+        "uses": 72,
         "machines": 23
       }
     }
@@ -507,14 +501,14 @@
     },
     "deploy": {
       "cancelled": 6,
-      "ok": 70,
+      "ok": 63,
       "fail": 83
     },
     "governance": null
   },
   "connections": {
-    "machines": 118,
-    "anypoint": 43,
+    "machines": 119,
+    "anypoint": 44,
     "a2d": 29,
     "p4a": 16,
     "idmc": 8
@@ -550,10 +544,10 @@
     },
     {
       "week": "2026-12-21",
-      "active": 72,
+      "active": 73,
       "build": 1,
-      "deploy": 1,
-      "create": 10
+      "deploy": 2,
+      "create": 12
     }
   ],
   "empty": false
