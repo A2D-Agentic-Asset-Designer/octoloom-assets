@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-25T09:38:51.824Z",
+  "refreshed": "2026-12-26T09:12:15.459Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -10,7 +10,7 @@
   "totals": {
     "active": {
       "day": 33,
-      "week": 77,
+      "week": 74,
       "month": 119,
       "quarter": 119
     },
@@ -18,9 +18,9 @@
       "build": 36,
       "validate": 85,
       "publish": 32,
-      "deploy": 152,
-      "governance": 5,
-      "create": 86
+      "deploy": 150,
+      "governance": 3,
+      "create": 83
     }
   },
   "countries": [
@@ -198,10 +198,6 @@
     {
       "version": "0.9.31",
       "machines": 52
-    },
-    {
-      "version": "Other",
-      "machines": 3
     }
   ],
   "platforms": {
@@ -219,23 +215,23 @@
   "features": [
     {
       "id": "agentNetwork.newProject",
-      "machines": 33,
-      "uses": 61
+      "machines": 32,
+      "uses": 59
     },
     {
       "id": "agentNetwork.connectAnypoint",
-      "machines": 29,
-      "uses": 36
+      "machines": 28,
+      "uses": 35
     },
     {
       "id": "agentNetwork.openVisual",
       "machines": 24,
-      "uses": 58
+      "uses": 57
     },
     {
       "id": "agentNetwork.quickStart",
-      "machines": 20,
-      "uses": 21
+      "machines": 19,
+      "uses": 19
     },
     {
       "id": "agentNetwork.validate",
@@ -255,17 +251,17 @@
     {
       "id": "agentNetwork.runLocal",
       "machines": 14,
-      "uses": 22
+      "uses": 21
     },
     {
       "id": "agentNetwork.deploy",
       "machines": 13,
-      "uses": 37
+      "uses": 36
     },
     {
       "id": "agentNetwork.status",
-      "machines": 13,
-      "uses": 16
+      "machines": 12,
+      "uses": 14
     },
     {
       "id": "agentNetwork.connectA2D",
@@ -300,7 +296,7 @@
     {
       "id": "agentNetwork.stopLocal",
       "machines": 9,
-      "uses": 15
+      "uses": 14
     },
     {
       "id": "agentNetwork.openText",
@@ -310,7 +306,7 @@
     {
       "id": "agentNetwork.welcome",
       "machines": 8,
-      "uses": 12
+      "uses": 11
     },
     {
       "id": "agentNetwork.connectIDMC",
@@ -325,7 +321,7 @@
     {
       "id": "agentNetwork.coverageMap",
       "machines": 6,
-      "uses": 10
+      "uses": 9
     },
     {
       "id": "agentNetwork.setupGateways",
@@ -345,7 +341,7 @@
     {
       "id": "agentNetwork.governance",
       "machines": 4,
-      "uses": 6
+      "uses": 5
     },
     {
       "id": "agentNetwork.refreshAssets",
@@ -364,35 +360,35 @@
     },
     {
       "id": "Other",
-      "machines": 9,
-      "uses": 15
+      "machines": 8,
+      "uses": 13
     }
   ],
   "featureAreas": [
     {
       "area": "Start & projects",
-      "machines": 50,
-      "uses": 153
-    },
-    {
-      "area": "Connections",
-      "machines": 30,
-      "uses": 68
+      "machines": 48,
+      "uses": 148
     },
     {
       "area": "Design",
       "machines": 30,
-      "uses": 82
+      "uses": 80
+    },
+    {
+      "area": "Connections",
+      "machines": 29,
+      "uses": 67
     },
     {
       "area": "Publish & deploy",
-      "machines": 27,
-      "uses": 109
+      "machines": 26,
+      "uses": 105
     },
     {
       "area": "Run & chat",
       "machines": 21,
-      "uses": 92
+      "uses": 90
     },
     {
       "area": "Validate & build",
@@ -402,7 +398,7 @@
     {
       "area": "Governance",
       "machines": 5,
-      "uses": 9
+      "uses": 7
     }
   ],
   "templates": [
@@ -422,19 +418,19 @@
       "style": "v2",
       "template": "v2-warranty-repair",
       "machines": 7,
-      "uses": 8
+      "uses": 7
     },
     {
       "style": "v2",
       "template": "v2-utility-outage",
       "machines": 5,
-      "uses": 10
+      "uses": 9
     },
     {
       "style": "v2",
       "template": "v2-event-ticketing",
       "machines": 4,
-      "uses": 7
+      "uses": 6
     },
     {
       "style": "other",
@@ -457,7 +453,7 @@
     {
       "kind": "mocked",
       "machines": 9,
-      "uses": 33
+      "uses": 30
     },
     {
       "kind": "governed",
@@ -481,7 +477,7 @@
         "machines": 7
       },
       "v2": {
-        "uses": 72,
+        "uses": 69,
         "machines": 23
       }
     }
@@ -501,7 +497,7 @@
     },
     "deploy": {
       "cancelled": 6,
-      "ok": 63,
+      "ok": 61,
       "fail": 83
     },
     "governance": null
