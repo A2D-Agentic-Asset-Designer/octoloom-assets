@@ -270,6 +270,19 @@ nav:
           - "Troubleshooting": networks/v2/troubleshooting.md
       - "All templates": catalog/index.md
       - "All tutorials": tutorials/index.md
+      - "Model Router tutorials":
+          - "Tutorial: Any-Client AI Gateway": tutorials/router-any-client.md
+          - "Tutorial: Claims Triage Router": tutorials/router-claims-triage.md
+          - "Tutorial: Clinic Notes Router": tutorials/router-clinic-notes.md
+          - "Tutorial: Developer Copilot Router": tutorials/router-dev-copilot.md
+          - "Tutorial: Enterprise AI Gateway": tutorials/router-enterprise-gateway.md
+          - "Tutorial: Finance Analyst Router": tutorials/router-finance-analyst.md
+          - "Tutorial: HR Helpdesk Router": tutorials/router-hr-helpdesk.md
+          - "Tutorial: Multi-Provider Router": tutorials/router-multi-provider.md
+          - "Tutorial: Public Records Router": tutorials/router-public-records.md
+          - "Tutorial: Shopping Assistant Gateway": tutorials/router-shopping-assistant.md
+          - "Tutorial: Support Desk Router": tutorials/router-support-desk.md
+          - "Tutorial: Travel Concierge Router": tutorials/router-travel-concierge.md
       - "AI Skills":
           - "Overview": skills/index.md
           - "agent-network-a2d-mocks": skills/agent-network-a2d-mocks.md
