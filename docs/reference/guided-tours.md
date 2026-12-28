@@ -2,7 +2,7 @@
 
 Each canvas shows a short tour the first time you open it (*Don't show again* hides it). Replay it with **Guide** in the toolbar or **Start the guide** on the Explain button.
 
-## Probabilistic network (Agent Network 1.0)
+## Probabilistic Broker (Agent Network 1.0)
 
 1. **How this style works**: An LLM broker reads its instructions, then decides at run time which linked agents and MCP tools to call. You describe goals and rules; the model picks the path. A2A 0.3.0.
 2. **The canvas**: Brokers are the large cards. Agents and MCP servers linked to a broker are drawn to its right; the LLM provider and connections sit below. Drag cards to arrange them; positions are saved per file.
@@ -13,7 +13,7 @@ Each canvas shows a short tour the first time you open it (*Don't show again* hi
 7. **Minimize to icons**: Minimize all shrinks every card to its icon so you see what is orchestrated at a glance; press it again to open all. Click any card's icon to minimize just that card, and click a minimized icon to open it again.
 8. **Explain anything**: The floating info button explains anything: click it, then click a card, a panel or a tool for what it is, when to use it and examples. Drag it out of the way if it covers something. Replay this tour with Start the guide in the Explain hint.
 
-## Deterministic network (Agent Network 2.0)
+## Deterministic Broker (Agent Network 2.0)
 
 1. **How this style works**: Each broker runs an AgentScript flow (brokers/*.agent). The flow decides every step: generators extract, routers branch, executors call tools with bound inputs, subagents use the LLM only where you allow it. A2A 1.0 and 0.3.0 agents can be mixed.
 2. **The network canvas**: This canvas holds the registry (agents, MCP servers, LLMs), the connections and the policies. Open a broker to edit its flow in the .agent editor.

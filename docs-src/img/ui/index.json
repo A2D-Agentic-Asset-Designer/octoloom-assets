@@ -215,56 +215,56 @@
    {
     "n": 18,
     "title": "",
-    "text": "All styles"
+    "text": "Model routers"
    },
    {
     "n": 19,
     "title": "",
-    "text": "Probabilistic"
+    "text": "All styles"
    },
    {
     "n": 20,
     "title": "",
-    "text": "Deterministic"
+    "text": "Probabilistic"
    },
    {
     "n": 21,
     "title": "",
-    "text": "Any status"
+    "text": "Deterministic"
    },
    {
     "n": 22,
     "title": "",
-    "text": "Deployed"
+    "text": "Any status"
    },
    {
     "n": 23,
     "title": "",
-    "text": "Not deployed"
+    "text": "Deployed"
    },
    {
     "n": 24,
+    "title": "",
+    "text": "Not deployed"
+   },
+   {
+    "n": 25,
     "title": "Brokers without an access policy, connections without authentication, less than half covered, never validated or with violations",
     "text": "Only networks with gaps 11"
    },
    {
-    "n": 25,
+    "n": 26,
     "title": "Agent Fabric: 13",
     "text": ""
    },
    {
-    "n": 26,
+    "n": 27,
     "title": "Agent Fabric: 9",
     "text": ""
    },
    {
-    "n": 27,
-    "title": "Agent Fabric: 2",
-    "text": ""
-   },
-   {
     "n": 28,
-    "title": "Agent Fabric: 1",
+    "title": "Agent Fabric: 2",
     "text": ""
    }
   ]
@@ -874,7 +874,7 @@
    {
     "n": 1,
     "title": "Agent Network 2.0: AgentScript brokers (.agent) with explicit, deterministic flows.",
-    "text": "Deterministic Network"
+    "text": "Deterministic Broker"
    },
    {
     "n": 2,
@@ -983,7 +983,7 @@
    {
     "n": 1,
     "title": "Agent Network 1.0: an LLM broker picks linked agents and MCP tools at run time.",
-    "text": "Probabilistic Network"
+    "text": "Probabilistic Broker"
    },
    {
     "n": 2,
@@ -1340,7 +1340,7 @@
    {
     "n": 1,
     "title": "Agent Network 2.0: AgentScript brokers (.agent) with explicit, deterministic flows.",
-    "text": "Deterministic Network"
+    "text": "Deterministic Broker"
    },
    {
     "n": 2,
@@ -2143,6 +2143,69 @@
  },
  "network-v2-llm-jwt-bearer": {
   "size": "1500,1100",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "router-view": {
+  "size": "1600,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "new-project-router": {
+  "size": "1300,1100",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "router-toolbox": {
+  "size": "1600,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "router-walk": {
+  "size": "1600,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "network-v2-router": {
+  "size": "1600,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "projects-local-router": {
+  "size": "500,560",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-router": {
+  "size": "1500,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-router-viewer": {
+  "size": "1500,950",
+  "themes": [
+   "dark",
+   "light"
+  ]
+ },
+ "chat-html-answer": {
+  "size": "1500,900",
   "themes": [
    "dark",
    "light"

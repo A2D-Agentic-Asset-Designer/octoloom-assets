@@ -37,17 +37,17 @@
 | <span class="ol-n">15</span> | **Origins** | Where the assets come from |
 | <span class="ol-n">16</span> | **Lifecycle** | Validated, built, published, deployed |
 | <span class="ol-n">17</span> | **LLMs** | LLM providers per network |
-| <span class="ol-n">18</span> | **All styles** | Show v1 and v2 networks |
-| <span class="ol-n">19</span> | **Probabilistic** | v1 networks: the LLM picks the next agent |
-| <span class="ol-n">20</span> | **Deterministic** | v2 networks: an AgentScript flow decides |
-| <span class="ol-n">21</span> | **Any status** | Filter by status |
-| <span class="ol-n">22</span> | **Deployed** | Show only deployed projects |
-| <span class="ol-n">23</span> | **Not deployed** | Show only the projects that are not deployed |
-| <span class="ol-n">24</span> | **Only networks with gaps 11** | Brokers without an access policy, connections without authentication, less than half covered, never validated or with violations |
-| <span class="ol-n">25</span> | **Agent Fabric** | Agent Fabric: 13 |
-| <span class="ol-n">26</span> | **Agent Fabric** | Agent Fabric: 9 |
-| <span class="ol-n">27</span> | **Agent Fabric** | Agent Fabric: 2 |
-| <span class="ol-n">28</span> | **Agent Fabric** | Agent Fabric: 1 |
+| <span class="ol-n">18</span> | **Model routers** |  |
+| <span class="ol-n">19</span> | **All styles** | Show v1 and v2 networks |
+| <span class="ol-n">20</span> | **Probabilistic** | v1 networks: the LLM picks the next agent |
+| <span class="ol-n">21</span> | **Deterministic** | v2 networks: an AgentScript flow decides |
+| <span class="ol-n">22</span> | **Any status** | Filter by status |
+| <span class="ol-n">23</span> | **Deployed** | Show only deployed projects |
+| <span class="ol-n">24</span> | **Not deployed** | Show only the projects that are not deployed |
+| <span class="ol-n">25</span> | **Only networks with gaps 11** | Brokers without an access policy, connections without authentication, less than half covered, never validated or with violations |
+| <span class="ol-n">26</span> | **Agent Fabric** | Agent Fabric: 13 |
+| <span class="ol-n">27</span> | **Agent Fabric** | Agent Fabric: 9 |
+| <span class="ol-n">28</span> | **Agent Fabric** | Agent Fabric: 2 |
 
 ## How to use it
 
@@ -65,7 +65,7 @@
 
 - **Summary cards:** policy coverage, protected brokers (an access policy such as JWT Validation or Client ID Enforcement), upstream authentication of agent and MCP connections, governance (validated, conform, with violations), real services vs A²D mocks, deployed. A card switches the table to its view.
 - **Where your assets come from:** a flow from each source (A²D, Agent Fabric, Informatica IDMC, P4A, your organization, an LLM provider called directly, a local ruleset file) to what it supplies: agents, MCP servers, LLMs, policies and governance rulesets. Click a source to keep only the networks that use it.
-- **Seven views:** Overview, Policies (Access, Traffic, Data protection, Validation, AI guardrails, Observability), Governance, Authentication, Origins, Lifecycle and LLMs. Cells show a share as a number and a colour (red 0 %, amber below 50 %, green up to 100 %). Routing, transcoding and header policies are listed but don't count.
+- **Eight views:** Overview, Policies (Access, Traffic, Data protection, Validation, AI guardrails, Observability), Governance, Authentication, Origins, Lifecycle, LLMs and **Model routers** (models, providers, classifiers, rules, guardrails and sign-in per network; a *Model routers* summary card appears when a network has one, and a router without sign-in or guardrails counts as a gap). Cells show a share as a number and a colour (red 0 %, amber below 50 %, green up to 100 %). Routing, transcoding and header policies are listed but don't count.
 - **Filters:** search, style, deployed or not, *Only networks with gaps* (an open broker, a connection without authentication, less than half covered, never validated or with violations) and sorting.
 - **Details:** click a network for its gaps, the rulesets of its last governance run and every broker and connection with source, authentication and policies; *Open canvas*, *Governance* and *Folder*.
 - **How it is read:** the project files, the last result of the Governance panel (a small summary is kept for every project, so other workspaces show it too), the deployment records and the local statistics. P4A policies count as P4A when Octoloom applied them (once deployed, they look like your organization's). Nothing is sent anywhere and the CLI never runs.
@@ -96,7 +96,7 @@ Every agent network on this machine in one tab: how well each one is governed an
 
 ### Coverage summary
 
-Totals over the networks in the table (the filters apply). Policy coverage: brokers and connections with at least one policy that counts. Protected brokers: brokers with an access policy (JWT validation, client ID enforcement, OAuth token enforcement). Upstream auth: agent and MCP connections with an authentication. Governance: networks validated, conform (no violations) and with violations. Real services: agents, MCP servers and LLMs that are not A²D mocks. Deployed: networks with a deployment record, running or other.
+Totals over the networks in the table (the filters apply). Policy coverage: brokers and connections with at least one policy that counts. Protected brokers: brokers with an access policy (JWT validation, client ID enforcement, OAuth token enforcement). Upstream auth: agent and MCP connections with an authentication. Governance: networks validated, conform (no violations) and with violations. Real services: agents, MCP servers and LLMs that are not A²D mocks. Deployed: networks with a deployment record, running or other. Model routers (when a network has one): routers with guardrails out of all routers, and how many models they expose on how many LLM providers.
 
 **When to use it:** Click a card to switch the table to its view.
 
@@ -130,7 +130,7 @@ A flow from each source (left) to what it supplies (right): agents, MCP servers,
 
 ### Coverage table
 
-One row per agent network. Cells show a share as a number and a colour: red 0%, amber 1–49%, green 50–99% and dark green 100%; a dash means not applicable or not validated. The bars in Overview and Origins split a network's assets by source.
+One row per agent network. Cells show a share as a number and a colour: red 0%, amber 1–49%, green 50–99% and dark green 100%; a dash means not applicable or not validated. The bars in Overview and Origins split a network's assets by source. The Model routers view lists the routers of each network with their models, providers, classifiers, rules, guardrails (amber when a router has none) and sign-in.
 
 **When to use it:** Pick a view above the table, sort by the lowest policy coverage or the most violations, and click a row for its details.
 
@@ -147,7 +147,7 @@ One row per agent network. Cells show a share as a number and a colour: red 0%, 
 
 ### Network details
 
-The picked network: its policy coverage, the gaps worst first, the rulesets of the last governance run with their source, and every broker and connection with its source, authentication and policies. A policy chip shows its category by colour and where it comes from (AF = Agent Fabric, P4A, Org).
+The picked network: its policy coverage, the gaps worst first, the rulesets of the last governance run with their source, and every broker and connection with its source, authentication and policies. A policy chip shows its category by colour and where it comes from (AF = Agent Fabric, P4A, Org). A network with model routers lists each router with its sign-in, models, providers, classifiers, rules, guardrails and routes; a router without sign-in or without guardrails is a gap.
 
 **When to use it:** Open canvas to add the missing policies or authentication, Governance to validate the project (projects of the open workspace), Folder to show it in Finder or Explorer.
 

@@ -103,7 +103,13 @@
     <figcaption>The network, read-only, in the chat</figcaption>
     </figure>
 
-2. Type a message, or click a skill chip. With **Live** on, progress updates appear while the broker works: every v2 template sends one before each step of its flow.
+2. Type a message, or click a skill chip. With **Live** on, progress updates appear while the broker works: every v2 template sends one before each step of its flow. An answer written in HTML is shown formatted: paragraphs, lists, bold and italic text and links.
+
+    <figure markdown>
+    ![An answer in HTML, shown formatted: lists, bold text and links](../assets/ui/chat-html-answer-light.webp#only-light){ loading=lazy }
+    ![An answer in HTML, shown formatted: lists, bold text and links](../assets/ui/chat-html-answer-dark.webp#only-dark){ loading=lazy }
+    <figcaption>An answer in HTML, shown formatted: lists, bold text and links</figcaption>
+    </figure>
 
 3. Under a reply, click the **trace** icon to see every call, or the **Tracer** icon to open the task.
 
@@ -223,6 +229,7 @@ Talk to a deployed broker (or one running locally) the way a client would: send 
 - Pick the broker at the top of the chat, type a question and press Enter
 - Skills of the broker appear as chips above the message box; click one to start from it
 - Open the trace icon under a reply to see every call it made
+- Answers in Markdown or HTML are shown formatted: bold, italics, lists, headings, code and links. A web link shows its address when you point at it and opens in your browser; Copy keeps the answer as the broker sent it
 - Fold the chat into a rail with the chevron in its header; click the rail to bring it back
 - While the broker works, its bubble says so and counts the seconds: "Working on it… 12 s", and after 10 s "Still working, not stuck". A v2 (A2A 1.0) broker also streams its updates, each listed with its time and its own words, e.g. "17:59:24 Working Looking up the practitioner record..."
 - The Live button left of Send turns these broker updates on or off (red when on). v1 (A2A 0.3) brokers answer in one go, so it is greyed out there; the bubble still shows that the broker is working

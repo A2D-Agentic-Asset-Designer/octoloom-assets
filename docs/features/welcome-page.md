@@ -59,14 +59,14 @@ When VS Code starts, Octoloom opens its **Welcome** page next to the VS Code one
 
 The page has five sections, in this order. Each is open by default; click its heading to fold it, and Octoloom remembers that.
 
-- **Quick Actions:** cards for a new **Probabilistic** or **Deterministic** network. Each opens New Project with that style. There are also links to Open folder, Projects & Deploy, Setup & Connect and the **Coverage map**.
+- **Quick Actions:** cards for a new **Probabilistic Broker**, **Deterministic Broker** or **Model Router**. Each opens New Project with that style. There are also links to Open folder, Projects & Deploy, Setup & Connect and the **Coverage map**.
 - **Quick Start:** three guided journeys (Beginner walks, Advanced runs, Expert climbs), each in its own Octoloom tab: the steps on the left, a page with short recorded videos of each step on the right (Anypoint sign-up and log-in, the Omni Gateway, the connected app, connecting Agent Fabric, A²D and P4A; personal data blurred), buttons that open the right view, and Previous / Next. Each journey lists only its own templates; click one to name and create the project right in the tab (the Project step of New Project). Reopen them any time with *Octoloom: Quick Start*. The chips on each card show which connections it needs and which are already in place.
   - **Prerequisites** (every journey):
     1. An Anypoint account: [sign up](https://anypoint.mulesoft.com/login/signup) or log in.
     2. A **Small Managed Omni Gateway**: Runtime Manager → Omni Gateways → Add Managed Omni Gateway, for example `octoloom-tutorial`; Edge channel, 1.15.0 or later; *Upstream Response Timeout* and *Connection Idle Timeout* 60 s; *Distributed Tracing* on. **Check my gateway** lists the gateways of the connected environment.
     3. A connected app `Octoloom-CA` (client credentials) with **least-privilege scopes**, not *Select all*.
     4. Connect Octoloom to Agent Fabric.
-  - **Beginner:** a fully mocked template (Probabilistic or Deterministic), the canvas explained, Run locally for a Deterministic network, deploy, chat and trace. No LLM key needed.
+  - **Beginner:** a fully mocked template (Probabilistic or Deterministic), the canvas explained, Run locally for a Deterministic Broker, deploy, chat and trace. No LLM key needed.
   - **Advanced:** adds **Connect to A²D** (an API key from A2D → Settings → Organization Settings → API Keys). Then a use-case network built with A²D mock agents, MCP servers and LLM mocks; deploy, chat, trace and share it in an A²D session.
   - **Expert:** adds **Connect to A²D** and **Connect to P4A**. For P4A you need a personal access token (`p4a_…`), and to deploy P4A policies, a P4A connection to your Anypoint org and a workspace. Then a governed or secured technical template, Agent Fabric and P4A policies, Governance, deploy and the Coverage map.
 - **Tutorials:** *Getting started* (a 10-step tour of Octoloom) and *All template tutorials*: one per template, with **Just use it** (create, deploy, chat) and **Learn step by step** (canvas, broker flow, policies, deploy, chat, Tracer, with screenshots) and **Build it from scratch** (an empty project, then every card, connection and policy added by hand, with screenshots). They live in [octoloom-assets/tutorials](../tutorials/index.md). **Documentation** opens the [Octoloom documentation site](https://octoloom.a2d-ai.com/).
@@ -91,7 +91,7 @@ The same text as the in-app **Explain** button (click the floating **i**, then t
 
 ### Octoloom Welcome
 
-The start page of Octoloom, in five sections that are open by default; click a heading to fold it, and Octoloom remembers it. Quick Actions: create a Probabilistic or Deterministic network, open a folder, Projects & Deploy, Setup & Connect, the Coverage map and Send feedback (report a bug, request a feature or share feedback, sent through A²D). Quick Start: the Beginner, Advanced and Expert onboarding tabs. Tutorials: Getting started and one per template, on GitHub, and the documentation site. Recently built: the five agent network projects built last on this machine. Your statistics: your totals. The totals count workspaces, network projects (and the Probabilistic / Deterministic ratio), brokers, agents, MCP servers, Exchange, A²D and IDMC assets, governed assets (brokers, agents and MCP servers with at least one policy), policies in networks, deployments, publishes and the top 3 LLM providers. Everything is counted locally on this user profile from the projects Octoloom has seen; nothing is sent anywhere. Under the title you see the installed Octoloom version, and a link when the Marketplace has a newer one. The Tutorials section also links the Octoloom documentation site.
+The start page of Octoloom, in five sections that are open by default; click a heading to fold it, and Octoloom remembers it. Quick Actions: create a Probabilistic Broker, a Deterministic Broker or a Model Router, open a folder, Projects & Deploy, Setup & Connect, the Coverage map and Send feedback (report a bug, request a feature or share feedback, sent through A²D). Quick Start: the Beginner, Advanced and Expert onboarding tabs. Tutorials: Getting started and one per template, on GitHub, and the documentation site. Recently built: the five agent network projects built last on this machine. Your statistics: your totals. The totals count workspaces, network projects (and the Probabilistic / Deterministic ratio), brokers, agents, MCP servers, Exchange, A²D and IDMC assets, governed assets (brokers, agents and MCP servers with at least one policy), policies in networks, deployments, publishes and the top 3 LLM providers. Everything is counted locally on this user profile from the projects Octoloom has seen; nothing is sent anywhere. Under the title you see the installed Octoloom version, and a link when the Marketplace has a newer one. The Tutorials section also links the Octoloom documentation site.
 
 **When to use it:** It opens when VS Code starts (turn it off with the checkbox or the agentNetwork.showWelcome setting), not when you click the Octoloom icon. Open it any time with the home button in Projects & Deploy or the Octoloom: Welcome command.
 
@@ -103,7 +103,7 @@ The start page of Octoloom, in five sections that are open by default; click a h
 
 **Examples and details:**
 
-- Start a new Deterministic network from its card in Quick Actions: the New Project dialog opens with that style
+- Start a new Deterministic Broker from its card in Quick Actions: the New Project dialog opens with that style
 - Fold Tutorials with its heading: it stays folded the next time Home opens
 - Click a recently built project to open its canvas; Open folder opens it in this window
 - Statistics count projects from every workspace you opened with Octoloom; builds, deploys and publishes are counted when they succeed

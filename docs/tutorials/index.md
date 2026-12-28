@@ -73,6 +73,27 @@ AgentScript flows decide every step: routers, gates, executors.
 | [Flight Rebooking (fully mocked): governed](v2-flight-rebooking-governed.md) | Fully mocked | 3 | 2 | 6 |
 | [Card Dispute (fully mocked): secured](v2-card-dispute-secured.md) | Fully mocked | 2 | 2 | 2 |
 
+<!-- routers -->
+## Model Routers (Agent Network 2.0)
+
+One LLM endpoint on your gateway: the router picks the real model, checks the prompt and sends it to the right provider. No broker needed.
+
+| Tutorial | Level | Models | Providers | Rules | Classifiers | Guardrails |
+|---|---|---|---|---|---|---|
+| [HR Helpdesk Router](router-hr-helpdesk.md) | Beginner | 3 | OpenAI | 2 | 0 | 1 |
+| [Support Desk Router](router-support-desk.md) | Beginner | 3 | OpenAI | 3 | 0 | 1 |
+| [Multi-Provider Router](router-multi-provider.md) | Beginner | 6 | OpenAI, Anthropic, Google Gemini | 3 | 0 | 1 |
+| [Shopping Assistant Gateway](router-shopping-assistant.md) | Beginner | 3 | OpenAI, Anthropic | 1 | 0 | 1 |
+| [Developer Copilot Router](router-dev-copilot.md) | Advanced | 3 | OpenAI | 2 | 0 | 0 |
+| [Any-Client AI Gateway](router-any-client.md) | Advanced | 6 | OpenAI, Anthropic, Google Gemini | 2 | 0 | 0 |
+| [Clinic Notes Router](router-clinic-notes.md) | Advanced | 2 | OpenAI | 1 | 1 | 1 |
+| [Enterprise AI Gateway](router-enterprise-gateway.md) | Advanced | 7 | OpenAI, Anthropic, Google Gemini | 7 | 3 | 3 |
+| [Public Records Router](router-public-records.md) | Advanced | 3 | OpenAI | 2 | 2 | 1 |
+| [Travel Concierge Router](router-travel-concierge.md) | Advanced | 3 | OpenAI, Anthropic | 4 | 1 | 0 |
+| [Claims Triage Router](router-claims-triage.md) | Expert | 2 | OpenAI | 2 | 1 | 1 |
+| [Finance Analyst Router](router-finance-analyst.md) | Expert | 3 | OpenAI, Anthropic | 2 | 1 | 1 |
+<!-- /routers -->
+
 ---
 The tutorials are generated from the bundled templates with `tutorials/tools/build.py` and updated when the templates change. Screenshots use fake data.
 

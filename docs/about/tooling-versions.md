@@ -4,7 +4,7 @@ Octoloom tests each new version of the Agent Fabric CLI plugin before users get 
 
 | Tool | Minimum | Tested | Octoloom installs |
 |---|---|---|---|
-| Agent Fabric CLI plugin (`mulesoft-anypoint-cli-agent-fabric-plugin`) | 1.5.0 | 1.6.1 | 1.6.1 |
+| Agent Fabric CLI plugin (`mulesoft-anypoint-cli-agent-fabric-plugin`) | 1.5.0 | 1.7.0 | 1.7.0 |
 | anypoint-cli-v4 (`anypoint-cli-v4-public`) | 1.6.0 | 1.6.28 | 1.6.28 |
 | Node.js | 22.12 (22.23.4 for plugin 1.6) | 22.x and 24.x | 22.23.4 |
 | Java | 17 | 17 | Temurin 17 |

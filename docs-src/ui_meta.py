@@ -7,6 +7,7 @@ SECTIONS = [
     ('Start', ['welcome-page', 'setup-connect', 'new-project-from-templates', 'agent-network-from-exchange']),
     ('Design', ['network-canvas-agent-network-yaml', 'broker-flow-editor-brokers-agent', 'asset-palette-agent-fabric-and-a2d',
                 'code-view-yaml-agentscript-json', 'asset-editor-exchange-json', 'minimize-to-icons']),
+    ('Model Routers', ['model-routers']),
     ('Connect and secure', ['broker-llm-provider', 'llm-authentication-api-key-or-oauth-2-0-jwt', 'policies-and-p4a']),
     ('Govern', ['governance-rulesets-for-brokers-agents-and-mcp-servers', 'coverage-map']),
     ('Deploy and run', ['projects-deploy']),
@@ -165,16 +166,33 @@ F = {
    why='Help where you are, in the same words as this site\'s UI reference.',
    how=['Click the floating **Explain** button.', 'Click any button, card or panel.', 'Use **Start the guide** for the tour of this view.', 'Click **Docs** on a card to open this site with a search for that object.'],
    shots=[('explain-anything', 'Explain on the network canvas'), ('explain-guide', 'The Explain panel with the guided tour'), ('explain-docs', 'The Docs link at the end of every Explain card opens this site')]),
+ 'model-routers': dict(nav='Model Routers', where='**New Project → Model Router** · open a router card on the network canvas · `modelRouters` in `agent-network.yaml`',
+   what='One OpenAI-, Anthropic- or Gemini-compatible endpoint on your Omni Gateway for chatbots, coding assistants and agents: callers ask for a name such as `fast` or `smart`, the router picks the real model, guards the request and sends it to a provider.',
+   why='Change models, providers and rules in one place, without touching the clients, and keep prompts with sensitive data or prompt injection away from the models.',
+   how=['Open **New Project → Model Router** and start from a starter (Blank router, Virtual model, Cheapest good model, Guarded router) or a use case.',
+        'Open the router card: the **Model Router** view shows the request path in seven stages (Callers, Access, Read the prompt, Pick the model, Guard, Route, Provider). Select a stage card to edit it, or use **+** (the toolbox) to add a model, rule, classifier, guardrail, route or provider.',
+        'Click **Walk a request**: enter a model, headers and a prompt and see the path it takes and the answer the gateway would give. Nothing is called.',
+        'In **Projects & Deploy**, click **Run locally** to start the router with Docker on this machine, or build, publish and deploy it to your gateway.',
+        'Click **Chat** on the running or deployed router: send prompts, see which model and provider answered and open the request and response of each call.'],
+   shots=[('router-view', 'The Model Router view: the seven stages of the request path'),
+          ('new-project-router', 'New Project → Model Router: starters and use cases'),
+          ('router-toolbox', 'The toolbox: add a model, rule, classifier, guardrail, route or provider'),
+          ('router-walk', 'Walk a request: the path one request takes and the answer'),
+          ('network-v2-router', 'A router project on the network canvas: the router, its models and providers'),
+          ('projects-local-router', 'A Model Router running locally'),
+          ('chat-router', 'Chat with a Model Router: which model and provider answered'),
+          ('chat-router-viewer', 'The request and response of a router call')]),
  'broker-chat': dict(nav='Broker chat', where='Projects & Deploy → **Chat** on a deployment · *Octoloom: Chat*',
    what='Talk to a deployed (or locally running) broker over A2A, next to the read-only network, the trace of each reply and the Agent Network Tracer.',
    why='Test a broker the way your users call it, and see every agent, MCP and LLM call it made.',
    how=['Pick **Deployed** or **Local** and the broker.',
-        'Type a message, or click a skill chip. With **Live** on, progress updates appear while the broker works: every v2 template sends one before each step of its flow.',
+        'Type a message, or click a skill chip. With **Live** on, progress updates appear while the broker works: every v2 template sends one before each step of its flow. An answer written in HTML is shown formatted: paragraphs, lists, bold and italic text and links.',
         'Under a reply, click the **trace** icon to see every call, or the **Tracer** icon to open the task.',
         'On the **Network** tab, pick a call in the sequence to see its **Request** and **Response**: LLM calls when the broker runs at DEBUG, the arguments the broker stored for a tool call, and the bodies a Message Logging policy logged (*logged by the gateway*).',
         'Use **Authentication** if the broker needs credentials, **Share** to invite testers.'],
    shots=[('chat-progress', 'Chat with live progress updates'),
           ('chat-trace', 'The trace of a reply: every call in order, one failed'),
+          ('chat-html-answer', 'An answer in HTML, shown formatted: lists, bold text and links'),
           ('chat-network-sequence', 'A reply as a sequence diagram'),
           ('chat-network-sequence-debug', 'An LLM call at DEBUG: the messages sent and the answer'),
           ('chat-network-sequence-stored', 'A tool call: the arguments the broker stored'),
@@ -202,6 +220,7 @@ REF_SHOT = {
     'projects-deploy': ['projects-deploy', 'deploy-form'],
     'chat-tracer': ['chat-progress', 'chat-trace', 'tracer'],
     'governance': ['governance'],
+    'model-routers': ['router-view'],
     'help': ['explain-anything'],
     'network-components': ['network-v2'],
     'flow-nodes': ['agent-flow'],
@@ -223,11 +242,14 @@ KEY_SHOT = {
     'errorDetail': 'assets-error-detail', 'tracer': 'tracer', 'governance': 'governance', 'ruleset': 'governance',
     'governanceReport': 'governance-fix-all', 'connection': 'network-v2-context', 'minimize': None,
     'feedback': 'feedback-filled', 'toolVersions': 'setup-connect-versions', 'connectionsRow': 'network-v2-connection-auth',  # octoloom#441
+    'modelRouter': 'router-view', 'routerStages': 'router-view', 'routerToolbox': 'router-toolbox', 'routerWalk': 'router-walk', 'routerChat': 'chat-router', 'routerViewer': 'chat-router-viewer',  # octoloom#519
 }
 
 
 # Which 'How to use it' step each extra screenshot shows (#347). 0 = right under the first screenshot.
 SHOT_STEP = {
+    'new-project-router': 1, 'router-toolbox': 2, 'network-v2-router': 2, 'router-walk': 3, 'projects-local-router': 4, 'chat-router': 5, 'chat-router-viewer': 5,  # octoloom#519
+    'chat-html-answer': 2,  # octoloom#517
     'welcome-update': 0,
     'new-project-readme': 2,
     'new-project-idmc': 2,

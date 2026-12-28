@@ -117,13 +117,13 @@ A network can declare its own LLM (registry.llms in v2, llmProviders in v1): eve
 
 ## Octoloom Welcome
 
-The start page of Octoloom, in five sections that are open by default; click a heading to fold it, and Octoloom remembers it. Quick Actions: create a Probabilistic or Deterministic network, open a folder, Projects & Deploy, Setup & Connect, the Coverage map and Send feedback (report a bug, request a feature or share feedback, sent through A²D). Quick Start: the Beginner, Advanced and Expert onboarding tabs. Tutorials: Getting started and one per template, on GitHub, and the documentation site. Recently built: the five agent network projects built last on this machine. Your statistics: your totals. The totals count workspaces, network projects (and the Probabilistic / Deterministic ratio), brokers, agents, MCP servers, Exchange, A²D and IDMC assets, governed assets (brokers, agents and MCP servers with at least one policy), policies in networks, deployments, publishes and the top 3 LLM providers. Everything is counted locally on this user profile from the projects Octoloom has seen; nothing is sent anywhere. Under the title you see the installed Octoloom version, and a link when the Marketplace has a newer one. The Tutorials section also links the Octoloom documentation site.
+The start page of Octoloom, in five sections that are open by default; click a heading to fold it, and Octoloom remembers it. Quick Actions: create a Probabilistic Broker, a Deterministic Broker or a Model Router, open a folder, Projects & Deploy, Setup & Connect, the Coverage map and Send feedback (report a bug, request a feature or share feedback, sent through A²D). Quick Start: the Beginner, Advanced and Expert onboarding tabs. Tutorials: Getting started and one per template, on GitHub, and the documentation site. Recently built: the five agent network projects built last on this machine. Your statistics: your totals. The totals count workspaces, network projects (and the Probabilistic / Deterministic ratio), brokers, agents, MCP servers, Exchange, A²D and IDMC assets, governed assets (brokers, agents and MCP servers with at least one policy), policies in networks, deployments, publishes and the top 3 LLM providers. Everything is counted locally on this user profile from the projects Octoloom has seen; nothing is sent anywhere. Under the title you see the installed Octoloom version, and a link when the Marketplace has a newer one. The Tutorials section also links the Octoloom documentation site.
 
 **When to use it:** It opens when VS Code starts (turn it off with the checkbox or the agentNetwork.showWelcome setting), not when you click the Octoloom icon. Open it any time with the home button in Projects & Deploy or the Octoloom: Welcome command.
 
 **Examples and details:**
 
-- Start a new Deterministic network from its card in Quick Actions: the New Project dialog opens with that style
+- Start a new Deterministic Broker from its card in Quick Actions: the New Project dialog opens with that style
 - Fold Tutorials with its heading: it stays folded the next time Home opens
 - Click a recently built project to open its canvas; Open folder opens it in this window
 - Statistics count projects from every workspace you opened with Octoloom; builds, deploys and publishes are counted when they succeed
@@ -184,7 +184,7 @@ Every agent network on this machine in one tab: how well each one is governed an
 
 ## Coverage summary
 
-Totals over the networks in the table (the filters apply). Policy coverage: brokers and connections with at least one policy that counts. Protected brokers: brokers with an access policy (JWT validation, client ID enforcement, OAuth token enforcement). Upstream auth: agent and MCP connections with an authentication. Governance: networks validated, conform (no violations) and with violations. Real services: agents, MCP servers and LLMs that are not A²D mocks. Deployed: networks with a deployment record, running or other.
+Totals over the networks in the table (the filters apply). Policy coverage: brokers and connections with at least one policy that counts. Protected brokers: brokers with an access policy (JWT validation, client ID enforcement, OAuth token enforcement). Upstream auth: agent and MCP connections with an authentication. Governance: networks validated, conform (no violations) and with violations. Real services: agents, MCP servers and LLMs that are not A²D mocks. Deployed: networks with a deployment record, running or other. Model routers (when a network has one): routers with guardrails out of all routers, and how many models they expose on how many LLM providers.
 
 **When to use it:** Click a card to switch the table to its view.
 
@@ -206,7 +206,7 @@ A flow from each source (left) to what it supplies (right): agents, MCP servers,
 
 ## Coverage table
 
-One row per agent network. Cells show a share as a number and a colour: red 0%, amber 1–49%, green 50–99% and dark green 100%; a dash means not applicable or not validated. The bars in Overview and Origins split a network's assets by source.
+One row per agent network. Cells show a share as a number and a colour: red 0%, amber 1–49%, green 50–99% and dark green 100%; a dash means not applicable or not validated. The bars in Overview and Origins split a network's assets by source. The Model routers view lists the routers of each network with their models, providers, classifiers, rules, guardrails (amber when a router has none) and sign-in.
 
 **When to use it:** Pick a view above the table, sort by the lowest policy coverage or the most violations, and click a row for its details.
 
@@ -217,7 +217,7 @@ One row per agent network. Cells show a share as a number and a colour: red 0%, 
 
 ## Network details
 
-The picked network: its policy coverage, the gaps worst first, the rulesets of the last governance run with their source, and every broker and connection with its source, authentication and policies. A policy chip shows its category by colour and where it comes from (AF = Agent Fabric, P4A, Org).
+The picked network: its policy coverage, the gaps worst first, the rulesets of the last governance run with their source, and every broker and connection with its source, authentication and policies. A policy chip shows its category by colour and where it comes from (AF = Agent Fabric, P4A, Org). A network with model routers lists each router with its sign-in, models, providers, classifiers, rules, guardrails and routes; a router without sign-in or without guardrails is a gap.
 
 **When to use it:** Open canvas to add the missing policies or authentication, Governance to validate the project (projects of the open workspace), Folder to show it in Finder or Explorer.
 
@@ -228,7 +228,7 @@ The picked network: its policy coverage, the gaps worst first, the rulesets of t
 
 ## New project
 
-Creates an agent network project: pick the style (Probabilistic or Deterministic), a template and a name, and Octoloom writes the files. An empty network has no broker and no variables; turn on Add a starter broker for one broker to start from. Above the templates, filter chips narrow the list: Level (Beginner: fully mocked use cases, no LLM key; Advanced: the other use cases; Expert: governed, secured and IDMC networks), Industry, Needs (nothing else, an LLM key, Informatica IDMC) and Time; each chip shows how many templates it leaves, and Clear filters resets them. A Quick Start journey opens New Project with its level already set; click the chip to remove it. Initialise a Git repository runs git init and a first commit, so every later change can be reviewed and undone with Git.
+Creates an agent network project: pick the style (Probabilistic Broker, Deterministic Broker or Model Router), a template and a name, and Octoloom writes the files. A Model Router starts from a starter (Blank router, Virtual model, Cheapest good model, Guarded router) or a use case (Support Desk, Developer Copilot, Clinic Notes, Claims Triage, Multi-Provider Router, Enterprise AI Gateway, Any-Client AI Gateway); each use case README lists the deploy steps and curl requests to try, with the answers you should see. An empty network has no broker and no variables; turn on Add a starter broker for one broker to start from. Above the templates, filter chips narrow the list: Level (Beginner: fully mocked use cases, no LLM key; Advanced: the other use cases; Expert: governed, secured and IDMC networks), Industry, Needs (nothing else, an LLM key, Informatica IDMC) and Time; each chip shows how many templates it leaves, and Clear filters resets them. A Quick Start journey opens New Project with its level already set; click the chip to remove it. Initialise a Git repository runs git init and a first commit, so every later change can be reviewed and undone with Git.
 
 **When to use it:** Starting a network from scratch or from a template.
 

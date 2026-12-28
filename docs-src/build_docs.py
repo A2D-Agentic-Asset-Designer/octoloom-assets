@@ -159,6 +159,13 @@ VIDEO_TITLES = {
     'feat-tracer-data-flow': ('Data flow in the Tracer and the chat', 'The values one task carried on the Tracer graph, and which agent, tool or model got which value.'),
     'feat-tracer-request-response': ('Request and response of every call', 'Pick a call in the chat sequence to see what it sent and what came back: LLM calls at DEBUG, tool calls stored by the broker, and calls logged by the gateway.'),
     'feat-llm-jwt-bearer': ('OAuth 2.0 JWT bearer for LLMs', 'A version 2 LLM connection that signs a JWT with your key and trades it for an access token: Signing key, Issuer, Mode and the optional claims.'),
+    # Model Router videos (octoloom#519)
+    'feat-model-router-intro': ('Model Routers: an introduction', 'One OpenAI-, Anthropic- or Gemini-compatible endpoint on your gateway: callers ask for a name, the router picks the model, guards it and sends it to a provider.'),
+    'feat-model-router-design': ('Design a Model Router', 'From New Project to the seven stages: models, access, classifiers, model rules, guardrails, routes and a second provider, and Walk a request.'),
+    'feat-model-router-run-local': ('Run a Model Router locally', 'Build the router and run it on this machine with Docker, then check it answers.'),
+    'feat-model-router-chat-local': ('Chat with a local Model Router', 'Send prompts to the locally running router and see which model and provider answered each one.'),
+    'feat-model-router-deploy': ('Deploy a Model Router', 'Publish the router to Exchange and deploy it to your Omni Gateway.'),
+    'feat-model-router-chat-platform': ('Chat with a deployed Model Router', 'Talk to the router on the platform, open the request and response of each call and compare the models it picked.'),
 }
 # feature page slug -> the videos shown on it
 FEATURE_VIDEOS = {
@@ -175,6 +182,7 @@ FEATURE_VIDEOS = {
     'agent-network-from-exchange': ['exchange'],
     'new-project-from-templates': ['templates'],
     'llm-authentication-api-key-or-oauth-2-0-jwt': ['feat-llm-jwt-bearer'],
+    'model-routers': ['feat-model-router-intro', 'feat-model-router-design', 'feat-model-router-run-local', 'feat-model-router-chat-local', 'feat-model-router-deploy', 'feat-model-router-chat-platform'],
 }
 
 
@@ -209,7 +217,7 @@ def video(name, up, label):
 # the whole gallery on the root page and filtered subsets on the module / tutorial / template pages.
 VIDEO_MODULES = [('start', 'Start', ['templates', 'exchange']), ('design', 'Design', ['prob-vs-det', 'feat-no-code-values', 'feat-broker-data-flow', 'feat-network-dropdowns', 'feat-llm-jwt-bearer']),
                  ('govern', 'Govern', ['governance', 'coverage-map']), ('deploy', 'Deploy and run', ['sidebar']),
-                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'feat-tracer-request-response', 'exploratory']), ('help', 'Help', ['explain'])]
+                 ('chat', 'Chat and observe', ['chat-traces-tracer', 'feat-chat-live-network', 'feat-tracer-data-flow', 'feat-tracer-request-response', 'exploratory']), ('routers', 'Model Routers', ['feat-model-router-intro', 'feat-model-router-design', 'feat-model-router-run-local', 'feat-model-router-chat-local', 'feat-model-router-deploy', 'feat-model-router-chat-platform']), ('help', 'Help', ['explain'])]
 TPL_KINDS = [('use-cases', 'Use cases', lambda t: t['category'] == 'usecase' and not t.get('mocked')),
              ('technical', 'Technical use cases', lambda t: t['category'] == 'technical'),
              ('fully-mocked', 'Fully mocked', lambda t: bool(t.get('mocked')))]
@@ -469,6 +477,7 @@ FEATURE_EXPLAIN = {
     'explain-anything': ['explainAnything'],
     'broker-chat': ['chat', 'chatNetwork', 'chatTrace', 'chatAuth', 'chatPortal', 'errorDetail'],
     'agent-network-tracer': ['tracer', 'tracerDataFlow'],
+    'model-routers': ['modelRouter', 'routerStages', 'routerToolbox', 'routerModel', 'routerCallers', 'routerAccess', 'routerClassify', 'routerClassifyPredicates', 'routerClassifyChoice', 'routerPick', 'routerGuard', 'routerRoute', 'routerProvider', 'routerWalk', 'routerYaml', 'routerChat', 'routerViewer', 'routerSequence', 'routerTokens', 'routerMonitoring'],
 }
 
 GROUPS = [
@@ -486,6 +495,8 @@ GROUPS = [
      ['setupConnect', 'toolVersions', 'palette', 'llmFromExchange', 'welcome', 'welcomeTutorials', 'octoloomVersion', 'coverage', 'coverageKpis', 'coverageOrigins', 'coverageTable', 'coverageDetail', 'newProject', 'exchangeImport']),
     ('chat-tracer', 'Chat, Share and Tracer', 'Talk to a deployed broker, share it and see what it did.',
      ['chat', 'chatNetwork', 'chatTrace', 'chatAuth', 'chatPortal', 'errorDetail', 'tracer', 'tracerDataFlow']),
+    ('model-routers', 'Model Routers', 'One LLM endpoint on your gateway: the router card, the seven stages of the Model Router view, Walk a request and the router chat.',
+     ['modelRouter', 'routerStages', 'routerToolbox', 'routerModel', 'routerCallers', 'routerAccess', 'routerClassify', 'routerClassifyPredicates', 'routerClassifyChoice', 'routerPick', 'routerGuard', 'routerRoute', 'routerProvider', 'routerWalk', 'routerYaml', 'routerChat', 'routerViewer', 'routerSequence', 'routerTokens', 'routerMonitoring']),
     ('governance', 'Governance', 'Local compliance checks with rulesets.', ['governance', 'ruleset', 'governanceReport']),
     ('help', 'Help', 'The floating Explain button, the guided tours and Send feedback.', ['explainAnything', 'feedback']),
 ]

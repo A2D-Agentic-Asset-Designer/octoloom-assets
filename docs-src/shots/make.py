@@ -36,6 +36,8 @@ SHOTS = {
     'explain-anything': 0, 'explain-guide': 0, 'explain-docs': 0,
     'feedback-filled': 0, 'setup-connect-versions': 0, 'network-v2-connection-auth': 0,  # octoloom#441 Reference pages
     'network-v2-llm-jwt-bearer': 0,  # octoloom#459
+    'router-view': 0, 'new-project-router': 0, 'router-toolbox': 0, 'router-walk': 0, 'network-v2-router': 0, 'projects-local-router': 0, 'chat-router': 0, 'chat-router-viewer': 0,  # octoloom#519
+    'chat-html-answer': 0,  # octoloom#517
     'chat-network-sequence-debug': 0, 'chat-network-sequence-stored': 0, 'chat-network-sequence-gateway': 0,  # octoloom#493
 }
 # Quick Starts (docs only): the onboarding tab at each journey step after the four prerequisites

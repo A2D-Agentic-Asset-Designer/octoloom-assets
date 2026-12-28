@@ -49,6 +49,12 @@
 
     Broker chat, Agent Network View, Trace of a chat reply, Chat authentication, Share: A²D sessions and local portal, Why a call failed, Agent Network Tracer, Tracer Data flow
 
+-   **[Model Routers](model-routers.md)**
+
+    ![Model Routers](../assets/ui/router-view-light.webp){ loading=lazy }
+
+    Model Router, Request path, Add to the router, Model card, Callers, Access, Read the prompt, Yes / no classifier, Choice classifier, Pick the model, Guard, Route, Provider, Walk a request, Router declarative definition, Chat with a model router, Model Router Viewer, Router sequence, Tokens used, Router Monitoring
+
 -   **[Governance](governance.md)**
 
     ![Governance](../assets/ui/governance-light.webp){ loading=lazy }

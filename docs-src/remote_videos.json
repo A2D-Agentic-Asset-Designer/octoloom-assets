@@ -454,6 +454,42 @@
    "dir": "ow",
    "dur": 35.0,
    "mb": 13.6
+  },
+  "feat-model-router-intro": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 137.4,
+   "mb": 5.4
+  },
+  "feat-model-router-design": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 167.6,
+   "mb": 7.3
+  },
+  "feat-model-router-run-local": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 76.8,
+   "mb": 2.1
+  },
+  "feat-model-router-chat-local": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 116.9,
+   "mb": 5.2
+  },
+  "feat-model-router-deploy": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 72.3,
+   "mb": 2.1
+  },
+  "feat-model-router-chat-platform": {
+   "base": "https://a2d-agentic-asset-designer.github.io/octoloom-videos-2/tut/",
+   "dir": "feat",
+   "dur": 119.2,
+   "mb": 5.4
   }
  }
 }

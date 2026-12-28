@@ -76,6 +76,18 @@
 
 </div>
 
+## Model Routers
+
+<div class="grid cards" markdown>
+
+-   **[Model Routers](model-routers.md)**
+
+    ![Model Routers](../assets/ui/router-view-light.webp){ loading=lazy }
+
+    One OpenAI-, Anthropic- or Gemini-compatible endpoint on your Omni Gateway for chatbots, coding assistants and agents: callers ask for a name such as `fast` or `smart`, the router picks the real model, guards the request and sends it to a provider.
+
+</div>
+
 ## Connect and secure
 
 <div class="grid cards" markdown>

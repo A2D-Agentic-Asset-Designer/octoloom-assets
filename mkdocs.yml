@@ -50,7 +50,7 @@ extra_javascript:
 extra:
   generator: false
   version: "0.9.31"
-  installs: "214"
+  installs: "238"
   marketplace: https://marketplace.visualstudio.com/items?itemName=octoloom.octoloom
   public: https://octoloom.a2d-ai.com/
   social:
@@ -107,6 +107,7 @@ nav:
           - "Govern": video-gallery/module-govern.md
           - "Deploy and run": video-gallery/module-deploy.md
           - "Chat and observe": video-gallery/module-chat.md
+          - "Model Routers": video-gallery/module-routers.md
           - "Help": video-gallery/module-help.md
       - "Tutorials":
           - "All tutorial videos": video-gallery/tutorials.md
@@ -131,6 +132,8 @@ nav:
           - "Code view": features/code-view-yaml-agentscript-json.md
           - "exchange.json form": features/asset-editor-exchange-json.md
           - "Minimize to icons": features/minimize-to-icons.md
+      - "Model Routers":
+          - "Model Routers": features/model-routers.md
       - "Connect and secure":
           - "LLM provider": features/broker-llm-provider.md
           - "LLM authentication": features/llm-authentication-api-key-or-oauth-2-0-jwt.md
@@ -284,6 +287,7 @@ nav:
       - "Projects & Deploy buttons": reference/projects-deploy.md
       - "Side bar, Home and New project": reference/side-bar-home.md
       - "Chat, Share and Tracer": reference/chat-tracer.md
+      - "Model Routers": reference/model-routers.md
       - "Governance": reference/governance.md
       - "Help": reference/help.md
       - "Guided tours": reference/guided-tours.md
