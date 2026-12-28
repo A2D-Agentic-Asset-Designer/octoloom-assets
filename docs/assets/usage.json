@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-27T09:35:57.982Z",
+  "refreshed": "2026-12-28T10:31:56.420Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,18 +9,18 @@
   },
   "totals": {
     "active": {
-      "day": 36,
-      "week": 75,
+      "day": 32,
+      "week": 71,
       "month": 119,
       "quarter": 120
     },
     "events": {
-      "build": 31,
-      "validate": 85,
-      "publish": 30,
-      "deploy": 145,
+      "build": 28,
+      "validate": 84,
+      "publish": 24,
+      "deploy": 143,
       "governance": 3,
-      "create": 82
+      "create": 81
     }
   },
   "countries": [
@@ -85,6 +85,11 @@
       "machines": 3
     },
     {
+      "code": "JP",
+      "name": "Japan",
+      "machines": 3
+    },
+    {
       "code": "NL",
       "name": "The Netherlands",
       "machines": 3
@@ -102,11 +107,6 @@
     {
       "code": "IL",
       "name": "Israel",
-      "machines": 2
-    },
-    {
-      "code": "JP",
-      "name": "Japan",
       "machines": 2
     },
     {
@@ -216,7 +216,7 @@
     {
       "id": "agentNetwork.newProject",
       "machines": 32,
-      "uses": 58
+      "uses": 57
     },
     {
       "id": "agentNetwork.connectAnypoint",
@@ -226,12 +226,12 @@
     {
       "id": "agentNetwork.openVisual",
       "machines": 23,
-      "uses": 54
+      "uses": 55
     },
     {
       "id": "agentNetwork.validate",
       "machines": 19,
-      "uses": 29
+      "uses": 28
     },
     {
       "id": "agentNetwork.quickStart",
@@ -255,13 +255,13 @@
     },
     {
       "id": "agentNetwork.deploy",
-      "machines": 13,
-      "uses": 35
+      "machines": 12,
+      "uses": 34
     },
     {
       "id": "agentNetwork.build",
       "machines": 10,
-      "uses": 17
+      "uses": 15
     },
     {
       "id": "agentNetwork.connectA2D",
@@ -271,22 +271,22 @@
     {
       "id": "agentNetwork.publish",
       "machines": 10,
-      "uses": 13
-    },
-    {
-      "id": "agentNetwork.status",
-      "machines": 10,
-      "uses": 11
+      "uses": 12
     },
     {
       "id": "agentNetwork.undeploy",
       "machines": 10,
-      "uses": 15
+      "uses": 14
     },
     {
       "id": "agentNetwork.removeProject",
       "machines": 9,
-      "uses": 18
+      "uses": 19
+    },
+    {
+      "id": "agentNetwork.status",
+      "machines": 9,
+      "uses": 10
     },
     {
       "id": "agentNetwork.stopLocal",
@@ -373,7 +373,7 @@
     {
       "area": "Design",
       "machines": 29,
-      "uses": 76
+      "uses": 77
     },
     {
       "area": "Connections",
@@ -383,7 +383,7 @@
     {
       "area": "Publish & deploy",
       "machines": 25,
-      "uses": 97
+      "uses": 93
     },
     {
       "area": "Run & chat",
@@ -393,7 +393,7 @@
     {
       "area": "Validate & build",
       "machines": 20,
-      "uses": 46
+      "uses": 43
     },
     {
       "area": "Governance",
@@ -406,7 +406,7 @@
       "style": "v2",
       "template": "blank",
       "machines": 10,
-      "uses": 18
+      "uses": 17
     },
     {
       "style": "v2",
@@ -448,7 +448,7 @@
     {
       "kind": "blank",
       "machines": 12,
-      "uses": 20
+      "uses": 19
     },
     {
       "kind": "mocked",
@@ -464,7 +464,7 @@
   "styles": {
     "build": {
       "v2": {
-        "uses": 30,
+        "uses": 27,
         "machines": 9,
         "withPolicies": 8,
         "governed": 8
@@ -477,7 +477,7 @@
         "machines": 7
       },
       "v2": {
-        "uses": 68,
+        "uses": 67,
         "machines": 23
       }
     }
@@ -485,20 +485,20 @@
   "outcomes": {
     "build": {
       "fail": 8,
-      "ok": 23
+      "ok": 20
     },
     "validate": {
-      "ok": 35,
+      "ok": 34,
       "fail": 50
     },
     "publish": {
-      "ok": 13,
-      "fail": 17
+      "ok": 11,
+      "fail": 13
     },
     "deploy": {
       "cancelled": 6,
-      "ok": 57,
-      "fail": 82
+      "ok": 54,
+      "fail": 83
     },
     "governance": null
   },
@@ -540,10 +540,17 @@
     },
     {
       "week": "2026-12-21",
-      "active": 75,
+      "active": 76,
       "build": 1,
       "deploy": 2,
       "create": 12
+    },
+    {
+      "week": "2026-12-28",
+      "active": 31,
+      "build": 0,
+      "deploy": 4,
+      "create": 0
     }
   ],
   "empty": false
