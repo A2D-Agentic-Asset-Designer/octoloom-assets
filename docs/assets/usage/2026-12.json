@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-28T10:31:56.420Z",
+  "refreshed": "2026-12-29T10:11:21.604Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,10 +9,10 @@
   },
   "totals": {
     "active": {
-      "day": 32,
-      "week": 71,
-      "month": 119,
-      "quarter": 120
+      "day": 38,
+      "week": 72,
+      "month": 121,
+      "quarter": 122
     },
     "events": {
       "build": 28,
@@ -27,7 +27,7 @@
     {
       "code": "US",
       "name": "United States",
-      "machines": 53
+      "machines": 55
     },
     {
       "code": "ES",
@@ -167,7 +167,7 @@
   "regions": [
     {
       "region": "North America",
-      "machines": 59
+      "machines": 61
     },
     {
       "region": "Europe",
@@ -193,7 +193,7 @@
     },
     {
       "version": "0.9.31",
-      "machines": 53
+      "machines": 55
     },
     {
       "version": "0.9.29",
@@ -204,7 +204,7 @@
     "os": [
       {
         "os": "mac",
-        "machines": 95
+        "machines": 97
       },
       {
         "os": "win",
@@ -220,8 +220,8 @@
     },
     {
       "id": "agentNetwork.connectAnypoint",
-      "machines": 26,
-      "uses": 33
+      "machines": 27,
+      "uses": 34
     },
     {
       "id": "agentNetwork.openVisual",
@@ -274,6 +274,11 @@
       "uses": 12
     },
     {
+      "id": "agentNetwork.status",
+      "machines": 10,
+      "uses": 11
+    },
+    {
       "id": "agentNetwork.undeploy",
       "machines": 10,
       "uses": 14
@@ -282,11 +287,6 @@
       "id": "agentNetwork.removeProject",
       "machines": 9,
       "uses": 19
-    },
-    {
-      "id": "agentNetwork.status",
-      "machines": 9,
-      "uses": 10
     },
     {
       "id": "agentNetwork.stopLocal",
@@ -377,13 +377,13 @@
     },
     {
       "area": "Connections",
-      "machines": 26,
-      "uses": 61
+      "machines": 27,
+      "uses": 62
     },
     {
       "area": "Publish & deploy",
-      "machines": 25,
-      "uses": 93
+      "machines": 26,
+      "uses": 94
     },
     {
       "area": "Run & chat",
@@ -503,7 +503,7 @@
     "governance": null
   },
   "connections": {
-    "machines": 119,
+    "machines": 121,
     "anypoint": 44,
     "a2d": 29,
     "p4a": 16,
@@ -547,7 +547,7 @@
     },
     {
       "week": "2026-12-28",
-      "active": 31,
+      "active": 46,
       "build": 0,
       "deploy": 4,
       "create": 0
