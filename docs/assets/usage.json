@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "refreshed": "2026-12-29T10:11:21.604Z",
+  "refreshed": "2026-12-30T10:02:25.782Z",
   "window": {
     "days": 30,
     "k": 3,
@@ -9,25 +9,25 @@
   },
   "totals": {
     "active": {
-      "day": 38,
-      "week": 72,
-      "month": 121,
-      "quarter": 122
+      "day": 35,
+      "week": 65,
+      "month": 123,
+      "quarter": 124
     },
     "events": {
       "build": 28,
-      "validate": 84,
-      "publish": 24,
-      "deploy": 143,
+      "validate": 93,
+      "publish": 26,
+      "deploy": 147,
       "governance": 3,
-      "create": 81
+      "create": 80
     }
   },
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "machines": 55
+      "machines": 56
     },
     {
       "code": "ES",
@@ -125,6 +125,11 @@
       "machines": 2
     },
     {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "machines": 1
+    },
+    {
       "code": "CL",
       "name": "Chile",
       "machines": 1
@@ -167,7 +172,7 @@
   "regions": [
     {
       "region": "North America",
-      "machines": 61
+      "machines": 62
     },
     {
       "region": "Europe",
@@ -183,7 +188,7 @@
     },
     {
       "region": "Middle East & Africa",
-      "machines": 7
+      "machines": 8
     }
   ],
   "versions": [
@@ -193,7 +198,7 @@
     },
     {
       "version": "0.9.31",
-      "machines": 55
+      "machines": 57
     },
     {
       "version": "0.9.29",
@@ -204,7 +209,7 @@
     "os": [
       {
         "os": "mac",
-        "machines": 97
+        "machines": 99
       },
       {
         "os": "win",
@@ -216,22 +221,22 @@
     {
       "id": "agentNetwork.newProject",
       "machines": 32,
-      "uses": 57
+      "uses": 56
     },
     {
       "id": "agentNetwork.connectAnypoint",
-      "machines": 27,
-      "uses": 34
+      "machines": 26,
+      "uses": 33
     },
     {
       "id": "agentNetwork.openVisual",
-      "machines": 23,
-      "uses": 55
+      "machines": 24,
+      "uses": 56
     },
     {
       "id": "agentNetwork.validate",
-      "machines": 19,
-      "uses": 28
+      "machines": 20,
+      "uses": 29
     },
     {
       "id": "agentNetwork.quickStart",
@@ -240,23 +245,33 @@
     },
     {
       "id": "agentNetwork.install",
-      "machines": 15,
-      "uses": 16
+      "machines": 16,
+      "uses": 18
     },
     {
       "id": "agentNetwork.openChat",
       "machines": 15,
-      "uses": 51
+      "uses": 49
     },
     {
       "id": "agentNetwork.runLocal",
-      "machines": 14,
-      "uses": 21
+      "machines": 15,
+      "uses": 22
     },
     {
       "id": "agentNetwork.deploy",
-      "machines": 12,
-      "uses": 34
+      "machines": 14,
+      "uses": 35
+    },
+    {
+      "id": "agentNetwork.publish",
+      "machines": 11,
+      "uses": 13
+    },
+    {
+      "id": "agentNetwork.status",
+      "machines": 11,
+      "uses": 13
     },
     {
       "id": "agentNetwork.build",
@@ -269,16 +284,6 @@
       "uses": 11
     },
     {
-      "id": "agentNetwork.publish",
-      "machines": 10,
-      "uses": 12
-    },
-    {
-      "id": "agentNetwork.status",
-      "machines": 10,
-      "uses": 11
-    },
-    {
       "id": "agentNetwork.undeploy",
       "machines": 10,
       "uses": 14
@@ -286,7 +291,7 @@
     {
       "id": "agentNetwork.removeProject",
       "machines": 9,
-      "uses": 19
+      "uses": 18
     },
     {
       "id": "agentNetwork.stopLocal",
@@ -294,9 +299,9 @@
       "uses": 14
     },
     {
-      "id": "agentNetwork.openFromExchange",
-      "machines": 8,
-      "uses": 21
+      "id": "agentNetwork.welcome",
+      "machines": 9,
+      "uses": 11
     },
     {
       "id": "agentNetwork.openText",
@@ -304,14 +309,19 @@
       "uses": 10
     },
     {
-      "id": "agentNetwork.welcome",
-      "machines": 8,
-      "uses": 11
+      "id": "agentNetwork.openFromExchange",
+      "machines": 7,
+      "uses": 20
     },
     {
       "id": "agentNetwork.coverageMap",
       "machines": 6,
-      "uses": 8
+      "uses": 7
+    },
+    {
+      "id": "agentNetwork.selectBusinessGroup",
+      "machines": 6,
+      "uses": 7
     },
     {
       "id": "agentNetwork.setupGateways",
@@ -324,19 +334,19 @@
       "uses": 5
     },
     {
-      "id": "agentNetwork.selectBusinessGroup",
-      "machines": 5,
-      "uses": 6
-    },
-    {
       "id": "agentNetwork.checkGateway",
       "machines": 4,
       "uses": 4
     },
     {
+      "id": "agentNetwork.disconnectAnypoint",
+      "machines": 4,
+      "uses": 9
+    },
+    {
       "id": "agentNetwork.governance",
       "machines": 4,
-      "uses": 5
+      "uses": 6
     },
     {
       "id": "agentNetwork.refreshAssets",
@@ -354,25 +364,25 @@
       "uses": 3
     },
     {
-      "id": "agentNetwork.disconnectAnypoint",
+      "id": "agentNetwork.explainProjects",
       "machines": 3,
-      "uses": 8
+      "uses": 3
     },
     {
       "id": "Other",
-      "machines": 8,
-      "uses": 13
+      "machines": 7,
+      "uses": 12
     }
   ],
   "featureAreas": [
     {
       "area": "Start & projects",
-      "machines": 47,
+      "machines": 48,
       "uses": 143
     },
     {
       "area": "Design",
-      "machines": 29,
+      "machines": 30,
       "uses": 77
     },
     {
@@ -382,23 +392,23 @@
     },
     {
       "area": "Publish & deploy",
-      "machines": 26,
-      "uses": 94
+      "machines": 27,
+      "uses": 100
+    },
+    {
+      "area": "Validate & build",
+      "machines": 21,
+      "uses": 44
     },
     {
       "area": "Run & chat",
       "machines": 20,
-      "uses": 86
-    },
-    {
-      "area": "Validate & build",
-      "machines": 20,
-      "uses": 43
+      "uses": 85
     },
     {
       "area": "Governance",
       "machines": 5,
-      "uses": 7
+      "uses": 8
     }
   ],
   "templates": [
@@ -422,28 +432,28 @@
     },
     {
       "style": "v2",
-      "template": "v2-utility-outage",
-      "machines": 5,
-      "uses": 9
+      "template": "v2-event-ticketing",
+      "machines": 4,
+      "uses": 5
     },
     {
       "style": "v2",
-      "template": "v2-event-ticketing",
+      "template": "v2-utility-outage",
       "machines": 4,
-      "uses": 6
+      "uses": 8
     },
     {
       "style": "other",
       "template": "Other",
-      "machines": 23,
-      "uses": 35
+      "machines": 24,
+      "uses": 36
     }
   ],
   "templateKinds": [
     {
       "kind": "usecase",
-      "machines": 14,
-      "uses": 27
+      "machines": 15,
+      "uses": 28
     },
     {
       "kind": "blank",
@@ -453,7 +463,7 @@
     {
       "kind": "mocked",
       "machines": 9,
-      "uses": 30
+      "uses": 28
     },
     {
       "kind": "governed",
@@ -477,8 +487,8 @@
         "machines": 7
       },
       "v2": {
-        "uses": 67,
-        "machines": 23
+        "uses": 66,
+        "machines": 24
       }
     }
   },
@@ -488,25 +498,25 @@
       "ok": 20
     },
     "validate": {
-      "ok": 34,
-      "fail": 50
+      "ok": 36,
+      "fail": 57
     },
     "publish": {
-      "ok": 11,
+      "ok": 13,
       "fail": 13
     },
     "deploy": {
       "cancelled": 6,
-      "ok": 54,
-      "fail": 83
+      "ok": 55,
+      "fail": 86
     },
     "governance": null
   },
   "connections": {
-    "machines": 121,
-    "anypoint": 44,
-    "a2d": 29,
-    "p4a": 16,
+    "machines": 123,
+    "anypoint": 45,
+    "a2d": 30,
+    "p4a": 17,
     "idmc": 8
   },
   "trends": [
@@ -547,10 +557,10 @@
     },
     {
       "week": "2026-12-28",
-      "active": 46,
+      "active": 53,
       "build": 0,
-      "deploy": 4,
-      "create": 0
+      "deploy": 9,
+      "create": 1
     }
   ],
   "empty": false
